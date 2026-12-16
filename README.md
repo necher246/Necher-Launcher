@@ -24,16 +24,25 @@ Versions, mods, instances, skins and servers — all in one window, no setup req
 - 📤 **Share instances** — export as `.mrpack` or `.zip` (with worlds) and import them back.
 
 ### Worlds & servers
-- 🌍 **Worlds** — jump straight into a world, back it up and restore it. Worlds are backed up automatically before deletion.
+- 🌍 **Worlds** — jump straight into a world, back it up and restore it. Worlds are backed up automatically after every session and before deletion.
 - 🖥️ **Servers** — see player count and ping, join in one click.
 - 🖼️ **Screenshots** — browse your in-game screenshots in a gallery.
+
+### Friends & sharing
+- 👥 **Friends online** — create a group, share the code, and see who's playing what and on which server. Join a friend in one click.
+- 🎮 **Discord status** — shows your current instance and server in your Discord profile.
+
+### Quick start tools
+- ⚡ **One-click optimization** — installs Sodium, Lithium, FerriteCore, ModernFix and more for the instance's loader.
+- ⭐ **Instance templates** — Optimized, Survival+, PvP, Shaders, Low-end PC: the right Minecraft version, Fabric and mods in one click.
+- 🧪 **Offline account for testing** — play singleplayer and LAN with just a nickname.
 
 ### And more
 - 👕 **Skins & capes** — preview, upload and switch skins, choose your cape, keep a skin library.
 - 💥 **Crash helper** — explains why the game crashed and how to fix it, and lets you share the log with a link.
 - 📰 **Minecraft news** — official changelogs right in the launcher.
 - ⏱️ **Playtime tracking** for every instance.
-- 🎨 **6 color themes**, 🌐 **English and Russian** interface.
+- 🎨 **6 color themes**, 🌐 **5 languages**: English, Русский, Deutsch, Français, Español.
 - 🔄 **Auto-update** — new launcher versions install with one click.
 
 ---
@@ -66,6 +75,14 @@ The launcher will show the likely cause. If that doesn't help, press **Share log
 
 ---
 
+## 🔒 Privacy
+
+- Your password is only ever entered on Microsoft's own page.
+- **Friends online** uses the free [ntfy.sh](https://ntfy.sh) service. Only people with your group code can see your status, and only your name, instance and (optionally) server are shared.
+- No analytics or tracking.
+
+---
+
 ## 🐞 Bug reports
 
 Found a bug? [Open an issue](../../issues) and include the log link from the **Share log** button if the game crashed.
@@ -84,6 +101,8 @@ python main.py
 Or just run `start.bat` (Windows) / `start.sh` (Linux, macOS) to set everything up automatically.
 
 - Open `ui/index.html` in a browser to preview the interface in demo mode.
+- **Translations** live in `tools/translations_en.py` and `tools/translations_dfe.py`. After editing, run `python tools/build_i18n.py`.
+- **Discord status:** create an app at [discord.com/developers](https://discord.com/developers/applications), upload an image named `logo` under *Rich Presence → Art Assets*, and put the Application ID into `DISCORD_APP_ID` in `launcher/config.py`.
 - Releases are built automatically: push a tag like `v1.0.1` and GitHub Actions builds `NecherLauncher.exe` and attaches it to the release.
 
 ---
