@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Necher Launcher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-accent="ember">
+<div class="app">
+
+  <!-- ───── Заголовок окна ───── -->
+  <header class="titlebar pywebview-drag-region">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Necher</span><span class="brand-sub">Launcher</span>
+    </div>
+    <div class="win-controls">
+      <button class="win-btn" id="btnFull" data-i18n-title="На весь экран (F11)" title="На весь экран (F11)">
+        <svg viewBox="0 0 12 12" class="ic-full"><path d="M1.5 4.5v-3h3M7.5 1.5h3v3M10.5 7.5v3h-3M4.5 10.5h-3v-3" /></svg>
+        <svg viewBox="0 0 12 12" class="ic-unfull"><path d="M4.5 1.5v3h-3M10.5 4.5h-3v-3M7.5 10.5v-3h3M1.5 7.5h3v3" /></svg>
+      </button>
+      <span class="win-sep"></span>
+      <button class="win-btn" id="btnMin" data-i18n-title="Свернуть" title="Свернуть">
+        <svg viewBox="0 0 12 12"><path d="M2 6h8" /></svg>
+      </button>
+      <button class="win-btn" id="btnMax" data-i18n-title="Развернуть" title="Развернуть">
+        <svg viewBox="0 0 12 12" class="ic-max"><rect x="2" y="2" width="8" height="8" rx="1" /></svg>
+        <svg viewBox="0 0 12 12" class="ic-restore"><rect x="1.5" y="3.5" width="7" height="7" rx="1" /><path d="M3.5 3.5V2.5a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-1" /></svg>
+      </button>
+      <button class="win-btn close" id="btnClose" data-i18n-title="Закрыть" title="Закрыть">
+        <svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ───── Боковое меню ───── -->
+  <nav class="sidebar">
+    <div class="nav">
+      <button class="nav-item active" data-page="home">
+        <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>
+        <span data-i18n>Главная</span>
+      </button>
+      <button class="nav-item" data-page="profiles">
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+        <span data-i18n>Сборки</span>
+      </button>
+      <button class="nav-item" data-page="catalog">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <span data-i18n>Каталог</span>
+      </button>
+      <button class="nav-item" data-page="news">
+        <svg viewBox="0 0 24 24"><path d="M5 4h11a2 2 0 0 1 2 2v13a1 1 0 0 0 2 0V9"/><path d="M5 4a1 1 0 0 0-1 1v13a2 2 0 0 0 2 2h14"/><path d="M8 8h6M8 12h6M8 16h3"/></svg>
+        <span data-i18n>Новости</span>
+      </button>
+      <button class="nav-item" data-page="skin">
+        <svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="7" rx="1"/><path d="M8 10h8v7H8zM5 10h3v6H5zM16 10h3v6h-3zM9 17h2.8v4H9zM12.2 17H15v4h-2.8z"/></svg>
+        <span data-i18n>Скин</span>
+      </button>
+      <button class="nav-item" data-page="logs">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>
+        <span data-i18n>Журнал</span>
+      </button>
+      <button class="nav-item" data-page="settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <span data-i18n>Настройки</span>
+      </button>
+    </div>
+
+    <button class="account-card" id="accountCard">
+      <img class="avatar" id="accountAvatar" alt="">
+      <div class="account-info">
+        <div class="account-name" id="accountName">—</div>
+        <div class="account-sub" id="accountSub"></div>
+      </div>
+      <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </nav>
+
+  <!-- ───── Страницы ───── -->
+  <main class="content">
+    <div class="update-bar" id="updateBar" hidden>
+      <span class="update-dot"></span>
+      <span id="updateText"></span>
+      <button class="link-btn" id="updateNotes" data-i18n>Что нового</button>
+      <button class="primary-btn small" id="updateInstall"><span data-i18n>Обновить</span></button>
+      <button class="icon-x small" id="updateHide">×</button>
+    </div>
+
+    <!-- Главная -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <svg class="hero-art" id="heroArt" preserveAspectRatio="xMidYMax slice"></svg>
+        <div class="hero-fade"></div>
+        <div class="hero-body">
+          <div class="greeting" id="greeting"></div>
+          <div class="hero-profile">
+            <div class="block-icon xl" id="heroIcon"></div>
+            <div>
+              <h1 id="heroTitle">—</h1>
+              <div class="chips" id="heroChips"></div>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="play-btn" id="playBtn">
+              <span class="play-label" id="playLabel"></span>
+              <span class="play-sub" id="playSub"></span>
+            </button>
+            <div class="switcher">
+              <button class="ghost-btn" id="switchBtn" data-i18n-title="Сменить сборку" title="Сменить сборку">
+                <svg viewBox="0 0 24 24"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></svg>
+              </button>
+              <div class="switch-menu" id="switchMenu"></div>
+            </div>
+            <button class="ghost-btn" id="heroOpenBtn" data-i18n-title="Открыть сборку" title="Открыть сборку">
+              <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+            </button>
+            <button class="ghost-btn" id="heroEditBtn" data-i18n-title="Настроить сборку" title="Настроить сборку">
+              <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 data-i18n>Недавние сборки</h2>
+        <button class="link-btn" data-goto="profiles" data-i18n>Все сборки →</button>
+      </div>
+      <div class="recent" id="recentList"></div>
+
+      <div class="section-head">
+        <h2 data-i18n>Обновления Minecraft</h2>
+        <button class="link-btn" data-goto="news" data-i18n>Все новости →</button>
+      </div>
+      <div class="news-strip" id="homeNews"></div>
+    </section>
+
+    <!-- Сборки -->
+    <section class="page" id="page-profiles">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n>Сборки</h1>
+          <p class="muted" data-i18n>У каждой сборки — своя версия, загрузчик, моды и миры.</p>
+        </div>
+        <div class="row-gap">
+          <button class="ghost-btn wide" id="importBtn">
+            <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n>Импорт</span>
+          </button>
+          <button class="primary-btn" id="newProfileBtn">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i18n>Новая сборка</span>
+          </button>
+        </div>
+      </div>
+      <div class="grid" id="profileGrid"></div>
+    </section>
+
+    <!-- Страница сборки -->
+    <section class="page" id="page-instance">
+      <div class="inst-head">
+        <button class="ghost-btn" id="instBack" data-i18n-title="Назад" title="Назад">
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <div class="block-icon lg" id="instIcon"></div>
+        <div class="inst-title">
+          <h1 id="instName">—</h1>
+          <div class="chips" id="instChips"></div>
+        </div>
+        <div class="row-gap">
+          <button class="primary-btn" id="instPlay">
+            <svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none"/></svg><span id="instPlayLabel" data-i18n>Играть</span>
+          </button>
+          <button class="ghost-btn" id="instEdit" data-i18n-title="Настроить" title="Настроить">
+            <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+          </button>
+          <button class="ghost-btn" id="instFolder" data-i18n-title="Папка игры" title="Папка игры">
+            <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </button>
+          <button class="ghost-btn" id="instMore" data-i18n-title="Ещё" title="Ещё">
+            <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="tabs" id="instTabs">
+        <button data-tab="mod" class="on"><span data-i18n>Моды</span><b class="count" id="cnt-mod"></b></button>
+        <button data-tab="resourcepack"><span data-i18n>Ресурспаки</span><b class="count" id="cnt-resourcepack"></b></button>
+        <button data-tab="shader"><span data-i18n>Шейдеры</span><b class="count" id="cnt-shader"></b></button>
+        <button data-tab="worlds"><span data-i18n>Миры</span><b class="count" id="cnt-worlds"></b></button>
+        <button data-tab="servers"><span data-i18n>Серверы</span><b class="count" id="cnt-servers"></b></button>
+        <button data-tab="screenshots"><span data-i18n>Скриншоты</span><b class="count" id="cnt-screenshots"></b></button>
+      </div>
+
+      <!-- моды / ресурспаки / шейдеры -->
+      <div class="tab-body" id="tab-content">
+        <div class="toolbar">
+          <input type="text" id="contentFilter" data-i18n-ph="Фильтр по названию" placeholder="Фильтр по названию">
+          <button class="ghost-btn wide" id="contentUpdates"><span data-i18n>Проверить обновления</span></button>
+          <button class="ghost-btn wide" id="contentAddFile"><span data-i18n>Добавить файл</span></button>
+          <button class="primary-btn" id="contentBrowse">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i18n>Добавить из каталога</span>
+          </button>
+        </div>
+        <div class="notice" id="vanillaNotice" hidden>
+          <span data-i18n>Для модов нужна сборка с загрузчиком (Fabric, Forge, Quilt или NeoForge).</span>
+          <button class="link-btn" id="vanillaEdit" data-i18n>Сменить загрузчик</button>
+        </div>
+        <div class="updates-panel" id="updatesPanel" hidden></div>
+        <div class="list" id="contentList"></div>
+      </div>
+
+      <!-- миры -->
+      <div class="tab-body" id="tab-worlds" hidden>
+        <div class="toolbar">
+          <span class="muted grow" data-i18n>Перед удалением мир автоматически сохраняется в резервную копию.</span>
+          <button class="ghost-btn wide" id="worldsFolder"><span data-i18n>Папка миров</span></button>
+          <button class="ghost-btn wide" id="backupsFolder"><span data-i18n>Папка копий</span></button>
+        </div>
+        <div class="list" id="worldList"></div>
+        <div class="section-head small"><h2 data-i18n>Резервные копии</h2></div>
+        <div class="list" id="backupList"></div>
+      </div>
+
+      <!-- серверы -->
+      <div class="tab-body" id="tab-servers" hidden>
+        <div class="toolbar">
+          <span class="muted grow" data-i18n>Список общий с игрой: серверы, добавленные в Minecraft, появятся здесь.</span>
+          <button class="ghost-btn wide" id="serversRefresh"><span data-i18n>Обновить</span></button>
+          <button class="primary-btn" id="serverAdd">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i18n>Добавить сервер</span>
+          </button>
+        </div>
+        <div class="list" id="serverList"></div>
+      </div>
+
+      <!-- скриншоты -->
+      <div class="tab-body" id="tab-screenshots" hidden>
+        <div class="toolbar">
+          <span class="muted grow" data-i18n>Скриншоты делаются в игре клавишей F2.</span>
+          <button class="ghost-btn wide" id="shotsFolder"><span data-i18n>Открыть папку</span></button>
+        </div>
+        <div class="shots" id="shotGrid"></div>
+      </div>
+    </section>
+
+    <!-- Каталог Modrinth -->
+    <section class="page" id="page-catalog">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n>Каталог</h1>
+          <p class="muted"><span data-i18n>Моды, модпаки, ресурспаки и шейдеры с</span> <b>Modrinth</b></p>
+        </div>
+        <div class="target" id="catTargetWrap">
+          <span class="label" data-i18n>Устанавливать в</span>
+          <select id="catTarget"></select>
+        </div>
+      </div>
+      <div class="cat-controls">
+        <div class="segmented" id="catKinds">
+          <button data-kind="mod" class="on" data-i18n>Моды</button>
+          <button data-kind="modpack" data-i18n>Модпаки</button>
+          <button data-kind="resourcepack" data-i18n>Ресурспаки</button>
+          <button data-kind="shader" data-i18n>Шейдеры</button>
+        </div>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input type="text" id="catQuery" data-i18n-ph="Поиск на Modrinth" placeholder="Поиск на Modrinth">
+        </div>
+        <select id="catSort">
+          <option value="relevance" data-i18n>По релевантности</option>
+          <option value="downloads" data-i18n>По скачиваниям</option>
+          <option value="follows" data-i18n>По популярности</option>
+          <option value="newest" data-i18n>Новые</option>
+          <option value="updated" data-i18n>Обновлённые</option>
+        </select>
+        <label class="toggle small" id="catFilterWrap">
+          <input type="checkbox" id="catFilter" checked><span class="track"></span><span data-i18n>Только совместимые</span>
+        </label>
+      </div>
+      <div class="cat-list" id="catList"></div>
+      <div class="center-row"><button class="ghost-btn wide" id="catMore" hidden><span data-i18n>Показать ещё</span></button></div>
+    </section>
+
+    <!-- Новости -->
+    <section class="page" id="page-news">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n>Новости</h1>
+          <p class="muted" data-i18n>Официальные списки изменений Minecraft: Java Edition.</p>
+        </div>
+        <label class="toggle small">
+          <input type="checkbox" id="newsSnapshots"><span class="track"></span><span data-i18n>Снапшоты</span>
+        </label>
+      </div>
+      <div class="news-grid" id="newsGrid"></div>
+    </section>
+
+    <!-- Скин -->
+    <section class="page" id="page-skin">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n>Скин и плащ</h1>
+          <p class="muted" data-i18n>Изменения применяются к вашему лицензионному аккаунту сразу.</p>
+        </div>
+      </div>
+      <div class="skin-layout">
+        <div class="skin-stage card">
+          <canvas id="skinCanvas" width="160" height="320"></canvas>
+          <div class="segmented small" id="skinSide">
+            <button data-side="front" class="on" data-i18n>Спереди</button>
+            <button data-side="back" data-i18n>Сзади</button>
+          </div>
+          <div class="muted small center" id="skinVariant"></div>
+        </div>
+        <div class="skin-side">
+          <div class="card">
+            <div class="card-title" data-i18n>Сменить скин</div>
+            <div class="segmented" id="skinModel">
+              <button data-v="classic" class="on" data-i18n>Классическая модель</button>
+              <button data-v="slim" data-i18n>Тонкие руки</button>
+            </div>
+            <div class="row-gap">
+              <button class="primary-btn" id="skinUpload"><span data-i18n>Загрузить PNG…</span></button>
+              <button class="ghost-btn wide" id="skinReset"><span data-i18n>Сбросить на стандартный</span></button>
+            </div>
+            <div class="hint" data-i18n>Файл скина — PNG 64×64. Загруженный скин сохраняется в библиотеку.</div>
+          </div>
+          <div class="card">
+            <div class="card-title" data-i18n>Плащи</div>
+            <div class="capes" id="capeList"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title" data-i18n>Библиотека скинов</div>
+              <button class="link-btn" id="skinLibAdd" data-i18n>+ Добавить</button>
+            </div>
+            <div class="skin-lib" id="skinLib"></div>
+          </div>
+        </div>
+      </div>
+      <div class="empty-state" id="skinGuest" hidden>
+        <p data-i18n>Войдите в аккаунт Microsoft, чтобы менять скин и плащ.</p>
+        <button class="primary-btn" id="skinLogin"><span data-i18n>Войти</span></button>
+      </div>
+    </section>
+
+    <!-- Журнал -->
+    <section class="page" id="page-logs">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n>Журнал</h1>
+          <p class="muted" data-i18n>Вывод игры и сообщения лаунчера — пригодится, если что-то не запускается.</p>
+        </div>
+        <div class="row-gap">
+          <input type="text" id="logFilter" class="narrow" data-i18n-ph="Поиск" placeholder="Поиск">
+          <button class="ghost-btn wide" id="shareLogBtn"><span data-i18n>Поделиться</span></button>
+          <button class="ghost-btn wide" id="copyLogBtn"><span data-i18n>Копировать</span></button>
+          <button class="ghost-btn wide" id="clearLogBtn"><span data-i18n>Очистить</span></button>
+          <button class="danger-btn" id="killBtn" hidden><span data-i18n>Остановить игру</span></button>
+        </div>
+      </div>
+      <pre class="console" id="console"></pre>
+    </section>
+
+    <!-- Настройки -->
+    <section class="page" id="page-settings">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n>Настройки</h1>
+          <p class="muted" data-i18n>Значения по умолчанию для всех сборок. Каждую сборку можно настроить отдельно.</p>
+        </div>
+      </div>
+
+      <div class="card-list">
+        <div class="card">
+          <div class="card-title" data-i18n>Интерфейс</div>
+          <div class="field two">
+            <label>
+              <span class="label" data-i18n>Язык</span>
+              <select id="setLang">
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+              </select>
+            </label>
+            <div>
+              <span class="label" data-i18n>Цвет темы</span>
+              <div class="accents" id="setAccent"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" data-i18n>Память</div>
+          <div class="field">
+            <div class="ram-row">
+              <input type="range" id="setRam" min="1024" step="512">
+              <div class="ram-value"><b id="setRamVal">4</b> <span data-i18n>ГБ</span></div>
+            </div>
+            <div class="hint" id="setRamHint"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Java</div>
+          <label class="field">
+            <span class="label" data-i18n>Путь к Java</span>
+            <div class="input-row">
+              <input type="text" id="setJava" data-i18n-ph="Автоматически (Java от Mojang)" placeholder="Автоматически (Java от Mojang)">
+              <button class="ghost-btn wide" id="setJavaFind"><span data-i18n>Найти</span></button>
+              <button class="ghost-btn wide" id="setJavaBrowse"><span data-i18n>Обзор…</span></button>
+            </div>
+            <span class="hint" data-i18n>Оставьте пустым — лаунчер сам скачает подходящую Java для каждой версии.</span>
+          </label>
+          <div class="java-list" id="javaList" hidden></div>
+          <label class="field">
+            <span class="label" data-i18n>Аргументы JVM</span>
+            <input type="text" id="setJvm" spellcheck="false">
+          </label>
+        </div>
+
+        <div class="card">
+          <div class="card-title" data-i18n>Игра</div>
+          <div class="field two">
+            <label><span class="label" data-i18n>Ширина окна</span><input type="number" id="setWidth" min="640"></label>
+            <label><span class="label" data-i18n>Высота окна</span><input type="number" id="setHeight" min="480"></label>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="setSnapshots"><span class="track"></span>
+            <span data-i18n>Показывать снапшоты в списке версий</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="setCloseOnLaunch"><span class="track"></span>
+            <span data-i18n>Сворачивать лаунчер после запуска игры</span>
+          </label>
+        </div>
+
+        <div class="card">
+          <div class="card-title" data-i18n>Обновления лаунчера</div>
+          <label class="toggle">
+            <input type="checkbox" id="setCheckUpdates"><span class="track"></span>
+            <span data-i18n>Проверять обновления при запуске</span>
+          </label>
+          <div class="about">
+            <div class="muted small" id="updateRepoInfo"></div>
+            <button class="ghost-btn wide" id="checkUpdateBtn"><span data-i18n>Проверить сейчас</span></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title" data-i18n>Хранилище</div>
+            <button class="link-btn" id="storageLoad" data-i18n>Посчитать</button>
+          </div>
+          <div id="storageBox" class="storage"><span class="muted small" data-i18n>Нажмите «Посчитать», чтобы увидеть, сколько места занимают версии и сборки.</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" data-i18n>О лаунчере</div>
+          <div class="about">
+            <div>
+              <div><b id="aboutName">Necher Launcher</b> <span class="muted" id="aboutVersion"></span></div>
+              <div class="muted small" id="aboutDir"></div>
+            </div>
+            <button class="ghost-btn wide" id="openDataBtn"><span data-i18n>Открыть папку данных</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ───── Нижняя панель статуса ───── -->
+  <footer class="statusbar">
+    <div class="status-text" id="statusText"></div>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="status-pct" id="statusPct"></div>
+    <button class="cancel-btn" id="cancelBtn" hidden><span data-i18n>Отменить</span></button>
+  </footer>
+</div>
+
+<!-- ───── Редактор сборки ───── -->
+<div class="modal-backdrop" id="profileModal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="pmTitle"></h2>
+      <button class="icon-x" data-close>×</button>
+    </div>
+    <div class="modal-body">
+      <div class="pm-top">
+        <div class="icon-picker" id="pmIcons"></div>
+        <label class="field grow">
+          <span class="label" data-i18n>Название</span>
+          <input type="text" id="pmName" maxlength="40" data-i18n-ph="Моя сборка" placeholder="Моя сборка">
+        </label>
+      </div>
+
+      <div class="field">
+        <span class="label" data-i18n>Загрузчик модов</span>
+        <div class="segmented" id="pmLoader"></div>
+      </div>
+
+      <div class="field">
+        <span class="label" data-i18n>Версия Minecraft</span>
+        <div class="version-picker">
+          <input type="text" id="pmVersionSearch" data-i18n-ph="Поиск версии, например 1.20.1" placeholder="Поиск версии, например 1.20.1">
+          <label class="toggle small">
+            <input type="checkbox" id="pmSnapshots"><span class="track"></span><span data-i18n>Снапшоты</span>
+          </label>
+        </div>
+        <div class="version-list" id="pmVersionList"></div>
+      </div>
+
+      <div class="field" id="pmLoaderVersionWrap" hidden>
+        <span class="label" data-i18n>Версия загрузчика</span>
+        <select id="pmLoaderVersion"></select>
+      </div>
+
+      <div class="field">
+        <span class="label" data-i18n>Память</span>
+        <div class="ram-row">
+          <label class="toggle small">
+            <input type="checkbox" id="pmRamDefault"><span class="track"></span><span data-i18n>По умолчанию</span>
+          </label>
+          <input type="range" id="pmRam" min="1024" step="512">
+          <div class="ram-value"><b id="pmRamVal">4</b> <span data-i18n>ГБ</span></div>
+        </div>
+      </div>
+
+      <details class="advanced">
+        <summary data-i18n>Дополнительно</summary>
+        <label class="field">
+          <span class="label" data-i18n>Своя Java для этой сборки</span>
+          <div class="input-row">
+            <input type="text" id="pmJava" data-i18n-ph="Как в настройках" placeholder="Как в настройках">
+            <button class="ghost-btn wide" id="pmJavaBrowse"><span data-i18n>Обзор…</span></button>
+          </div>
+        </label>
+        <label class="field">
+          <span class="label" data-i18n>Свои аргументы JVM</span>
+          <input type="text" id="pmJvm" data-i18n-ph="Как в настройках" placeholder="Как в настройках" spellcheck="false">
+        </label>
+        <label class="field">
+          <span class="label" data-i18n>Аргументы игры</span>
+          <input type="text" id="pmGameArgs" placeholder="--demo" spellcheck="false">
+        </label>
+        <div class="row-gap" id="pmEditOnly">
+          <button class="ghost-btn wide" id="pmReinstall"><span data-i18n>Проверить файлы при запуске</span></button>
+          <button class="danger-btn" id="pmDelete"><span data-i18n>Удалить сборку</span></button>
+        </div>
+      </details>
+    </div>
+    <div class="modal-foot">
+      <button class="ghost-btn wide" data-close><span data-i18n>Отмена</span></button>
+      <button class="primary-btn" id="pmSave"><span data-i18n>Сохранить</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ───── Аккаунты ───── -->
+<div class="modal-backdrop" id="accountModal" hidden>
+  <div class="modal small">
+    <div class="modal-head">
+      <h2 data-i18n>Аккаунты</h2>
+      <button class="icon-x" data-close>×</button>
+    </div>
+    <div class="modal-body">
+      <div class="account-list" id="accountList"></div>
+      <button class="ms-btn" id="msLoginBtn">
+        <svg viewBox="0 0 21 21"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
+        <span id="msLoginLabel"></span>
+      </button>
+      <p class="hint center" data-i18n>Откроется официальное окно входа Microsoft. Пароль вводится только там — лаунчер его не видит.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ───── Проект Modrinth ───── -->
+<div class="modal-backdrop" id="projectModal" hidden>
+  <div class="modal wide">
+    <div class="modal-head">
+      <div class="proj-head">
+        <img class="proj-icon" id="prjIcon" alt="">
+        <div>
+          <h2 id="prjTitle"></h2>
+          <div class="muted small" id="prjMeta"></div>
+        </div>
+      </div>
+      <button class="icon-x" data-close>×</button>
+    </div>
+    <div class="modal-body">
+      <p id="prjDesc"></p>
+      <div class="gallery" id="prjGallery"></div>
+      <div class="links" id="prjLinks"></div>
+      <div class="card-title" data-i18n>Версии</div>
+      <div class="list compact" id="prjVersions"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ───── Статья ───── -->
+<div class="modal-backdrop" id="articleModal" hidden>
+  <div class="modal wide">
+    <div class="modal-head">
+      <h2 id="artTitle"></h2>
+      <button class="icon-x" data-close>×</button>
+    </div>
+    <div class="modal-body article" id="artBody"></div>
+  </div>
+</div>
+
+<!-- ───── Вылет игры ───── -->
+<div class="modal-backdrop" id="crashModal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h2 class="danger-title" data-i18n>Игра вылетела</h2>
+      <button class="icon-x" data-close>×</button>
+    </div>
+    <div class="modal-body">
+      <div class="muted small" id="crashDesc"></div>
+      <ul class="hints" id="crashHints"></ul>
+      <pre class="console mini" id="crashDetails" hidden></pre>
+    </div>
+    <div class="modal-foot">
+      <button class="ghost-btn wide" id="crashReport"><span data-i18n>Открыть отчёт</span></button>
+      <button class="ghost-btn wide" id="crashLog"><span data-i18n>Журнал</span></button>
+      <button class="primary-btn" id="crashShare"><span data-i18n>Поделиться журналом</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ───── Сервер ───── -->
+<div class="modal-backdrop" id="serverModal" hidden>
+  <div class="modal small">
+    <div class="modal-head">
+      <h2 id="svTitle"></h2>
+      <button class="icon-x" data-close>×</button>
+    </div>
+    <div class="modal-body">
+      <label class="field"><span class="label" data-i18n>Название</span><input type="text" id="svName" maxlength="60"></label>
+      <label class="field"><span class="label" data-i18n>Адрес</span><input type="text" id="svAddr" placeholder="play.example.com"></label>
+    </div>
+    <div class="modal-foot">
+      <button class="ghost-btn wide" data-close><span data-i18n>Отмена</span></button>
+      <button class="primary-btn" id="svSave"><span data-i18n>Сохранить</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ───── Просмотр скриншота ───── -->
+<div class="lightbox" id="lightbox" hidden>
+  <img id="lbImg" alt="">
+  <div class="lb-bar">
+    <button class="ghost-btn" id="lbPrev">‹</button>
+    <span id="lbName" class="muted small"></span>
+    <button class="ghost-btn" id="lbNext">›</button>
+    <button class="ghost-btn wide" id="lbOpen"><span data-i18n>Открыть</span></button>
+    <button class="danger-btn" id="lbDelete"><span data-i18n>Удалить</span></button>
+    <button class="ghost-btn" id="lbClose">×</button>
+  </div>
+</div>
+
+<!-- ───── Подтверждение ───── -->
+<div class="modal-backdrop" id="confirmModal" hidden>
+  <div class="modal small">
+    <div class="modal-head"><h2 id="cfTitle"></h2></div>
+    <div class="modal-body">
+      <p id="cfText"></p>
+      <label class="toggle" id="cfExtraWrap" hidden>
+        <input type="checkbox" id="cfExtra"><span class="track"></span><span id="cfExtraLabel"></span>
+      </label>
+    </div>
+    <div class="modal-foot">
+      <button class="ghost-btn wide" id="cfCancel"><span data-i18n>Отмена</span></button>
+      <button class="danger-btn" id="cfOk"></button>
+    </div>
+  </div>
+</div>
+
+<div class="menu" id="popMenu" hidden></div>
+<div class="toasts" id="toasts"></div>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
