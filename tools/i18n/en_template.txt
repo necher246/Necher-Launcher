@@ -1,0 +1,517 @@
+1|(+ dependencies: {n})
+2|(backup saved)
+3|+ Add to list
+4|+ Add
+5|CurseForge rejected the API key. Check it in curseforge_key.txt.
+6|Discord & worlds
+7|Forge {version} can't be installed automatically.
+8|Java not found at: {path}
+9|Java couldn't allocate that much memory. Lower the RAM or install 64-bit Java.
+10|Mojang's Java for each version (recommended)
+11|Microsoft returned an error: {err}
+12|Microsoft didn't return an authorization code. Please try again.
+13|Microsoft rejected the sign-in: {err}
+14|PvP
+15|Xbox Live rejected the sign-in (code {code}).
+16|Xbox Live isn't available in this account's country.
+17|Xbox denied the sign-in (XErr {code}).
+18|{h} h {m} min
+19|{loader} for Minecraft {mc} was not found.
+20|{loader} doesn't support Minecraft {mc}.
+21|{loader} isn't supported by this library version.
+22|{loader} was installed but its version wasn't found. Please try again.
+23|{m} min
+24|{n} d ago
+25|{n} min ago
+26|{n} h ago
+27|Auto
+28|Worlds backed up: {list}
+29|Automatic (Mojang's Java)
+30|Auto-jump
+31|The author disabled downloads through third-party apps. Download the map on the website and import the .zip: {url}
+32|Auto-install is only available for the .exe version on Windows.
+33|Address
+34|No accounts yet
+35|The account needs age verification on xbox.com.
+36|Accounts
+37|Active
+38|Anarchy
+39|JVM arguments
+40|Game arguments
+41|B
+42|No password: singleplayer, LAN and servers without license checks work. Skins and licensed servers aren't available.
+43|No cape
+44|Skin library
+45|Libraries
+46|A new instance will be created and mods will be downloaded automatically.
+47|The default Minecraft skin will be set.
+48|Fast
+49|A Fabric mod ended up in a Forge instance (or vice versa). Check the mod loader.
+50|The archive has no Minecraft world (level.dat not found).
+51|Playing
+52|This PC has {n} GB. Vanilla needs 2–4 GB, big modpacks 6–8 GB.
+53|In the launcher
+54|The modpack doesn't specify a Minecraft version.
+55|The mods folder has duplicates of the same mod. Remove the extra versions.
+56|Vanilla game, but with maximum FPS.
+57|Your name in the group
+58|Versions
+59|No versions yet.
+60|Minecraft version
+61|Loader version
+62|Version not found.
+63|VSync
+64|The graphics driver doesn't support OpenGL. Update your graphics driver.
+65|Wiki
+66|Enable
+67|Sign in with Microsoft to change your skin and cape.
+68|Sign in to play
+69|Sign in
+70|Sign in with Microsoft
+71|Restore
+72|All
+73|All categories
+74|All news →
+75|All instances →
+76|All files
+77|Join
+78|Join with a code
+79|Everything is up to date
+80|Sign-in cancelled.
+81|Sign in with Microsoft
+82|You're in the group! Friends will appear within a minute.
+83|Choosing an instance
+84|Select
+85|Game output and launcher messages — handy when something won't start.
+86|Survival
+87|Survival+
+88|Sign out
+89|Exit full screen (F11)
+90|Disable
+91|High FPS, zoom, handy HUD — for PvP servers.
+92|Window height
+93|Move up
+94|GB
+95|Home
+96|Guest
+97|Ready
+98|Graphics
+99|Group created — copy the code and send it to your friends
+100|Render distance
+101|Simulation distance
+102|Back up worlds after every session
+103|Fancy
+104|For {loader}, pick a specific Minecraft version — loaders aren't released right away.
+105|Mods need an instance with a mod loader (Fabric, Forge, Quilt or NeoForge).
+106|Low-end PC
+107|Add
+108|Add from catalog
+109|Add server
+110|Add file
+111|Files added: {n}
+112|Welcome, {name}!
+113|Advanced
+114|A new launcher version is available: {v}
+115|Updates available: {n}
+116|Your friend plays Minecraft {mc} ({loader}). Create such an instance?
+117|Friends
+118|More
+119|It will be downloaded again when an instance needs it.
+120|Log
+121|Log copied
+122|Finish signing in in the Microsoft window…
+123|Uploading the log to mclo.gs…
+124|Upload PNG…
+125|Downloading Java
+126|Downloading Minecraft {mc}…
+127|Downloading libraries
+128|Downloading map: {name}
+129|Downloading client
+130|Downloading update {version}…
+131|Downloading assets
+132|Loading versions…
+133|Downloading Forge installer
+134|Downloading: {name}
+135|Mod loader
+136|Close the game first — it overwrites settings when it exits.
+137|Close
+138|Launching the game…
+139|Running Forge installer
+140|Running
+141|Sound & controls
+142|Uploaded skins appear here for quick switching.
+143|Defaults for all instances. Each instance can be configured separately.
+144|Game
+145|The game crashed
+146|The game exited with an error (code {code}). See the Log for details.
+147|Game closed (code {code})
+148|Game launched: {name}
+149|The game is already running.
+150|Playing: {name}
+151|Play
+152|The game ran out of memory. Increase RAM in the instance settings.
+153|From template
+154|Changes apply the next time you launch the game.
+155|Changes apply to your Minecraft account immediately.
+156|Edit
+157|Edit server
+158|Import
+159|Import .zip
+160|Import map (.zip)
+161|Importing instance…
+162|Interface
+163|Source: github.com/{repo}
+164|Source code
+165|KB
+166|Same as settings
+167|Same as account
+168|Map “{name}” was added to the instance. Open the Worlds tab.
+169|Map installed: {name}
+170|Maps
+171|Catalog
+172|Map catalog
+173|The map catalog needs a free CurseForge key (see README).
+174|The map catalog needs a free CurseForge key (see README). A map downloaded from a website can be imported from a .zip.
+175|Graphics quality
+176|Classic model
+177|Your group code — send it to your friends
+178|Exit code
+179|Code copied
+180|Mod conflict (Mixin error). Try disabling recently added mods.
+181|Copying instance…
+182|Copy
+183|Backup
+184|Beautiful visuals: Iris + Complementary Shaders.
+185|Launcher
+186|The launcher gives you a code — send it to your friends.
+187|The launcher picks a recent Minecraft version and installs Fabric and the right mods.
+188|Licensed
+189|MB
+190|Max FPS
+191|Decreased
+192|Minigames
+193|Minimap, world map, helpful tooltips and optimization.
+194|Minimal
+195|Minimal load: every optimization and less memory.
+196|The world will be removed from the instance.
+197|World restored: {name}
+198|World not found.
+199|World deleted
+200|No worlds yet — create one in the game.
+201|Worlds
+202|No mods yet. Add them from the Modrinth catalog or drop .jar files into the mods folder.
+203|Modpack installed: {name}
+204|Modpack installed: {name}. Press Play — the game and loader will be downloaded.
+205|Modpack: downloading files…
+206|Modpack: extracting configs…
+207|Modpack: files {n} of {total}
+208|Modpacks
+209|Mods
+210|Mods, modpacks, maps and servers — in one click.
+211|My instance
+212|Music
+213|This account has no capes.
+214|Full screen (F11)
+215|On server {server}
+216|This account doesn't own Minecraft: Java Edition (or no username has been created on minecraft.net yet).
+217|Spectator
+218|Press “Calculate” to see how much space versions and instances take.
+219|Back
+220|Name
+221|Detect
+222|Configure
+223|Configure instance
+224|Settings
+225|Game settings
+226|Game settings saved
+227|Instance settings
+228|Offline
+229|Dependencies not found: {list}
+230|Couldn't upload the log to mclo.gs.
+231|Couldn't load the version list: {err}
+232|Couldn't find a Minecraft version for this template.
+233|Couldn't get the Minecraft profile (code {code}).
+234|Couldn't download {name}: {err}
+235|Missing dependencies or incompatible mods. Details below.
+236|Invalid group code. It looks like nl-… (copy it from your friend in full).
+237|Recent instances
+238|Invalid file name.
+239|Unknown content type.
+240|You can't delete a running instance.
+241|Wrong Java version. Clear the Java path in settings — the launcher will download the right one.
+242|Unsaved world progress may be lost.
+243|No version for Minecraft {mc} and your loader.
+244|No versions for this instance (Minecraft version or loader doesn't match).
+245|No internet — launching offline: singleplayer works, servers are unavailable.
+246|No internet connection or the server isn't responding.
+247|No matching instance
+248|No instances
+249|Can't reach Microsoft servers: {err}
+250|Nickname, e.g. Steve
+251|Nickname: 3 to 16 characters — Latin letters, digits and _.
+252|Nothing found
+253|New instance
+254|No news.
+255|News
+256|News isn't available offline.
+257|Newest
+258|About
+259|Browse…
+260|Update
+261|Update all
+262|Updating {n} of {total}: {name}
+263|No updates.
+264|Minecraft updates
+265|Launcher updates
+266|Updated: {n}
+267|Recently updated
+268|Master volume
+269|One of the mod files is corrupted. Reinstall it.
+270|The sign-in window is already open.
+271|Operation cancelled
+272|Optimization is already installed
+273|Optimization installed: {list}
+274|Optimized
+275|Leave empty — the launcher downloads the right Java for each version.
+276|Stop
+277|Stop game
+278|Stop the game?
+279|Microsoft's response failed verification. Please sign in again.
+280|The official Microsoft sign-in window will open. Your password is entered only there — the launcher never sees it.
+281|Open
+282|Open report
+283|Open folder
+284|Open data folder
+285|Open instance
+286|Cancel
+287|Cancelled
+288|Cancel
+289|Official Minecraft: Java Edition changelogs.
+290|Offline
+291|Offline account
+292|Offline account for testing
+293|Offline account added: {name}
+294|Clear
+295|XSTS error (code {code}).
+296|Sign-in error: {err}
+297|Error: {err}
+298|Memory
+299|Game folder
+300|Backups folder
+301|Worlds folder
+302|Official launcher folder not found: {path}
+303|Before deletion, a world is automatically backed up.
+304|Restarting…
+305|Imported from Minecraft Launcher: {n}
+306|Imported: {n}
+307|Import
+308|Import from Minecraft Launcher
+309|Import from Minecraft Launcher
+310|Cape changed
+311|Capes
+312|Most followed
+313|Relevance
+314|Most downloaded
+315|Default
+316|Picking a Minecraft version…
+317|Finding optimization mods: {n} of {total}
+318|Finding mods: {n} of {total}
+319|Share
+320|Share log
+321|Please wait
+322|Please wait, another operation is in progress.
+323|Please wait…
+324|Search
+325|Search versions, e.g. 1.20.1
+326|Search maps
+327|Search Modrinth
+328|Finding a compatible version and dependencies…
+329|Nobody here yet. Send your friends the code — they'll show up as soon as they open the launcher.
+330|Show more
+331|Show what I'm playing in Discord
+332|Show the server I'm playing on
+333|Show snapshots in the version list
+334|Leave
+335|Leave group
+336|Leave the group?
+337|Field of view (FOV)
+338|Full screen
+339|Fetching modpack…
+340|Get a key
+341|Latest
+342|Latest release
+343|Latest (recommended)
+344|Calculate
+345|Files will be verified and re-downloaded on next launch
+346|Hi, {name}
+347|Adventure
+348|Apply
+349|Join
+350|Cause: {d}
+351|Session problem. Sign out and sign in again.
+352|Check for updates
+353|Check now
+354|Verify files on launch
+355|Checking account…
+356|Checking license…
+357|Checking…
+358|Check for updates on startup
+359|Java path
+360|Maximize
+361|GUI scale
+362|A skin must be 64×64 or 64×32 pixels (this one is {w}×{h}).
+363|Extracting map…
+364|Backup not found.
+365|Backup created
+366|Backup created: {name}
+367|Backup: {n} of {total}
+368|Backups
+369|No backups.
+370|Update repository isn't configured (see README).
+371|Resource packs
+372|No resource packs yet.
+373|Game assets
+374|Modded
+375|Native code crash — often caused by drivers or shaders. Update your driver or disable shaders.
+376|Instance
+377|Instance “{name}” is ready
+378|Instance “{name}” is ready: Minecraft {mc}, mods: {n}. Press Play.
+379|Instance from Necher Launcher
+380|Instance from template
+381|Instance imported: {name}
+382|The instance will be removed from the list. Shared version files stay and can be used by other instances.
+383|Instance not found.
+384|Instance copied
+385|Instance created
+386|Instance saved
+387|Instance deleted
+388|Instances
+389|Reset
+390|Reset to default
+391|Reset skin?
+392|Minimize
+393|Restore
+394|Custom JVM arguments
+395|Minimize the launcher after the game starts
+396|Custom Java for this instance
+397|Duplicate
+398|Minecraft server returned an error: {err}
+399|Minecraft server rejected the sign-in (code {code}).
+400|Server added to “{name}”
+401|The server responded with error {code}.
+402|No servers yet.
+403|Servers
+404|Session expired — please sign in again.
+405|Back
+406|Fabulous
+407|Download
+408|Skin
+409|A skin must be a PNG file.
+410|Skin & cape
+411|Skins and capes can only be changed on a licensed account.
+412|Skin not found.
+413|Skin updated
+414|Skin reset
+415|Skins
+416|Automatic backups to keep per world
+417|No screenshots yet.
+418|Screenshots
+419|Take screenshots in the game with F2.
+420|Too many requests. Wait a minute.
+421|Too many sign-in attempts. Wait a couple of minutes.
+422|Change loader
+423|Switch instance
+424|Change skin
+425|See which friends are playing right now and on which server — and join them in one click.
+426|Snapshot
+427|Snapshots
+428|Sign in with a Microsoft account first.
+429|Launch the instance once first so the loader version is known.
+430|Back it up first
+431|Create
+432|Create group
+433|Create instance
+434|Report an issue
+435|Saved: {path}
+436|Save
+437|Front
+438|Shared with the game: servers added in Minecraft appear here.
+439|Jump straight into the world (Minecraft 1.20+)
+440|Link copied: {url}
+441|Statuses go through the free ntfy.sh service. Only people with the group code can see them. Only your name, instance and server are shared.
+442|Creative
+443|Entity shadows
+444|Compatible only
+445|Slim arms
+446|Couldn't determine the exact cause. Open the log or share it — a link makes it easier to ask for help.
+447|Prison
+448|You have the latest version
+449|Each instance has its own version, loader, mods and worlds.
+450|This Microsoft account has no Xbox profile. Visit xbox.com or minecraft.net once and try again.
+451|This version has no downloadable files.
+452|Delete
+453|Delete “{name}”?
+454|Delete version {v}?
+455|Delete world “{name}”?
+456|Delete backup?
+457|Delete instance
+458|Delete server “{name}”?
+459|Delete screenshot?
+460|Also delete this instance's worlds, mods and settings
+461|Enter the server address.
+462|Install into
+463|Install
+464|Install modpack?
+465|Installing {loader} for {mc}…
+466|Installation complete
+467|No installed Java found — that's fine, the launcher will download it.
+468|Installed
+469|Installed: {title}
+470|File {name} was downloaded corrupted.
+471|The file will be removed from the instance.
+472|File not found.
+473|A skin file is a 64×64 PNG. Uploaded skins are saved to the library.
+474|Files
+475|Filter by name
+476|Hardcore
+477|Storage
+478|Accent color
+479|Particles
+480|What's new
+481|You'll need the group code to come back.
+482|To enable the status, set DISCORD_APP_ID in launcher/config.py (see README).
+483|Mouse sensitivity
+484|Template not found.
+485|No shaders yet. Shaders on Fabric/Quilt need the Iris mod.
+486|Shaders
+487|Window width
+488|Export to .mrpack (Modrinth)
+489|Export to .zip (with worlds)
+490|Export: {n} of {total}
+491|This is a child account — an adult needs to add it to a Microsoft Family.
+492|This isn't a .zip archive with a Minecraft world.
+493|This isn't a Modrinth modpack (.mrpack).
+494|Language
+495|Game language
+496|Brightness
+497|auto
+498|will be installed on launch
+499|installed
+500|never launched
+501|in use
+502|code
+503|copy
+504|mods: {n}
+505|ms
+506|on server {server}
+507|unused
+508|offline
+509|online
+510|by {author}
+511|open log
+512|snapshot
+513|just now
+514|another instance is running
+515|with a Microsoft account
+516|cheats
+517|⚡ Optimize

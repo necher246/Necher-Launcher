@@ -25,7 +25,7 @@
   }
 
   const state = {
-    app: { name: "Necher Launcher", version: "2.0.0 (демо)", data_dir: "C:\\Users\\Player\\AppData\\Roaming\\.necherlauncher", platform: "win32", update_repo: "necher/necher-launcher", frozen: false },
+    app: { name: "Necher Launcher", version: "1.1.0 (демо)", data_dir: "C:\\Users\\Player\\AppData\\Roaming\\.necherlauncher", platform: "win32", update_repo: "necher246/Necher-Launcher", frozen: false },
     settings: { ram_mb: 4096, java_path: "", jvm_args: "-XX:+UseG1GC", show_snapshots: false, close_on_launch: false, width: 1280, height: 720, language: "ru", accent: "ember", check_updates: true, news_snapshots: false },
     accounts: { active: { uuid: "069a79f444e94726a5befca90e38aaf5", name: "Steve", active: true },
       accounts: [{ uuid: "069a79f444e94726a5befca90e38aaf5", name: "Steve", active: true }] },
@@ -39,7 +39,19 @@
     icons: ["grass", "stone", "diamond", "gold", "redstone", "emerald", "ender", "netherite", "lapis", "copper", "tnt", "obsidian"],
     loaders: ["vanilla", "fabric", "forge", "quilt", "neoforge"],
     total_ram_mb: 16384, running: null, busy: false, task: "", window: { maximized: false, fullscreen: false },
-    update: { version: "2.1.0", notes: "• Новые шейдеры\n• Исправления", page: "https://github.com", asset: "", size: 0, can_install: true },
+    templates: [
+      { id: "optimized", name: "Оптимизированная", desc: "Ванильная игра, но с максимальным FPS.", icon: "emerald", count: 8 },
+      { id: "survival", name: "Выживание+", desc: "Мини-карта, карта мира, полезные подсказки и оптимизация.", icon: "grass", count: 11 },
+      { id: "pvp", name: "PvP", desc: "Высокий FPS, зум, удобный HUD — для серверов с PvP.", icon: "redstone", count: 10 },
+      { id: "shaders", name: "Шейдеры", desc: "Красивая картинка: Iris + Complementary Shaders.", icon: "gold", count: 7 },
+      { id: "lowend", name: "Для слабого ПК", desc: "Минимум нагрузки: все оптимизации и меньше памяти.", icon: "stone", count: 9 }],
+    discord_available: true,
+    maps_available: true,
+    friends: { code: "nl-Xk2a9QpL7rT4vWz1", error: "", friends: [
+      { id: "f1", nick: "Alex", state: "playing", instance: "Выживание", mc: "1.21.1", loader: "Fabric", server: "play.friends.ru:25565", online: true, t: now - 30 },
+      { id: "f2", nick: "Jeb", state: "launcher", online: true, t: now - 50 },
+      { id: "f3", nick: "Notch", state: "offline", online: false, t: now - 7200 }] },
+    update: { version: "1.2.0", notes: "• Новые шейдеры\n• Исправления", page: "https://github.com", asset: "", size: 0, can_install: true },
   };
   const content = {
     mod: [
@@ -57,6 +69,7 @@
       ["Mod Menu", "Список модов и их настройки прямо в игре.", 70e6, "Prospector"], ["Xaero's Minimap", "Мини-карта с путевыми точками.", 45e6, "xaero96"]],
     modpack: [["Fabulously Optimized", "Сборка для максимальной производительности.", 9e6, "robotkoer"], ["Cobblemon Official", "Покемоны в Minecraft.", 5e6, "Cobblemon"]],
     resourcepack: [["Fresh Animations", "Живые анимации мобов.", 12e6, "FreshLX"], ["Faithful 32x", "Классические текстуры в 32x.", 20e6, "Faithful"]],
+    map: [["Parkour Paradise", "Сотни уровней паркура разной сложности.", 2.4e6, "Hielke"], ["Diversity 3", "Мульти-жанровая карта: паркур, головоломки, PvE.", 1.1e6, "qmagnet"], ["Skyblock Original", "Классический скайблок от Noobcrew.", 3.5e6, "Noobcrew"]],
     shader: [["Complementary Shaders", "Красивые и быстрые шейдеры.", 30e6, "EminGT"], ["BSL Shaders", "Яркие кинематографичные шейдеры.", 25e6, "capttatsu"]],
   };
   const news = [
@@ -108,7 +121,19 @@
       check_content_updates: async () => ok({ updates: [{ file: "sodium-fabric-0.6.5.jar", title: "Sodium", from: "0.6.5", to: "0.6.6", project_id: "AANobbMI", version_id: "v" }] }),
       apply_content_updates: async (pid, kind) => fakeTask("content", { pid, kind }),
       modrinth_search: async ({ kind, query }) => ok({ total: 2, hits: hits[kind].filter((h) => !query || h[0].toLowerCase().includes(query.toLowerCase()))
-        .map(([title, description, downloads, author], i) => ({ id: title === "Sodium" ? "AANobbMI" : `${kind}${i}`, title, description, downloads, follows: Math.round(downloads / 300), author, icon: "", categories: ["optimization", "fabric"] })) }),
+        .map(([title, description, downloads, author], i) => ({ id: title === "Sodium" ? "AANobbMI" : `${kind}${i}`, title, description, downloads, follows: Math.round(downloads / 300), author, icon: "", kind, versions: kind === "map" ? ["1.20.1", "1.19.4"] : [], categories: kind === "map" ? ["Parkour"] : ["optimization", "fabric"] })) }),
+      map_categories: async () => ok({ categories: [{ id: 1, name: "Adventure" }, { id: 2, name: "Parkour" }, { id: 3, name: "Puzzle" }, { id: 4, name: "Survival" }] }),
+      install_map: async (pid) => fakeTask("worlds", { pid }),
+      import_world_zip: async (pid) => fakeTask("worlds", { pid }),
+      server_catalog: async () => ok({ source: "github", servers: [
+        { name: "Hypixel", ip: "mc.hypixel.net", category: "minigames", lang: "en", desc: "SkyBlock, BedWars, SkyWars and dozens of minigames" },
+        { name: "Wynncraft", ip: "play.wynncraft.com", category: "rpg", lang: "en", desc: "The largest Minecraft MMORPG" },
+        { name: "2b2t", ip: "2b2t.org", category: "anarchy", lang: "en", desc: "The oldest anarchy server — no rules" },
+        { name: "FunTime", ip: "mc.funtime.su", category: "survival", lang: "ru", desc: "Гриферское выживание, мини-игры" }] }),
+      get_game_options: async () => ok({ options: { exists: true, fov: 85, renderDistance: 16, simulationDistance: 10, maxFps: 260, guiScale: 2, graphicsMode: 1, enableVsync: false, fullscreen: false, entityShadows: true, particles: 1, brightness: 60, mouseSensitivity: 100, autoJump: false, volumeMaster: 80, volumeMusic: 30, lang: "ru_ru" } }),
+      save_game_options: async () => ok(),
+      migrate_scan: async () => ({ found: true, path: "C:\\Users\\Player\\AppData\\Roaming\\.minecraft", saves: 4, resourcepacks: 2, shaderpacks: 0, servers: true, options: true }),
+      migrate_run: async (pid) => fakeTask("worlds", { pid }),
       modrinth_project: async (id) => ok({ project: { id, title: "Sodium", description: "Современный движок рендеринга для Minecraft.", icon: "", downloads: 92e6, follows: 25000, categories: ["optimization", "fabric"], kind: "mod", gallery: [], links: { source_url: "https://github.com" }, slug: "sodium" },
         versions: [{ id: "v1", name: "Sodium 0.6.6", number: "0.6.6", type: "release", loaders: ["fabric", "quilt"], games: ["1.21.1"], date: "2024-12-01" }, { id: "v2", name: "Sodium 0.6.5", number: "0.6.5", type: "beta", loaders: ["fabric"], games: ["1.21.1"], date: "2024-11-01" }] }),
       modrinth_install: async (pid, id, kind) => fakeTask("content", { pid, kind }),
@@ -122,7 +147,7 @@
       backup_world: async () => fakeTask("worlds", {}), delete_world: async () => fakeTask("worlds", {}),
       restore_backup: async () => ok({ folder: "Новый мир (2)" }), delete_backup: async () => ok(),
       list_servers: async () => ok({ servers: [{ name: "Hypixel", ip: "mc.hypixel.net" }, { name: "Сервер друзей", ip: "play.friends.ru:25570" }] }),
-      ping_server: async (ip) => (ip.includes("hypixel") ? { online: true, motd: "Hypixel Network [1.8-1.21]", players: 31254, max: 200000, version: "Requires MC 1.8 / 1.21", ping: 142 } : { online: false }),
+      ping_server: async (ip) => (ip.includes("2b2t") ? { online: false } : { online: true, motd: ip.includes("hypixel") ? "Hypixel Network [1.8-26.2]" : "Welcome!", players: ip.includes("hypixel") ? 31254 : 1840, max: 200000, version: "1.8-26.2", ping: 142 }),
       save_server: async () => ok(), remove_server: async () => ok(), move_server: async () => ok(),
       play_server: async (pid) => window.pywebview.api.play(pid), play_world: async (pid) => window.pywebview.api.play(pid),
       list_screenshots: async () => ok({ items: [{ file: "2024-12-01_18.30.12.png", time: now }, { file: "2024-11-28_20.11.40.png", time: now - 9e4 }, { file: "2024-11-20_15.02.01.png", time: now - 9e5 }] }),
@@ -145,6 +170,13 @@
       install_update: async () => fakeTask("update", {}),
       share_log: async () => ok({ url: "https://mclo.gs/demo123" }),
       cancel_task: async () => ok(),
+      add_offline_account: async (name) => { const a = { uuid: "off" + name, name, active: true, offline: true }; state.accounts.accounts.forEach((x) => (x.active = false)); state.accounts.accounts.push(a); state.accounts.active = a; return ok(state.accounts); },
+      optimize_profile: async (pid) => fakeTask("content", { pid, kind: "mod" }),
+      create_from_template: async () => fakeTask("modpack", { pid: "a1" }, 20),
+      friends_state: async () => state.friends,
+      friends_create: async () => { state.friends.code = "nl-NewGroup12345abc"; return ok(state.friends); },
+      friends_join: async (c) => (c.startsWith("nl-") ? ok({ ...state.friends, code: c }) : { ok: false, error: "Неверный код группы." }),
+      friends_leave: async () => ok({ code: "", friends: [] }),
       kill_game: async () => { emit("game", { stage: "stopped" }); return ok(); },
       minimize: async () => {}, close: async () => {},
       toggle_maximize: (() => { let m = false; return async () => ({ maximized: (m = !m), fullscreen: false }); })(),

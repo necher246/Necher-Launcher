@@ -25,7 +25,9 @@ Versions, mods, instances, skins and servers — all in one window, no setup req
 
 ### Worlds & servers
 - 🌍 **Worlds** — jump straight into a world, back it up and restore it. Worlds are backed up automatically after every session and before deletion.
+- 🗺️ **Map catalog** — download adventure, parkour, puzzle and other maps from CurseForge right into an instance, or import any map from a `.zip`.
 - 🖥️ **Servers** — see player count and ping, join in one click.
+- 🌐 **Server catalog** — popular servers by category (mini-games, survival, PvP, anarchy…), with live online count. Add to an instance or play in one click.
 - 🖼️ **Screenshots** — browse your in-game screenshots in a gallery.
 
 ### Friends & sharing
@@ -38,11 +40,13 @@ Versions, mods, instances, skins and servers — all in one window, no setup req
 - 🧪 **Offline account for testing** — play singleplayer and LAN with just a nickname.
 
 ### And more
+- 🎛️ **Game settings in the launcher** — FOV, render distance, FPS limit, graphics, brightness, sounds, game language and more, per instance.
+- 🚚 **Move from Minecraft Launcher** — bring your worlds, resource packs, shaders, servers and settings over in one click.
 - 👕 **Skins & capes** — preview, upload and switch skins, choose your cape, keep a skin library.
 - 💥 **Crash helper** — explains why the game crashed and how to fix it, and lets you share the log with a link.
 - 📰 **Minecraft news** — official changelogs right in the launcher.
 - ⏱️ **Playtime tracking** for every instance.
-- 🎨 **6 color themes**, 🌐 **5 languages**: English, Русский, Deutsch, Français, Español.
+- 🎨 **6 color themes**, 🌐 **17 languages**: English, Русский, Українська, Беларуская, Қазақша, Deutsch, Français, Español, Português, Polski, Türkçe, Italiano, Tiếng Việt, Bahasa Indonesia, 中文, 日本語, 한국어.
 - 🔄 **Auto-update** — new launcher versions install with one click.
 
 ---
@@ -101,9 +105,11 @@ python main.py
 Or just run `start.bat` (Windows) / `start.sh` (Linux, macOS) to set everything up automatically.
 
 - Open `ui/index.html` in a browser to preview the interface in demo mode.
-- **Translations** live in `tools/translations_en.py` and `tools/translations_dfe.py`. After editing, run `python tools/build_i18n.py`.
+- **Translations** live in `tools/translations_en.py`, `tools/translations_dfe.py` and `tools/i18n/<code>.txt` (numbered lines matching `tools/i18n/keys.txt`). After editing, run `python tools/build_i18n.py`.
+- **Map catalog:** get a free API key at [console.curseforge.com](https://console.curseforge.com) → *API Keys*, and put it into `CURSEFORGE_API_KEY` in `launcher/config.py` (or into a `curseforge_key.txt` file next to the exe).
+- **Server catalog** is loaded from `servers.json` in this repository, so you can edit the list on GitHub without a new release. The copy built into the exe is used offline.
 - **Discord status:** create an app at [discord.com/developers](https://discord.com/developers/applications), upload an image named `logo` under *Rich Presence → Art Assets*, and put the Application ID into `DISCORD_APP_ID` in `launcher/config.py`.
-- Releases are built automatically: push a tag like `v1.0.1` and GitHub Actions builds `NecherLauncher.exe` and attaches it to the release.
+- To make a release, run `build_exe.bat`, then create a GitHub release with a tag like `v1.2.0` and attach `dist/NecherLauncher.exe`.
 
 ---
 

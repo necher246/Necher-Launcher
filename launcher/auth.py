@@ -6,7 +6,10 @@
 """
 from __future__ import annotations
 
+import hashlib
+import re
 import secrets
+import uuid as uuidlib
 import threading
 import time
 from urllib.parse import parse_qs, urlencode, urlparse
@@ -133,7 +136,8 @@ class AccountManager:
     def payload(self) -> dict:
         d = self.store.data
         accounts = [
-            {"uuid": uid, "name": a.get("name", "?"), "active": uid == d.get("active")}
+            {"uuid": uid, "name": a.get("name", "?"), "active": uid == d.get("active"),
+             "offline": bool(a.get("offline"))}
             for uid, a in d.get("accounts", {}).items()
         ]
         active = next((a for a in accounts if a["active"]), None)
@@ -152,6 +156,22 @@ class AccountManager:
             if self.store.data.get("active") == uid:
                 self.store.data["active"] = next(iter(self.store.data["accounts"]), None)
             self.store.save()
+
+    # ── офлайн-аккаунт (для тестов, LAN и одиночной игры) ───────────────────
+    def add_offline(self, name: str) -> dict:
+        name = (name or "").strip()
+        if not re.fullmatch(r"[A-Za-z0-9_]{3,16}", name):
+            raise AuthError(tr("Ник: от 3 до 16 символов — латинские буквы, цифры и _."))
+        uid = offline_uuid(name)
+        with self._lock:
+            self.store.data["accounts"][uid] = {"name": name, "offline": True}
+            self.store.data["active"] = uid
+            self.store.save()
+        return {"uuid": uid, "name": name}
+
+    def active_is_offline(self) -> bool:
+        uid = self.store.data.get("active")
+        return bool(uid and self.store.data["accounts"].get(uid, {}).get("offline"))
 
     # ── вход ────────────────────────────────────────────────────────────────
     @staticmethod
@@ -199,6 +219,8 @@ class AccountManager:
             acct = self.store.data["accounts"].get(uid) if uid else None
             if not acct:
                 raise AuthError(tr("Сначала войдите в аккаунт Microsoft."))
+            if acct.get("offline"):
+                return {"username": acct["name"], "uuid": uid, "token": "0", "offline": True}
             cached = self._session.get(uid)
             if not cached or time.time() - cached[1] > TOKEN_TTL:
                 self._refresh(uid)
@@ -214,6 +236,8 @@ class AccountManager:
         return {"username": acct["name"], "uuid": uid, "token": "0", "offline": True}
 
     def token(self) -> str:
+        if self.active_is_offline():
+            raise AuthError(tr("Скин и плащ можно менять только на лицензионном аккаунте."))
         return self.launch_credentials()["token"]
 
     def _refresh(self, uid: str) -> None:
@@ -225,3 +249,11 @@ class AccountManager:
             raise AuthError(tr("Сессия устарела — войдите в аккаунт заново.")) from None
         mc = _minecraft_from_ms(ms["access_token"])
         self._store(mc, ms.get("refresh_token") or acct.get("refresh_token", ""))
+
+
+def offline_uuid(name: str) -> str:
+    """UUID офлайн-игрока — так же, как его считает сам Minecraft."""
+    h = bytearray(hashlib.md5(f"OfflinePlayer:{name}".encode()).digest())
+    h[6] = (h[6] & 0x0F) | 0x30
+    h[8] = (h[8] & 0x3F) | 0x80
+    return uuidlib.UUID(bytes=bytes(h)).hex

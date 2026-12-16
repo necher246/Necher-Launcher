@@ -8,7 +8,8 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 /* ── переводы: ключ — русский текст ── */
 let LANG = "ru";
 function t(ru, vars) {
-  let s = LANG === "en" && window.I18N_EN && window.I18N_EN[ru] ? window.I18N_EN[ru] : ru;
+  const dict = LANG !== "ru" && window.I18N ? window.I18N[LANG] : null;
+  let s = (dict && dict[ru]) || ru;
   if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
   return s;
 }
@@ -22,6 +23,11 @@ function applyI18n() {
 const LATEST = "latest-release";
 const LOADER_NAMES = { vanilla: "Vanilla", fabric: "Fabric", forge: "Forge", quilt: "Quilt", neoforge: "NeoForge" };
 const KIND_FOLDER = { mod: "mods", resourcepack: "resourcepacks", shader: "shaderpacks" };
+const GAME_LANGS = [["en_us", "English"], ["ru_ru", "Русский"], ["de_de", "Deutsch"], ["fr_fr", "Français"], ["es_es", "Español"],
+  ["it_it", "Italiano"], ["pt_br", "Português (Brasil)"], ["pl_pl", "Polski"], ["tr_tr", "Türkçe"], ["uk_ua", "Українська"],
+  ["be_by", "Беларуская"], ["kk_kz", "Қазақша"], ["zh_cn", "简体中文"], ["ja_jp", "日本語"], ["ko_kr", "한국어"],
+  ["vi_vn", "Tiếng Việt"], ["id_id", "Bahasa Indonesia"]];
+const SRV_CATS = { minigames: "Мини-игры", survival: "Выживание", rpg: "RPG", skyblock: "Skyblock", anarchy: "Анархия", prison: "Тюрьма", modded: "С модами", creative: "Творчество" };
 const ACCENTS = { ember: "#ff7a1a", emerald: "#22c55e", sky: "#3b82f6", violet: "#8b5cf6", rose: "#f43f5e", gold: "#eab308" };
 
 const S = {
@@ -215,6 +221,7 @@ function showPage(name) {
   if (name === "catalog") openCatalog();
   if (name === "news") loadNews(true);
   if (name === "skin") loadSkin();
+  if (name === "friends") renderFriends();
 }
 
 const openModal = (id) => ($(id).hidden = false);
@@ -283,7 +290,7 @@ function playtime(sec) {
   const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
   return h ? t("{h} ч {m} мин", { h, m }) : t("{m} мин", { m: Math.max(1, m) });
 }
-const fmtDate = (v) => { const d = new Date(v); return isNaN(d) ? "" : d.toLocaleDateString(LANG === "en" ? "en-US" : "ru-RU", { day: "numeric", month: "short", year: "numeric" }); };
+const fmtDate = (v) => { const d = new Date(v); return isNaN(d) ? "" : d.toLocaleDateString({ en: "en-US", de: "de-DE", fr: "fr-FR", es: "es-ES" }[LANG] || "ru-RU", { day: "numeric", month: "short", year: "numeric" }); };
 const letterIcon = (title, cls = "ri") => `<div class="${cls} ph">${esc((title || "?").trim().charAt(0).toUpperCase())}</div>`;
 const imgIcon = (src, title, cls = "ri") => (src ? `<img class="${cls}" src="${esc(src)}" loading="lazy" onerror="this.outerHTML='${letterIcon(title, cls).replace(/'/g, "&#39;").replace(/"/g, "&quot;")}'">` : letterIcon(title, cls));
 
@@ -296,6 +303,7 @@ function renderAll() {
   renderProfiles();
   renderSettings();
   renderUpdate();
+  renderFriends();
   if (S.page === "instance") renderInstanceHead();
   setProgress({});
 }
@@ -307,10 +315,10 @@ function renderAccount() {
   const img = $("#accountAvatar");
   if (acc) {
     $("#accountName").textContent = acc.name;
-    $("#accountSub").textContent = t("Лицензия");
-    $("#accountSub").className = "account-sub ok";
+    $("#accountSub").textContent = acc.offline ? t("Офлайн-аккаунт") : t("Лицензия");
+    $("#accountSub").className = acc.offline ? "account-sub" : "account-sub ok";
     img.onerror = () => { img.onerror = null; img.src = blockDataURL("grass"); };
-    img.src = `https://mc-heads.net/avatar/${acc.uuid}/64`;
+    img.src = `https://mc-heads.net/avatar/${acc.offline ? encodeURIComponent(acc.name) : acc.uuid}/64`;
   } else {
     $("#accountName").textContent = t("Гость");
     $("#accountSub").textContent = t("Войти через Microsoft");
@@ -322,8 +330,8 @@ function renderAccount() {
   const accounts = S.state.accounts.accounts;
   $("#accountList").innerHTML = accounts.length ? accounts.map((a) => `
     <div class="acc-row ${a.active ? "on" : ""}">
-      <img class="avatar" src="https://mc-heads.net/avatar/${esc(a.uuid)}/64" onerror="this.onerror=null;this.src='${blockDataURL("grass")}'">
-      <div class="n">${esc(a.name)}${a.active ? `<div class="badge">${t("Активный")}</div>` : ""}</div>
+      <img class="avatar" src="https://mc-heads.net/avatar/${esc(a.offline ? a.name : a.uuid)}/64" onerror="this.onerror=null;this.src='${blockDataURL("grass")}'">
+      <div class="n">${esc(a.name)}${a.active ? `<div class="badge">${t("Активный")}</div>` : ""}${a.offline ? `<div class="badge off">${t("Офлайн")}</div>` : ""}</div>
       ${a.active ? "" : `<button class="mini" data-use="${esc(a.uuid)}">${t("Выбрать")}</button>`}
       <button class="mini" data-logout="${esc(a.uuid)}">${t("Выйти")}</button>
     </div>`).join("") : `<div class="empty-acc">${t("Аккаунтов пока нет")}</div>`;
@@ -410,6 +418,7 @@ function profileMenu(anchor, pid) {
     { label: t("Настроить"), action: () => openEditor(pid) },
     { label: t("Папка игры"), action: () => call("open_folder", "game", pid) },
     { label: t("Сделать копию"), action: () => runTask(call("duplicate_profile", pid)) },
+    { label: t("Перенести из Minecraft Launcher"), action: () => openMigrate(pid) },
     "-",
     { label: t("Экспорт в .mrpack (Modrinth)"), action: () => runTask(call("export_profile", pid, "mrpack", false)) },
     { label: t("Экспорт в .zip (с мирами)"), action: () => runTask(call("export_profile", pid, "zip", true)) },
@@ -451,6 +460,8 @@ function setInstTab(tab) {
   $("#tab-worlds").hidden = tab !== "worlds";
   $("#tab-servers").hidden = tab !== "servers";
   $("#tab-screenshots").hidden = tab !== "screenshots";
+  $("#tab-options").hidden = tab !== "options";
+  if (tab === "options") loadOptions();
   if (contentTab) loadContent();
   if (tab === "worlds") loadWorlds();
   if (tab === "servers") loadServers();
@@ -462,6 +473,7 @@ async function loadContent() {
   const { pid, tab } = S.inst;
   const p = profile(pid);
   $("#vanillaNotice").hidden = !(tab === "mod" && p.loader === "vanilla");
+  $("#contentOptimize").hidden = !(tab === "mod" && p.loader !== "vanilla");
   $("#updatesPanel").hidden = true;
   $("#contentList").innerHTML = `<div class="skeleton"></div>`;
   const res = await call("list_content", pid, tab);
@@ -634,9 +646,23 @@ function openCatalog() {
   sel.innerHTML = profiles().map((p) => `<option value="${p.id}">${esc(p.name)} — ${esc(versionLabel(p))} · ${LOADER_NAMES[p.loader]}</option>`).join("");
   sel.value = profile(cur) ? cur : profiles()[0]?.id;
   S.cat.pid = sel.value;
-  $$("#catKinds button").forEach((b) => b.classList.toggle("on", b.dataset.kind === S.cat.kind));
-  $("#catTargetWrap").style.visibility = S.cat.kind === "modpack" ? "hidden" : "visible";
-  $("#catFilterWrap").style.visibility = S.cat.kind === "modpack" ? "hidden" : "visible";
+  const k = S.cat.kind;
+  $$("#catKinds button").forEach((b) => b.classList.toggle("on", b.dataset.kind === k));
+  $("#catTargetWrap").style.visibility = k === "modpack" ? "hidden" : "visible";
+  $("#catFilterWrap").style.visibility = ["modpack", "servers"].includes(k) ? "hidden" : "visible";
+  $(".search-box").style.visibility = k === "servers" ? "hidden" : "visible";
+  $("#catSort").hidden = k === "servers";
+  $("#catCategory").hidden = k !== "map";
+  $("#srvCats").hidden = k !== "servers";
+  $("#mapsNoKey").hidden = !(k === "map" && !S.state.maps_available);
+  $("#catMore").hidden = true;
+  $("#catQuery").dataset.i18nPh = k === "map" ? "Поиск карт" : "Поиск на Modrinth";
+  $("#catQuery").placeholder = t($("#catQuery").dataset.i18nPh);
+  if (k === "servers") { loadServerCatalog(); return; }
+  if (k === "map") {
+    if (!S.state.maps_available) { $("#catList").innerHTML = ""; return; }
+    loadMapCategories();
+  }
   if (!S.cat.hits.length || S.cat.dirty) searchCatalog(true);
 }
 
@@ -654,7 +680,7 @@ async function searchCatalog(reset) {
     await refreshInstalled();
   }
   S.cat.loading = true;
-  const res = await call("modrinth_search", { query: S.cat.query, kind: S.cat.kind, sort: S.cat.sort, offset: S.cat.offset, limit: 24, pid: S.cat.pid, filter: S.cat.filter });
+  const res = await call("modrinth_search", { query: S.cat.query, kind: S.cat.kind, sort: S.cat.sort, offset: S.cat.offset, limit: 24, pid: S.cat.pid, filter: S.cat.filter, category: S.cat.category || null });
   S.cat.loading = false;
   if (seq !== searchSeq || !res) return;
   if (!res.ok) { $("#catList").innerHTML = `<div class="empty">${esc(res.error)}</div>`; return; }
@@ -675,7 +701,8 @@ function renderCatalog() {
         <div class="pt">${esc(h.title)}<small>${t("от {author}", { author: esc(h.author) })}</small></div>
         <div class="pd">${esc(h.description)}</div>
         <div class="pm">
-          <span>⬇ ${fmtNum(h.downloads)}</span><span>♥ ${fmtNum(h.follows)}</span>
+          <span>⬇ ${fmtNum(h.downloads)}</span>${h.kind === "map" ? "" : `<span>♥ ${fmtNum(h.follows)}</span>`}
+          ${(h.versions || []).map((v) => `<span class="tag-chip">${esc(v)}</span>`).join("")}
           ${h.categories.slice(0, 4).map((c) => `<span class="tag-chip">${esc(c)}</span>`).join("")}
         </div>
       </div>
@@ -702,7 +729,7 @@ async function openProject(projectId) {
   openModal("#projectModal");
   $("#prjTitle").textContent = "…"; $("#prjDesc").textContent = ""; $("#prjGallery").innerHTML = ""; $("#prjLinks").innerHTML = "";
   $("#prjVersions").innerHTML = `<div class="skeleton"></div>`; $("#prjMeta").textContent = ""; $("#prjIcon").src = "";
-  const res = await call("modrinth_project", projectId, S.cat.kind === "modpack" ? null : S.cat.pid);
+  const res = await call("modrinth_project", projectId, S.cat.kind === "modpack" ? null : S.cat.pid, S.cat.kind);
   if (!res) return;
   if (!res.ok) { $("#prjVersions").innerHTML = `<div class="empty">${esc(res.error)}</div>`; return; }
   const p = res.project;
@@ -711,8 +738,8 @@ async function openProject(projectId) {
   $("#prjMeta").textContent = `⬇ ${fmtNum(p.downloads)} · ♥ ${fmtNum(p.follows)} · ${p.categories.join(", ")}`;
   $("#prjDesc").textContent = p.description;
   $("#prjGallery").innerHTML = p.gallery.map((g) => `<img src="${esc(g)}" loading="lazy">`).join("");
-  const linkNames = { source_url: t("Исходный код"), wiki_url: t("Вики"), issues_url: t("Сообщить об ошибке"), discord_url: "Discord" };
-  $("#prjLinks").innerHTML = [`<button class="ghost-btn wide" data-url="https://modrinth.com/${esc(p.kind)}/${esc(p.slug)}">Modrinth ↗</button>`]
+  const linkNames = { source_url: t("Исходный код"), wiki_url: t("Вики"), issues_url: t("Сообщить об ошибке"), discord_url: "Discord", website_url: "CurseForge" };
+  $("#prjLinks").innerHTML = (p.kind === "map" ? [] : [`<button class="ghost-btn wide" data-url="https://modrinth.com/${esc(p.kind)}/${esc(p.slug)}">Modrinth ↗</button>`])
     .concat(Object.entries(p.links).map(([k, u]) => `<button class="ghost-btn wide" data-url="${esc(u)}">${linkNames[k]} ↗</button>`)).join("");
   $("#prjVersions").innerHTML = res.versions.length ? res.versions.map((v) => `
     <div class="row">
@@ -722,6 +749,174 @@ async function openProject(projectId) {
       </div>
       <div class="ra"><button class="ghost-btn wide" data-vinstall="${esc(v.id)}" data-vproj="${esc(p.id)}">${t("Установить")}</button></div>
     </div>`).join("") : `<div class="empty">${t("Нет версий для этой сборки (версия Minecraft или загрузчик не подходят).")}</div>`;
+}
+
+/* ═════════════ Друзья ═════════════ */
+function friendStatus(f) {
+  if (!f.online) return { cls: "", text: t("Не в сети") + (f.t ? " · " + timeAgo(f.t) : "") };
+  if (f.state === "playing") {
+    const where = f.server ? t("на сервере {server}", { server: f.server }) : `Minecraft ${f.mc} · ${f.loader}`;
+    return { cls: "playing", text: t("Играет: {name}", { name: f.instance }) + " — " + where };
+  }
+  return { cls: "", text: t("В лаунчере") };
+}
+
+function renderFriends() {
+  const fr = S.state.friends || { code: "", friends: [] };
+  const inGroup = !!fr.code;
+  $("#friendsSetup").hidden = inGroup;
+  $("#friendsGroup").hidden = !inGroup;
+  const online = (fr.friends || []).filter((f) => f.online).length;
+  $("#friendsBadge").hidden = !online;
+  $("#friendsBadge").textContent = online;
+  if (!inGroup) return;
+  $("#friendsCodeShow").textContent = fr.code;
+  if (document.activeElement !== $("#friendsNick")) $("#friendsNick").value = S.state.settings.friends_nick || "";
+  $("#friendsShare").checked = S.state.settings.friends_share_server !== false;
+  const list = fr.friends || [];
+  $("#friendsList").innerHTML = list.length ? list.map((f) => {
+    const st = friendStatus(f);
+    return `<div class="row ${f.online ? "" : "offline"}">
+      <img class="ri round" src="https://mc-heads.net/avatar/${encodeURIComponent(f.nick)}/64" onerror="this.onerror=null;this.src='${blockDataURL("grass")}'">
+      <div class="rt"><div class="t">${esc(f.nick)}</div><div class="friend-status ${st.cls}">${esc(st.text)}</div></div>
+      <div class="ra">${f.online && f.state === "playing" && f.server ? `<button class="primary-btn" data-fjoin="${esc(f.id)}">${t("Присоединиться")}</button>` : ""}</div>
+    </div>`;
+  }).join("") : `<div class="empty">${t("Пока никого нет. Отправьте друзьям код — они появятся здесь, как только откроют лаунчер.")}</div>`;
+}
+
+async function joinFriend(fid) {
+  const f = (S.state.friends.friends || []).find((x) => x.id === fid);
+  if (!f) return;
+  if (!activeAccount()) return openModal("#accountModal");
+  const loaderId = Object.keys(LOADER_NAMES).find((k) => LOADER_NAMES[k] === f.loader) || "vanilla";
+  const same = profiles().find((p) => (p.resolved_mc || p.mc_version) === f.mc && p.loader === loaderId)
+    || profiles().find((p) => (p.resolved_mc || p.mc_version) === f.mc);
+  let pid = same?.id;
+  if (!pid) {
+    const ans = await confirmBox({ title: t("Нет подходящей сборки"), text: t("Друг играет на Minecraft {mc} ({loader}). Создать такую сборку?", { mc: f.mc, loader: f.loader }), ok: t("Создать") });
+    if (!ans.ok) return;
+    const r = await call("save_profile", { name: `${f.loader} ${f.mc}`, mc_version: f.mc, loader: loaderId, icon: "emerald" });
+    if (!r?.ok) return toast(r?.error || "", "error");
+    Object.assign(S.state, { profiles: r.profiles, selected: r.selected });
+    renderHome(); renderProfiles();
+    pid = r.profile.id;
+  }
+  const res = await call("play_server", pid, f.server);
+  if (res && !res.ok) toast(res.error, "error");
+  else showPage("home");
+}
+
+/* ═════════════ Шаблоны ═════════════ */
+function openTemplates() {
+  $("#templateList").innerHTML = (S.state.templates || []).map((tp) => `
+    <button class="tpl" data-tpl="${tp.id}">
+      <div class="block-icon">${blockSVG(tp.icon)}</div>
+      <div class="t">${esc(t(tp.name))}</div>
+      <div class="d">${esc(t(tp.desc))}</div>
+      <div class="n">Fabric · ${t("модов: {n}", { n: tp.count })}</div>
+    </button>`).join("");
+  openModal("#templatesModal");
+}
+
+/* ── карты: категории ── */
+async function loadMapCategories() {
+  if (S.mapCats) return;
+  const r = await call("map_categories");
+  if (!r?.ok) return;
+  S.mapCats = r.categories;
+  $("#catCategory").innerHTML = `<option value="">${t("Все категории")}</option>` + r.categories.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+}
+
+/* ── каталог серверов ── */
+async function loadServerCatalog() {
+  $("#catList").innerHTML = `<div class="skeleton"></div>`.repeat(4);
+  const r = await call("server_catalog");
+  if (!r) return;
+  if (!r.ok) { $("#catList").innerHTML = `<div class="empty">${esc(r.error)}</div>`; return; }
+  S.srv = { list: r.servers, cat: S.srv?.cat || "", status: S.srv?.status || {} };
+  const cats = [...new Set(r.servers.map((x) => x.category).filter(Boolean))];
+  $("#srvCats").innerHTML = [`<span class="chip ${S.srv.cat ? "" : "on"}" data-scat="">${t("Все")}</span>`]
+    .concat(cats.map((c) => `<span class="chip ${S.srv.cat === c ? "on" : ""}" data-scat="${esc(c)}">${esc(t(SRV_CATS[c] || c))}</span>`)).join("");
+  renderServerCatalog();
+  r.servers.forEach(async (x) => {
+    const st = await call("ping_server", x.ip);
+    if (!st) return;
+    S.srv.status[x.ip] = st;
+    const el = $(`[data-srvcard="${CSS.escape(x.ip)}"]`);
+    if (el) el.outerHTML = serverCard(x);
+  });
+}
+
+function serverCard(x) {
+  const st = S.srv.status[x.ip];
+  const online = st ? (st.online ? `<span class="srv-online">● ${fmtNum(st.players)} ${t("онлайн")}</span> · ${st.ping} ${t("мс")}` : `<span class="srv-off">● ${t("недоступен")}</span>`) : "…";
+  return `<div class="proj srv-card" data-srvcard="${esc(x.ip)}">
+    ${st?.icon ? `<img class="pi" src="${esc(st.icon)}">` : `<div class="pi">${blockSVG("stone")}</div>`}
+    <div class="pb">
+      <div class="pt">${esc(x.name)}<small>${esc(x.ip)}</small></div>
+      <div class="pd">${esc(x.desc)}</div>
+      ${st?.motd ? `<div class="motd-line">${esc(st.motd)}</div>` : ""}
+      <div class="pm"><span>${online}</span><span class="tag-chip">${esc(t(SRV_CATS[x.category] || x.category))}</span>${x.lang ? `<span class="tag-chip">${esc(x.lang.toUpperCase())}</span>` : ""}${st?.version ? `<span class="tag-chip">${esc(st.version.slice(0, 30))}</span>` : ""}</div>
+    </div>
+    <div class="pa"><div class="row-gap">
+      <button class="ghost-btn wide" data-srvadd="${esc(x.ip)}" data-srvname="${esc(x.name)}">${t("+ В список")}</button>
+      <button class="primary-btn" data-srvplay="${esc(x.ip)}">${t("Играть")}</button>
+    </div></div>
+  </div>`;
+}
+
+function renderServerCatalog() {
+  const list = S.srv.list.filter((x) => !S.srv.cat || x.category === S.srv.cat);
+  $("#catList").innerHTML = list.map(serverCard).join("") || `<div class="empty">${t("Ничего не найдено")}</div>`;
+}
+
+/* ── настройки игры ── */
+async function loadOptions() {
+  const sel = $("#optLang");
+  if (!sel.options.length) sel.innerHTML = GAME_LANGS.map(([c, n]) => `<option value="${c}">${n}</option>`).join("");
+  const r = await call("get_game_options", S.inst.pid);
+  if (!r?.ok) return r && toast(r.error, "error");
+  const o = r.options;
+  if (!o.exists) {
+    const map = { ru: "ru_ru", en: "en_us", de: "de_de", fr: "fr_fr", es: "es_es", it: "it_it", pt: "pt_br", pl: "pl_pl", tr: "tr_tr", uk: "uk_ua", be: "be_by", kk: "kk_kz", zh: "zh_cn", ja: "ja_jp", ko: "ko_kr", vi: "vi_vn", id: "id_id" };
+    o.lang = map[LANG] || "en_us";
+  }
+  $$("#tab-options [data-opt]").forEach((el) => {
+    const v = o[el.dataset.opt];
+    if (el.type === "checkbox") el.checked = !!v; else el.value = v;
+    if (el.type === "range") { setRangeFill(el); updateOptOut(el); }
+  });
+}
+function updateOptOut(el) {
+  const out = $(`#tab-options [data-out="${el.dataset.opt}"]`);
+  if (!out) return;
+  const v = +el.value, id = el.dataset.opt;
+  out.textContent = id === "maxFps" && v >= 260 ? "∞" : id === "fov" ? `${v}°` : ["brightness", "volumeMaster", "volumeMusic", "mouseSensitivity"].includes(id) ? `${v}%` : v;
+}
+async function saveOptions() {
+  const data = {};
+  $$("#tab-options [data-opt]").forEach((el) => { data[el.dataset.opt] = el.type === "checkbox" ? el.checked : el.tagName === "SELECT" && el.id !== "optLang" ? +el.value : el.type === "range" ? +el.value : el.value; });
+  const r = await call("save_game_options", S.inst.pid, data);
+  if (!r) return;
+  if (!r.ok) return toast(r.error, "error");
+  toast(t("Настройки игры сохранены"), "success");
+}
+
+/* ── перенос из Minecraft Launcher ── */
+async function openMigrate(pid) {
+  const s = await call("migrate_scan");
+  if (!s) return;
+  if (!s.found) return toast(t("Папка официального лаунчера не найдена: {path}", { path: s.path }), "error");
+  $("#migPath").textContent = s.path;
+  const parts = [["saves", t("Миры"), s.saves], ["resourcepacks", t("Ресурспаки"), s.resourcepacks], ["shaderpacks", t("Шейдеры"), s.shaderpacks],
+    ["servers", t("Серверы"), s.servers ? 1 : 0], ["options", t("Настройки игры"), s.options ? 1 : 0]];
+  $("#migParts").innerHTML = parts.map(([id, name, n]) => `<label class="toggle"><input type="checkbox" data-mig="${id}" ${n ? "checked" : "disabled"}><span class="track"></span><span>${name}${typeof n === "number" && !["servers", "options"].includes(id) ? ` (${n})` : ""}</span></label>`).join("");
+  $("#migRun").onclick = () => {
+    const sel = $$("#migParts [data-mig]:checked").map((x) => x.dataset.mig);
+    closeModal("#migrateModal");
+    if (sel.length) runTask(call("migrate_run", pid, sel));
+  };
+  openModal("#migrateModal");
 }
 
 /* ═════════════ Новости ═════════════ */
@@ -776,7 +971,11 @@ async function openArticle(id) {
 
 /* ═════════════ Скин ═════════════ */
 async function loadSkin() {
-  const logged = !!activeAccount();
+  const acc = activeAccount();
+  const logged = !!acc && !acc.offline;
+  const gp = $("#skinGuest p");
+  gp.dataset.ru = acc?.offline ? "Скин и плащ можно менять только на лицензионном аккаунте." : "Войдите в аккаунт Microsoft, чтобы менять скин и плащ.";
+  gp.textContent = t(gp.dataset.ru);
   $(".skin-layout").hidden = !logged;
   $("#skinGuest").hidden = logged;
   if (!logged) return;
@@ -842,6 +1041,11 @@ function renderSettings() {
   $("#setSnapshots").checked = !!st.show_snapshots;
   $("#setCloseOnLaunch").checked = !!st.close_on_launch;
   $("#setCheckUpdates").checked = st.check_updates !== false;
+  $("#setDiscord").checked = st.discord_rpc !== false;
+  $("#setDiscord").disabled = !S.state.discord_available;
+  $("#discordHint").hidden = !!S.state.discord_available;
+  $("#setAutoBackup").checked = st.auto_backup !== false;
+  $("#setBackupKeep").value = st.auto_backup_keep || 5;
   $("#setLang").value = st.language || "ru";
   $("#newsSnapshots").checked = !!st.news_snapshots;
   $("#setAccent").innerHTML = Object.entries(ACCENTS).map(([k, c]) => `<button data-accent="${k}" class="${(st.accent || "ember") === k ? "on" : ""}" style="background:${c}" title="${k}"></button>`).join("");
@@ -878,6 +1082,8 @@ function queueSettingsSave(extra = {}) {
     width: Math.max(640, +$("#setWidth").value || 1280), height: Math.max(480, +$("#setHeight").value || 720),
     show_snapshots: $("#setSnapshots").checked, close_on_launch: $("#setCloseOnLaunch").checked,
     check_updates: $("#setCheckUpdates").checked, language: $("#setLang").value, news_snapshots: $("#newsSnapshots").checked,
+    discord_rpc: $("#setDiscord").checked, auto_backup: $("#setAutoBackup").checked,
+    auto_backup_keep: Math.min(50, Math.max(1, +$("#setBackupKeep").value || 5)),
     ...extra,
   };
   saveTimer = setTimeout(async () => {
@@ -963,6 +1169,7 @@ const handlers = {
   log: (lines) => appendLog(lines),
   toast: ({ text, kind }) => toast(text, kind),
   accounts: (a) => { S.state.accounts = a; renderAccount(); renderPlayButton(); if (S.page === "skin") loadSkin(); },
+  friends: (f) => { S.state.friends = f; renderFriends(); },
   profiles: (p) => { Object.assign(S.state, p); renderHome(); renderProfiles(); if (S.page === "instance") renderInstanceHead(); },
   update: (u) => { S.state.update = u; renderUpdate(); },
   login: ({ stage }) => {
@@ -1213,6 +1420,47 @@ function bind() {
 
   /* сборки */
   $("#newProfileBtn").onclick = () => openEditor();
+  $("#templatesBtn").onclick = openTemplates;
+  $("#templateList").onclick = (ev) => {
+    const b = ev.target.closest("[data-tpl]"); if (!b) return;
+    closeModal("#templatesModal");
+    runTask(call("create_from_template", b.dataset.tpl));
+  };
+  $("#contentOptimize").onclick = () => runTask(call("optimize_profile", S.inst.pid));
+  ["#setDiscord", "#setAutoBackup"].forEach((s) => ($(s).onchange = () => queueSettingsSave()));
+  $("#setBackupKeep").oninput = () => queueSettingsSave();
+
+  /* офлайн-аккаунт */
+  $("#offlineAdd").onclick = async () => {
+    const r = await call("add_offline_account", $("#offlineNick").value);
+    if (!r) return;
+    if (!r.ok) return toast(r.error, "error");
+    S.state.accounts = { accounts: r.accounts, active: r.active };
+    $("#offlineNick").value = "";
+    renderAccount(); renderPlayButton(); closeModal("#accountModal");
+    toast(t("Офлайн-аккаунт добавлен: {name}", { name: r.active.name }), "success");
+  };
+
+  /* друзья */
+  $("#friendsCreate").onclick = async () => { const r = await call("friends_create"); if (r?.ok) { S.state.friends = r; renderFriends(); toast(t("Группа создана — скопируйте код и отправьте друзьям"), "success"); } };
+  $("#friendsJoin").onclick = async () => {
+    const r = await call("friends_join", $("#friendsCode").value);
+    if (!r) return;
+    if (!r.ok) return toast(r.error, "error");
+    S.state.friends = r; renderFriends(); toast(t("Вы в группе! Друзья появятся в списке в течение минуты."), "success");
+  };
+  $("#friendsCopy").onclick = async () => {
+    try { await navigator.clipboard.writeText(S.state.friends.code); } catch { /* нет доступа к буферу */ }
+    toast(t("Код скопирован"), "success");
+  };
+  $("#friendsLeave").onclick = async () => {
+    const ans = await confirmBox({ title: t("Покинуть группу?"), text: t("Чтобы вернуться, понадобится код группы."), ok: t("Покинуть") });
+    if (!ans.ok) return;
+    const r = await call("friends_leave"); if (r) { S.state.friends = r; S.state.settings.friends_group = ""; renderFriends(); }
+  };
+  $("#friendsNick").oninput = () => queueSettingsSave({ friends_nick: $("#friendsNick").value.trim() });
+  $("#friendsShare").onchange = () => queueSettingsSave({ friends_share_server: $("#friendsShare").checked });
+  $("#friendsList").onclick = (ev) => { const b = ev.target.closest("[data-fjoin]"); if (b) joinFriend(b.dataset.fjoin); };
   $("#importBtn").onclick = () => runTask(call("import_pack"));
   $("#cancelBtn").onclick = () => call("cancel_task");
 
@@ -1305,7 +1553,7 @@ function bind() {
   /* каталог */
   $("#catKinds").onclick = (ev) => {
     const b = ev.target.closest("[data-kind]"); if (!b) return;
-    S.cat.kind = b.dataset.kind; S.cat.hits = [];
+    S.cat.kind = b.dataset.kind; S.cat.hits = []; S.cat.category = "";
     openCatalog();
   };
   let qTimer = null;
@@ -1314,7 +1562,27 @@ function bind() {
   $("#catFilter").onchange = (ev) => { S.cat.filter = ev.target.checked; searchCatalog(true); };
   $("#catTarget").onchange = (ev) => { S.cat.pid = ev.target.value; searchCatalog(true); };
   $("#catMore").onclick = () => searchCatalog(false);
-  $("#catList").addEventListener("click", (ev) => {
+  $("#catCategory").onchange = (ev) => { S.cat.category = ev.target.value; searchCatalog(true); };
+  $("#mapsImportZip").onclick = () => S.cat.pid && runTask(call("import_world_zip", S.cat.pid));
+  $("#srvCats").onclick = (ev) => { const c = ev.target.closest("[data-scat]"); if (!c) return; S.srv.cat = c.dataset.scat; $$("#srvCats .chip").forEach((x) => x.classList.toggle("on", x === c)); renderServerCatalog(); };
+  $("#worldsImport").onclick = () => runTask(call("import_world_zip", S.inst.pid));
+  $("#worldsCatalog").onclick = () => { S.cat.kind = "map"; S.cat.pid = S.inst.pid; S.cat.dirty = true; showPage("catalog"); };
+  $("#optSave").onclick = saveOptions;
+  $("#tab-options").addEventListener("input", (ev) => { if (ev.target.type === "range") { setRangeFill(ev.target); updateOptOut(ev.target); } });
+  $("#catList").addEventListener("click", async (ev) => {
+    const sadd = ev.target.closest("[data-srvadd]");
+    if (sadd) {
+      const r = await call("save_server", S.cat.pid, -1, sadd.dataset.srvname, sadd.dataset.srvadd);
+      if (r?.ok) toast(t("Сервер добавлен в «{name}»", { name: profile(S.cat.pid)?.name || "" }), "success"); else if (r) toast(r.error, "error");
+      return;
+    }
+    const splay = ev.target.closest("[data-srvplay]");
+    if (splay) {
+      if (!activeAccount()) return openModal("#accountModal");
+      const r = await call("play_server", S.cat.pid, splay.dataset.srvplay);
+      if (r && !r.ok) toast(r.error, "error"); else showPage("home");
+      return;
+    }
     const inst = ev.target.closest("[data-install]");
     if (inst) { ev.stopPropagation(); installProject(inst.dataset.install); return; }
     const pr = ev.target.closest("[data-proj]");

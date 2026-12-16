@@ -49,6 +49,10 @@
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
         <span data-i18n>Каталог</span>
       </button>
+      <button class="nav-item" data-page="friends">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/></svg>
+        <span data-i18n>Друзья</span><b class="nav-badge" id="friendsBadge" hidden></b>
+      </button>
       <button class="nav-item" data-page="news">
         <svg viewBox="0 0 24 24"><path d="M5 4h11a2 2 0 0 1 2 2v13a1 1 0 0 0 2 0V9"/><path d="M5 4a1 1 0 0 0-1 1v13a2 2 0 0 0 2 2h14"/><path d="M8 8h6M8 12h6M8 16h3"/></svg>
         <span data-i18n>Новости</span>
@@ -143,6 +147,9 @@
           <p class="muted" data-i18n>У каждой сборки — своя версия, загрузчик, моды и миры.</p>
         </div>
         <div class="row-gap">
+          <button class="ghost-btn wide" id="templatesBtn">
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><span data-i18n>Из шаблона</span>
+          </button>
           <button class="ghost-btn wide" id="importBtn">
             <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n>Импорт</span>
           </button>
@@ -188,12 +195,14 @@
         <button data-tab="worlds"><span data-i18n>Миры</span><b class="count" id="cnt-worlds"></b></button>
         <button data-tab="servers"><span data-i18n>Серверы</span><b class="count" id="cnt-servers"></b></button>
         <button data-tab="screenshots"><span data-i18n>Скриншоты</span><b class="count" id="cnt-screenshots"></b></button>
+        <button data-tab="options"><span data-i18n>Настройки игры</span></button>
       </div>
 
       <!-- моды / ресурспаки / шейдеры -->
       <div class="tab-body" id="tab-content">
         <div class="toolbar">
           <input type="text" id="contentFilter" data-i18n-ph="Фильтр по названию" placeholder="Фильтр по названию">
+          <button class="ghost-btn wide" id="contentOptimize"><span data-i18n>⚡ Оптимизировать</span></button>
           <button class="ghost-btn wide" id="contentUpdates"><span data-i18n>Проверить обновления</span></button>
           <button class="ghost-btn wide" id="contentAddFile"><span data-i18n>Добавить файл</span></button>
           <button class="primary-btn" id="contentBrowse">
@@ -212,6 +221,8 @@
       <div class="tab-body" id="tab-worlds" hidden>
         <div class="toolbar">
           <span class="muted grow" data-i18n>Перед удалением мир автоматически сохраняется в резервную копию.</span>
+          <button class="ghost-btn wide" id="worldsCatalog"><span data-i18n>Каталог карт</span></button>
+          <button class="ghost-btn wide" id="worldsImport"><span data-i18n>Импорт карты (.zip)</span></button>
           <button class="ghost-btn wide" id="worldsFolder"><span data-i18n>Папка миров</span></button>
           <button class="ghost-btn wide" id="backupsFolder"><span data-i18n>Папка копий</span></button>
         </div>
@@ -232,6 +243,42 @@
         <div class="list" id="serverList"></div>
       </div>
 
+      <!-- настройки игры -->
+      <div class="tab-body" id="tab-options" hidden>
+        <div class="toolbar">
+          <span class="muted grow" data-i18n>Изменения применятся при следующем запуске игры.</span>
+          <button class="primary-btn" id="optSave"><span data-i18n>Сохранить</span></button>
+        </div>
+        <div class="opt-grid">
+          <div class="card">
+            <div class="card-title" data-i18n>Графика</div>
+            <div class="opt-row"><span data-i18n>Поле зрения (FOV)</span><input type="range" min="30" max="110" step="1" data-opt="fov"><b data-out="fov"></b></div>
+            <div class="opt-row"><span data-i18n>Дальность прорисовки</span><input type="range" min="2" max="32" step="1" data-opt="renderDistance"><b data-out="renderDistance"></b></div>
+            <div class="opt-row"><span data-i18n>Дальность симуляции</span><input type="range" min="5" max="32" step="1" data-opt="simulationDistance"><b data-out="simulationDistance"></b></div>
+            <div class="opt-row"><span data-i18n>Макс. FPS</span><input type="range" min="10" max="260" step="10" data-opt="maxFps"><b data-out="maxFps"></b></div>
+            <div class="opt-row"><span data-i18n>Яркость</span><input type="range" min="0" max="100" step="5" data-opt="brightness"><b data-out="brightness"></b></div>
+            <div class="opt-row"><span data-i18n>Качество графики</span>
+              <select data-opt="graphicsMode"><option value="0" data-i18n>Быстрая</option><option value="1" data-i18n>Детальная</option><option value="2" data-i18n>Сказочная</option></select></div>
+            <div class="opt-row"><span data-i18n>Частицы</span>
+              <select data-opt="particles"><option value="0" data-i18n>Все</option><option value="1" data-i18n>Меньше</option><option value="2" data-i18n>Минимум</option></select></div>
+            <div class="opt-row"><span data-i18n>Размер интерфейса</span>
+              <select data-opt="guiScale"><option value="0" data-i18n>Авто</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+            <label class="toggle"><input type="checkbox" data-opt="enableVsync"><span class="track"></span><span data-i18n>Вертикальная синхронизация</span></label>
+            <label class="toggle"><input type="checkbox" data-opt="fullscreen"><span class="track"></span><span data-i18n>Полноэкранный режим</span></label>
+            <label class="toggle"><input type="checkbox" data-opt="entityShadows"><span class="track"></span><span data-i18n>Тени существ</span></label>
+          </div>
+          <div class="card">
+            <div class="card-title" data-i18n>Звук и управление</div>
+            <div class="opt-row"><span data-i18n>Общая громкость</span><input type="range" min="0" max="100" step="5" data-opt="volumeMaster"><b data-out="volumeMaster"></b></div>
+            <div class="opt-row"><span data-i18n>Музыка</span><input type="range" min="0" max="100" step="5" data-opt="volumeMusic"><b data-out="volumeMusic"></b></div>
+            <div class="opt-row"><span data-i18n>Чувствительность мыши</span><input type="range" min="0" max="200" step="5" data-opt="mouseSensitivity"><b data-out="mouseSensitivity"></b></div>
+            <label class="toggle"><input type="checkbox" data-opt="autoJump"><span class="track"></span><span data-i18n>Автопрыжок</span></label>
+            <div class="card-title" data-i18n>Язык игры</div>
+            <select data-opt="lang" id="optLang"></select>
+          </div>
+        </div>
+      </div>
+
       <!-- скриншоты -->
       <div class="tab-body" id="tab-screenshots" hidden>
         <div class="toolbar">
@@ -247,7 +294,7 @@
       <div class="page-head">
         <div>
           <h1 data-i18n>Каталог</h1>
-          <p class="muted"><span data-i18n>Моды, модпаки, ресурспаки и шейдеры с</span> <b>Modrinth</b></p>
+          <p class="muted" data-i18n>Моды, модпаки, карты и серверы — в один клик.</p>
         </div>
         <div class="target" id="catTargetWrap">
           <span class="label" data-i18n>Устанавливать в</span>
@@ -260,6 +307,8 @@
           <button data-kind="modpack" data-i18n>Модпаки</button>
           <button data-kind="resourcepack" data-i18n>Ресурспаки</button>
           <button data-kind="shader" data-i18n>Шейдеры</button>
+          <button data-kind="map" data-i18n>Карты</button>
+          <button data-kind="servers" data-i18n>Серверы</button>
         </div>
         <div class="search-box">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
@@ -272,12 +321,62 @@
           <option value="newest" data-i18n>Новые</option>
           <option value="updated" data-i18n>Обновлённые</option>
         </select>
+        <select id="catCategory" hidden></select>
         <label class="toggle small" id="catFilterWrap">
           <input type="checkbox" id="catFilter" checked><span class="track"></span><span data-i18n>Только совместимые</span>
         </label>
       </div>
+      <div class="chips cat-chips" id="srvCats" hidden></div>
+      <div class="notice" id="mapsNoKey" hidden>
+        <span data-i18n>Каталогу карт нужен бесплатный ключ CurseForge (инструкция в README). Карту, скачанную с сайта, можно импортировать из .zip.</span>
+        <div class="row-gap">
+          <button class="ghost-btn wide" data-url="https://console.curseforge.com"><span data-i18n>Получить ключ</span></button>
+          <button class="primary-btn" id="mapsImportZip"><span data-i18n>Импорт .zip</span></button>
+        </div>
+      </div>
       <div class="cat-list" id="catList"></div>
       <div class="center-row"><button class="ghost-btn wide" id="catMore" hidden><span data-i18n>Показать ещё</span></button></div>
+    </section>
+
+    <!-- Друзья -->
+    <section class="page" id="page-friends">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n>Друзья</h1>
+          <p class="muted" data-i18n>Смотрите, кто из друзей сейчас играет и на каком сервере — и заходите к ним в один клик.</p>
+        </div>
+      </div>
+      <div id="friendsSetup" class="setup-grid">
+        <div class="card">
+          <div class="card-title" data-i18n>Создать группу</div>
+          <p class="muted" data-i18n>Лаунчер выдаст код — отправьте его друзьям.</p>
+          <button class="primary-btn" id="friendsCreate"><span data-i18n>Создать</span></button>
+        </div>
+        <div class="card">
+          <div class="card-title" data-i18n>Вступить по коду</div>
+          <div class="input-row">
+            <input type="text" id="friendsCode" placeholder="nl-…">
+            <button class="primary-btn" id="friendsJoin"><span data-i18n>Вступить</span></button>
+          </div>
+        </div>
+      </div>
+      <div id="friendsGroup" hidden>
+        <div class="card group-card">
+          <div class="grow">
+            <div class="label" data-i18n>Код вашей группы — отправьте его друзьям</div>
+            <div class="code-row"><code id="friendsCodeShow"></code>
+              <button class="ghost-btn wide" id="friendsCopy"><span data-i18n>Копировать</span></button></div>
+          </div>
+          <div class="group-opts">
+            <label class="field"><span class="label" data-i18n>Ваше имя в группе</span>
+              <input type="text" id="friendsNick" maxlength="24" data-i18n-ph="Как у аккаунта" placeholder="Как у аккаунта"></label>
+            <label class="toggle small"><input type="checkbox" id="friendsShare"><span class="track"></span><span data-i18n>Показывать сервер, на котором я играю</span></label>
+          </div>
+          <button class="link-btn danger-link" id="friendsLeave" data-i18n>Покинуть группу</button>
+        </div>
+        <div class="list" id="friendsList"></div>
+      </div>
+      <p class="hint" data-i18n>Статусы передаются через бесплатный сервис ntfy.sh. Видят их только те, у кого есть код группы. Передаются лишь имя, сборка и сервер.</p>
     </section>
 
     <!-- Новости -->
@@ -379,6 +478,21 @@
               <select id="setLang">
                 <option value="ru">Русский</option>
                 <option value="en">English</option>
+                <option value="de">Deutsch</option>
+                <option value="fr">Français</option>
+                <option value="es">Español</option>
+                <option value="it">Italiano</option>
+                <option value="pt">Português</option>
+                <option value="pl">Polski</option>
+                <option value="tr">Türkçe</option>
+                <option value="uk">Українська</option>
+                <option value="be">Беларуская</option>
+                <option value="kk">Қазақша</option>
+                <option value="zh">中文</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+                <option value="vi">Tiếng Việt</option>
+                <option value="id">Bahasa Indonesia</option>
               </select>
             </label>
             <div>
@@ -430,6 +544,23 @@
           <label class="toggle">
             <input type="checkbox" id="setCloseOnLaunch"><span class="track"></span>
             <span data-i18n>Сворачивать лаунчер после запуска игры</span>
+          </label>
+        </div>
+
+        <div class="card">
+          <div class="card-title" data-i18n>Discord и миры</div>
+          <label class="toggle">
+            <input type="checkbox" id="setDiscord"><span class="track"></span>
+            <span data-i18n>Показывать в Discord, во что я играю</span>
+          </label>
+          <div class="hint" id="discordHint" hidden data-i18n>Чтобы статус заработал, впишите DISCORD_APP_ID в launcher/config.py (инструкция в README).</div>
+          <label class="toggle">
+            <input type="checkbox" id="setAutoBackup"><span class="track"></span>
+            <span data-i18n>Делать резервную копию миров после каждой игры</span>
+          </label>
+          <label class="field inline">
+            <span class="label" data-i18n>Сколько автокопий хранить на каждый мир</span>
+            <input type="number" id="setBackupKeep" min="1" max="50">
           </label>
         </div>
 
@@ -568,6 +699,46 @@
         <span id="msLoginLabel"></span>
       </button>
       <p class="hint center" data-i18n>Откроется официальное окно входа Microsoft. Пароль вводится только там — лаунчер его не видит.</p>
+      <details class="advanced offline-box">
+        <summary data-i18n>Офлайн-аккаунт для тестов</summary>
+        <div class="input-row">
+          <input type="text" id="offlineNick" maxlength="16" data-i18n-ph="Ник, например Steve" placeholder="Ник, например Steve">
+          <button class="ghost-btn wide" id="offlineAdd"><span data-i18n>Добавить</span></button>
+        </div>
+        <p class="hint" data-i18n>Без пароля: работает одиночная игра, LAN и серверы без проверки лицензии. Скины и лицензионные серверы недоступны.</p>
+      </details>
+    </div>
+  </div>
+</div>
+
+<!-- ───── Перенос из Minecraft Launcher ───── -->
+<div class="modal-backdrop" id="migrateModal" hidden>
+  <div class="modal small">
+    <div class="modal-head">
+      <h2 data-i18n>Перенос из Minecraft Launcher</h2>
+      <button class="icon-x" data-close>×</button>
+    </div>
+    <div class="modal-body">
+      <p class="muted small" id="migPath"></p>
+      <div id="migParts" class="mig-parts"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="ghost-btn wide" data-close><span data-i18n>Отмена</span></button>
+      <button class="primary-btn" id="migRun"><span data-i18n>Перенести</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ───── Шаблоны сборок ───── -->
+<div class="modal-backdrop" id="templatesModal" hidden>
+  <div class="modal wide">
+    <div class="modal-head">
+      <h2 data-i18n>Сборка из шаблона</h2>
+      <button class="icon-x" data-close>×</button>
+    </div>
+    <div class="modal-body">
+      <p class="muted" data-i18n>Лаунчер сам подберёт свежую версию Minecraft, поставит Fabric и нужные моды.</p>
+      <div class="templates" id="templateList"></div>
     </div>
   </div>
 </div>

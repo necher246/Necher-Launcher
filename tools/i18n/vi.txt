@@ -1,0 +1,517 @@
+1|(+ phụ thuộc: {n})
+2|(đã lưu bản sao lưu)
+3|+ Vào danh sách
+4|+ Thêm
+5|CurseForge từ chối khóa API. Hãy kiểm tra curseforge_key.txt.
+6|Discord và thế giới
+7|Không thể tự động cài Forge {version}.
+8|Không tìm thấy Java tại: {path}
+9|Java không thể cấp phát nhiều bộ nhớ như vậy. Hãy giảm RAM hoặc cài Java 64-bit.
+10|Java của Mojang cho từng phiên bản (khuyên dùng)
+11|Microsoft trả về lỗi: {err}
+12|Microsoft không trả về mã xác thực. Hãy thử lại.
+13|Microsoft từ chối đăng nhập: {err}
+14|PvP
+15|Xbox Live từ chối đăng nhập (mã {code}).
+16|Xbox Live không khả dụng ở quốc gia của tài khoản này.
+17|Xbox từ chối đăng nhập (XErr {code}).
+18|{h} giờ {m} phút
+19|Không tìm thấy {loader} cho Minecraft {mc}.
+20|{loader} không hỗ trợ Minecraft {mc}.
+21|Phiên bản thư viện này không hỗ trợ {loader}.
+22|Đã cài {loader} nhưng không tìm thấy phiên bản. Hãy thử lại.
+23|{m} phút
+24|{n} ngày trước
+25|{n} phút trước
+26|{n} giờ trước
+27|Tự động
+28|Đã tự động sao lưu thế giới: {list}
+29|Tự động (Java của Mojang)
+30|Tự động nhảy
+31|Tác giả đã tắt tải xuống qua ứng dụng bên thứ ba. Hãy tải bản đồ trên trang web rồi nhập tệp .zip: {url}
+32|Tự động cài chỉ có ở bản .exe trên Windows.
+33|Địa chỉ
+34|Chưa có tài khoản
+35|Tài khoản cần xác minh tuổi trên xbox.com.
+36|Tài khoản
+37|Đang dùng
+38|Vô chính phủ
+39|Tham số JVM
+40|Tham số trò chơi
+41|B
+42|Không mật khẩu: chơi đơn, LAN và máy chủ không kiểm tra bản quyền đều hoạt động. Skin và máy chủ chính thức không khả dụng.
+43|Không có áo choàng
+44|Thư viện skin
+45|Thư viện
+46|Một phiên bản chơi mới sẽ được tạo và mod sẽ được tải tự động.
+47|Skin mặc định của Minecraft sẽ được đặt.
+48|Nhanh
+49|Mod Fabric bị đặt vào phiên bản Forge (hoặc ngược lại). Hãy kiểm tra trình tải mod.
+50|Tệp nén không chứa thế giới Minecraft (không tìm thấy level.dat).
+51|Trong trò chơi
+52|Máy này có {n} GB. Vanilla cần 2–4 GB, modpack lớn cần 6–8 GB.
+53|Trong launcher
+54|Modpack không ghi phiên bản Minecraft.
+55|Thư mục mods có các bản trùng của cùng một mod. Hãy xóa bản thừa.
+56|Trò chơi gốc nhưng với FPS tối đa.
+57|Tên của bạn trong nhóm
+58|Phiên bản
+59|Chưa có phiên bản.
+60|Phiên bản Minecraft
+61|Phiên bản trình tải
+62|Không tìm thấy phiên bản.
+63|Đồng bộ dọc
+64|Trình điều khiển đồ họa không hỗ trợ OpenGL. Hãy cập nhật driver card đồ họa.
+65|Wiki
+66|Bật
+67|Đăng nhập bằng Microsoft để đổi skin và áo choàng.
+68|Đăng nhập để chơi
+69|Đăng nhập
+70|Đăng nhập bằng Microsoft
+71|Khôi phục
+72|Tất cả
+73|Tất cả danh mục
+74|Tất cả tin tức →
+75|Tất cả phiên bản chơi →
+76|Tất cả tệp
+77|Tham gia
+78|Tham gia bằng mã
+79|Mọi thứ đã mới nhất
+80|Đã hủy đăng nhập.
+81|Đăng nhập bằng Microsoft
+82|Bạn đã vào nhóm! Bạn bè sẽ xuất hiện trong vòng một phút.
+83|Đang chọn phiên bản chơi
+84|Chọn
+85|Đầu ra của trò chơi và thông báo launcher — hữu ích khi có gì đó không chạy.
+86|Sinh tồn
+87|Sinh tồn+
+88|Đăng xuất
+89|Thoát toàn màn hình (F11)
+90|Tắt
+91|FPS cao, phóng to, HUD tiện lợi — cho máy chủ PvP.
+92|Chiều cao cửa sổ
+93|Chuyển lên trên
+94|GB
+95|Trang chủ
+96|Khách
+97|Xong
+98|Đồ họa
+99|Đã tạo nhóm — sao chép mã và gửi cho bạn bè
+100|Khoảng cách hiển thị
+101|Khoảng cách mô phỏng
+102|Sao lưu thế giới sau mỗi lần chơi
+103|Đẹp
+104|Với {loader}, hãy chọn phiên bản Minecraft cụ thể — trình tải không ra mắt ngay.
+105|Mod cần phiên bản chơi có trình tải (Fabric, Forge, Quilt hoặc NeoForge).
+106|Máy yếu
+107|Thêm
+108|Thêm từ danh mục
+109|Thêm máy chủ
+110|Thêm tệp
+111|Đã thêm tệp: {n}
+112|Chào mừng, {name}!
+113|Nâng cao
+114|Có phiên bản launcher mới: {v}
+115|Có bản cập nhật: {n}
+116|Bạn của bạn đang chơi Minecraft {mc} ({loader}). Tạo phiên bản chơi như vậy?
+117|Bạn bè
+118|Thêm nữa
+119|Sẽ được tải lại khi phiên bản chơi cần đến.
+120|Nhật ký
+121|Đã sao chép nhật ký
+122|Hoàn tất đăng nhập trong cửa sổ Microsoft…
+123|Đang tải nhật ký lên mclo.gs…
+124|Tải PNG lên…
+125|Đang tải Java
+126|Đang tải Minecraft {mc}…
+127|Đang tải thư viện
+128|Đang tải bản đồ: {name}
+129|Đang tải client
+130|Đang tải bản cập nhật {version}…
+131|Đang tải tài nguyên
+132|Đang tải danh sách phiên bản…
+133|Đang tải trình cài Forge
+134|Đang tải: {name}
+135|Trình tải mod
+136|Hãy đóng trò chơi trước — trò chơi ghi đè cài đặt khi thoát.
+137|Đóng
+138|Đang khởi động trò chơi…
+139|Đang chạy trình cài Forge
+140|Đang chạy
+141|Âm thanh và điều khiển
+142|Skin đã tải lên sẽ hiện ở đây để đổi nhanh.
+143|Mặc định cho mọi phiên bản chơi. Mỗi phiên bản có thể chỉnh riêng.
+144|Trò chơi
+145|Trò chơi bị lỗi
+146|Trò chơi đóng do lỗi (mã {code}). Chi tiết trong nhật ký.
+147|Trò chơi đã đóng (mã {code})
+148|Đã khởi động trò chơi: {name}
+149|Trò chơi đang chạy rồi.
+150|Đang chơi: {name}
+151|Chơi
+152|Trò chơi hết bộ nhớ. Hãy tăng RAM trong cài đặt phiên bản chơi.
+153|Từ mẫu
+154|Thay đổi sẽ áp dụng ở lần chạy trò chơi tiếp theo.
+155|Thay đổi áp dụng ngay vào tài khoản Minecraft của bạn.
+156|Chỉnh sửa
+157|Chỉnh sửa máy chủ
+158|Nhập
+159|Nhập .zip
+160|Nhập bản đồ (.zip)
+161|Đang nhập phiên bản chơi…
+162|Giao diện
+163|Nguồn: github.com/{repo}
+164|Mã nguồn
+165|KB
+166|Như trong cài đặt
+167|Giống tài khoản
+168|Đã thêm bản đồ “{name}” vào phiên bản chơi. Hãy mở tab Thế giới.
+169|Đã cài bản đồ: {name}
+170|Bản đồ
+171|Danh mục
+172|Danh mục bản đồ
+173|Danh mục bản đồ cần khóa CurseForge miễn phí (xem README).
+174|Danh mục bản đồ cần khóa CurseForge miễn phí (xem README). Bản đồ tải từ web có thể nhập từ tệp .zip.
+175|Chất lượng đồ họa
+176|Mẫu cổ điển
+177|Mã nhóm của bạn — gửi cho bạn bè
+178|Mã thoát
+179|Đã sao chép mã
+180|Xung đột mod (lỗi Mixin). Hãy thử tắt các mod mới thêm.
+181|Đang sao chép phiên bản chơi…
+182|Sao chép
+183|Sao lưu
+184|Hình ảnh đẹp: Iris + Complementary Shaders.
+185|Launcher
+186|Launcher sẽ cho bạn một mã — hãy gửi cho bạn bè.
+187|Launcher chọn phiên bản Minecraft mới, cài Fabric và các mod cần thiết.
+188|Bản quyền
+189|MB
+190|FPS tối đa
+191|Giảm
+192|Trò chơi nhỏ
+193|Bản đồ nhỏ, bản đồ thế giới, gợi ý hữu ích và tối ưu hóa.
+194|Tối thiểu
+195|Tải tối thiểu: mọi tối ưu hóa và ít bộ nhớ hơn.
+196|Thế giới sẽ bị xóa khỏi phiên bản chơi.
+197|Đã khôi phục thế giới: {name}
+198|Không tìm thấy thế giới.
+199|Đã xóa thế giới
+200|Chưa có thế giới — hãy tạo trong trò chơi.
+201|Thế giới
+202|Chưa có mod. Hãy thêm từ danh mục Modrinth hoặc thả tệp .jar vào thư mục mods.
+203|Đã cài modpack: {name}
+204|Đã cài modpack: {name}. Nhấn Chơi — trò chơi và trình tải sẽ được tải xuống.
+205|Modpack: đang tải tệp…
+206|Modpack: đang giải nén cấu hình…
+207|Modpack: tệp {n} / {total}
+208|Modpack
+209|Mod
+210|Mod, modpack, bản đồ và máy chủ — chỉ một cú nhấp.
+211|Phiên bản chơi của tôi
+212|Âm nhạc
+213|Tài khoản này không có áo choàng.
+214|Toàn màn hình (F11)
+215|Trên máy chủ {server}
+216|Tài khoản này không sở hữu Minecraft: Java Edition (hoặc chưa tạo tên trên minecraft.net).
+217|Khán giả
+218|Nhấn Tính toán để xem phiên bản và phiên bản chơi chiếm bao nhiêu dung lượng.
+219|Quay lại
+220|Tên
+221|Tìm
+222|Thiết lập
+223|Thiết lập phiên bản chơi
+224|Cài đặt
+225|Cài đặt trò chơi
+226|Đã lưu cài đặt trò chơi
+227|Cài đặt phiên bản chơi
+228|Ngoại tuyến
+229|Không tìm thấy phụ thuộc: {list}
+230|Không thể tải nhật ký lên mclo.gs.
+231|Không thể tải danh sách phiên bản: {err}
+232|Không tìm được phiên bản Minecraft cho mẫu.
+233|Không lấy được hồ sơ Minecraft (mã {code}).
+234|Không thể tải {name}: {err}
+235|Thiếu phụ thuộc hoặc mod không tương thích. Chi tiết bên dưới.
+236|Mã nhóm không hợp lệ. Mã có dạng: nl-… (hãy sao chép đầy đủ từ bạn của bạn).
+237|Phiên bản chơi gần đây
+238|Tên tệp không hợp lệ.
+239|Loại nội dung không xác định.
+240|Không thể xóa phiên bản chơi đang chạy.
+241|Sai phiên bản Java. Hãy xóa đường dẫn Java trong cài đặt — launcher sẽ tải bản phù hợp.
+242|Tiến trình chưa lưu có thể bị mất.
+243|Không có phiên bản cho Minecraft {mc} và trình tải của bạn.
+244|Không có phiên bản cho phiên bản chơi này (phiên bản Minecraft hoặc trình tải không khớp).
+245|Không có internet — chạy ngoại tuyến: chơi đơn hoạt động, máy chủ thì không.
+246|Không có kết nối internet hoặc máy chủ không phản hồi.
+247|Không có phiên bản chơi phù hợp
+248|Không có phiên bản chơi
+249|Không kết nối được máy chủ Microsoft: {err}
+250|Biệt danh, vd. Steve
+251|Biệt danh: 3–16 ký tự — chữ Latin, số và _.
+252|Không tìm thấy gì
+253|Phiên bản chơi mới
+254|Không có tin tức.
+255|Tin tức
+256|Tin tức không khả dụng khi ngoại tuyến.
+257|Mới nhất
+258|Giới thiệu
+259|Duyệt…
+260|Cập nhật
+261|Cập nhật tất cả
+262|Đang cập nhật {n}/{total}: {name}
+263|Không có bản cập nhật.
+264|Cập nhật Minecraft
+265|Cập nhật launcher
+266|Đã cập nhật: {n}
+267|Mới cập nhật
+268|Âm lượng chính
+269|Một tệp mod bị hỏng. Hãy cài lại.
+270|Cửa sổ đăng nhập đã mở.
+271|Đã hủy thao tác
+272|Tối ưu hóa đã được cài
+273|Đã cài tối ưu hóa: {list}
+274|Đã tối ưu
+275|Để trống — launcher sẽ tải Java phù hợp cho từng phiên bản.
+276|Dừng
+277|Dừng trò chơi
+278|Dừng trò chơi?
+279|Phản hồi của Microsoft không qua được kiểm tra. Hãy đăng nhập lại.
+280|Cửa sổ đăng nhập chính thức của Microsoft sẽ mở. Mật khẩu chỉ nhập ở đó — launcher không bao giờ thấy nó.
+281|Mở
+282|Mở báo cáo
+283|Mở thư mục
+284|Mở thư mục dữ liệu
+285|Mở phiên bản chơi
+286|Hủy
+287|Đã hủy
+288|Hủy
+289|Nhật ký thay đổi chính thức của Minecraft: Java Edition.
+290|Ngoại tuyến
+291|Tài khoản ngoại tuyến
+292|Tài khoản ngoại tuyến để thử nghiệm
+293|Đã thêm tài khoản ngoại tuyến: {name}
+294|Xóa trắng
+295|Lỗi XSTS (mã {code}).
+296|Lỗi đăng nhập: {err}
+297|Lỗi: {err}
+298|Bộ nhớ
+299|Thư mục trò chơi
+300|Thư mục sao lưu
+301|Thư mục thế giới
+302|Không tìm thấy thư mục launcher chính thức: {path}
+303|Trước khi xóa, thế giới sẽ được tự động sao lưu.
+304|Đang khởi động lại…
+305|Đã chuyển từ Minecraft Launcher: {n}
+306|Đã chuyển: {n}
+307|Chuyển
+308|Chuyển từ Minecraft Launcher
+309|Chuyển từ Minecraft Launcher
+310|Đã đổi áo choàng
+311|Áo choàng
+312|Nhiều người theo dõi nhất
+313|Liên quan
+314|Nhiều lượt tải nhất
+315|Mặc định
+316|Đang chọn phiên bản Minecraft…
+317|Đang tìm mod tối ưu: {n}/{total}
+318|Đang tìm mod: {n}/{total}
+319|Chia sẻ
+320|Chia sẻ nhật ký
+321|Vui lòng chờ
+322|Vui lòng chờ, đang có thao tác khác.
+323|Vui lòng chờ…
+324|Tìm kiếm
+325|Tìm phiên bản, vd. 1.20.1
+326|Tìm bản đồ
+327|Tìm trên Modrinth
+328|Đang tìm phiên bản tương thích và phụ thuộc…
+329|Chưa có ai. Hãy gửi mã cho bạn bè — họ sẽ xuất hiện khi mở launcher.
+330|Hiển thị thêm
+331|Hiển thị trên Discord trò tôi đang chơi
+332|Hiển thị máy chủ tôi đang chơi
+333|Hiển thị snapshot trong danh sách phiên bản
+334|Rời
+335|Rời nhóm
+336|Rời nhóm?
+337|Góc nhìn (FOV)
+338|Toàn màn hình
+339|Đang lấy modpack…
+340|Lấy khóa
+341|Mới nhất
+342|Phiên bản mới nhất
+343|Mới nhất (khuyên dùng)
+344|Tính toán
+345|Ở lần chạy tiếp theo tệp sẽ được kiểm tra và bổ sung
+346|Xin chào, {name}
+347|Phiêu lưu
+348|Áp dụng
+349|Tham gia
+350|Nguyên nhân: {d}
+351|Lỗi phiên. Hãy đăng xuất và đăng nhập lại.
+352|Kiểm tra cập nhật
+353|Kiểm tra ngay
+354|Kiểm tra tệp khi khởi chạy
+355|Đang kiểm tra tài khoản…
+356|Đang kiểm tra bản quyền…
+357|Đang kiểm tra…
+358|Kiểm tra cập nhật khi khởi động
+359|Đường dẫn Java
+360|Phóng to
+361|Tỷ lệ giao diện
+362|Skin phải có kích thước 64×64 hoặc 64×32 pixel (tệp này là {w}×{h}).
+363|Đang giải nén bản đồ…
+364|Không tìm thấy bản sao lưu.
+365|Đã tạo bản sao lưu
+366|Đã tạo bản sao lưu: {name}
+367|Sao lưu: {n}/{total}
+368|Bản sao lưu
+369|Không có bản sao lưu.
+370|Chưa cấu hình kho cập nhật (xem README).
+371|Gói tài nguyên
+372|Chưa có gói tài nguyên.
+373|Tài nguyên trò chơi
+374|Có mod
+375|Lỗi trong mã gốc — thường do driver hoặc shader. Hãy cập nhật driver hoặc tắt shader.
+376|Phiên bản chơi
+377|Phiên bản chơi “{name}” đã sẵn sàng
+378|Phiên bản chơi “{name}” đã sẵn sàng: Minecraft {mc}, mod: {n}. Nhấn Chơi.
+379|Phiên bản chơi Necher Launcher
+380|Phiên bản chơi từ mẫu
+381|Đã nhập phiên bản chơi: {name}
+382|Phiên bản chơi sẽ biến mất khỏi danh sách. Tệp phiên bản dùng chung vẫn còn và có thể dùng cho phiên bản chơi khác.
+383|Không tìm thấy phiên bản chơi.
+384|Đã sao chép phiên bản chơi
+385|Đã tạo phiên bản chơi
+386|Đã lưu phiên bản chơi
+387|Đã xóa phiên bản chơi
+388|Phiên bản chơi
+389|Đặt lại
+390|Về mặc định
+391|Đặt lại skin?
+392|Thu nhỏ
+393|Thu về
+394|Tham số JVM tùy chỉnh
+395|Thu nhỏ launcher sau khi trò chơi chạy
+396|Java riêng cho phiên bản chơi này
+397|Nhân bản
+398|Máy chủ Minecraft trả về lỗi: {err}
+399|Máy chủ Minecraft từ chối đăng nhập (mã {code}).
+400|Đã thêm máy chủ vào “{name}”
+401|Máy chủ phản hồi lỗi {code}.
+402|Chưa có máy chủ.
+403|Máy chủ
+404|Phiên đã hết hạn — hãy đăng nhập lại.
+405|Sau
+406|Tuyệt đẹp
+407|Tải xuống
+408|Skin
+409|Skin phải là tệp PNG.
+410|Skin và áo choàng
+411|Chỉ tài khoản bản quyền mới đổi được skin và áo choàng.
+412|Không tìm thấy skin.
+413|Đã cập nhật skin
+414|Đã đặt lại skin
+415|Skin
+416|Số bản sao lưu tự động giữ cho mỗi thế giới
+417|Chưa có ảnh chụp màn hình.
+418|Ảnh chụp màn hình
+419|Chụp màn hình trong trò chơi bằng F2.
+420|Quá nhiều yêu cầu. Hãy chờ một phút.
+421|Quá nhiều lần đăng nhập. Hãy chờ vài phút.
+422|Đổi trình tải
+423|Đổi phiên bản chơi
+424|Đổi skin
+425|Xem bạn bè nào đang chơi và ở máy chủ nào — rồi vào cùng chỉ với một cú nhấp.
+426|Snapshot
+427|Snapshot
+428|Hãy đăng nhập bằng tài khoản Microsoft trước.
+429|Hãy chạy phiên bản chơi một lần để biết phiên bản trình tải.
+430|Sao lưu trước
+431|Tạo
+432|Tạo nhóm
+433|Tạo phiên bản chơi
+434|Báo lỗi
+435|Đã lưu: {path}
+436|Lưu
+437|Trước
+438|Danh sách dùng chung với trò chơi: máy chủ thêm trong Minecraft sẽ hiện ở đây.
+439|Vào thẳng thế giới (Minecraft 1.20+)
+440|Đã sao chép liên kết: {url}
+441|Trạng thái được gửi qua dịch vụ miễn phí ntfy.sh. Chỉ người có mã nhóm mới xem được. Chỉ chia sẻ tên, phiên bản chơi và máy chủ.
+442|Sáng tạo
+443|Bóng thực thể
+444|Chỉ tương thích
+445|Tay mảnh
+446|Không xác định được nguyên nhân chính xác. Hãy mở hoặc chia sẻ nhật ký — có liên kết sẽ dễ nhờ giúp đỡ hơn.
+447|Nhà tù
+448|Bạn đang dùng phiên bản mới nhất
+449|Mỗi phiên bản chơi có phiên bản, trình tải, mod và thế giới riêng.
+450|Tài khoản Microsoft này chưa có hồ sơ Xbox. Hãy truy cập xbox.com hoặc minecraft.net một lần rồi thử lại.
+451|Phiên bản này không có tệp để tải xuống.
+452|Xóa
+453|Xóa “{name}”?
+454|Xóa phiên bản {v}?
+455|Xóa thế giới “{name}”?
+456|Xóa bản sao lưu?
+457|Xóa phiên bản chơi
+458|Xóa máy chủ “{name}”?
+459|Xóa ảnh chụp màn hình?
+460|Xóa luôn thế giới, mod và cài đặt của phiên bản chơi này
+461|Nhập địa chỉ máy chủ.
+462|Cài vào
+463|Cài đặt
+464|Cài modpack?
+465|Đang cài {loader} cho {mc}…
+466|Cài đặt hoàn tất
+467|Không tìm thấy Java đã cài — không sao, launcher sẽ tải về.
+468|Đã cài
+469|Đã cài: {title}
+470|Tệp {name} tải về bị hỏng.
+471|Tệp sẽ bị xóa khỏi phiên bản chơi.
+472|Không tìm thấy tệp.
+473|Tệp skin là PNG 64×64. Skin đã tải lên được lưu trong thư viện.
+474|Tệp
+475|Lọc theo tên
+476|Hardcore
+477|Lưu trữ
+478|Màu nhấn
+479|Hạt
+480|Có gì mới
+481|Để quay lại bạn sẽ cần mã nhóm.
+482|Để bật trạng thái, hãy điền DISCORD_APP_ID trong launcher/config.py (xem README).
+483|Độ nhạy chuột
+484|Không tìm thấy mẫu.
+485|Chưa có shader. Trên Fabric/Quilt, shader cần mod Iris.
+486|Shader
+487|Chiều rộng cửa sổ
+488|Xuất ra .mrpack (Modrinth)
+489|Xuất ra .zip (kèm thế giới)
+490|Đang xuất: {n}/{total}
+491|Đây là tài khoản trẻ em — người lớn cần thêm nó vào gia đình Microsoft.
+492|Đây không phải tệp .zip chứa thế giới Minecraft.
+493|Đây không phải modpack Modrinth (.mrpack).
+494|Ngôn ngữ
+495|Ngôn ngữ trò chơi
+496|Độ sáng
+497|tự động
+498|sẽ được cài khi chạy
+499|đã cài
+500|chưa từng chạy
+501|đang dùng
+502|mã
+503|bản sao
+504|mod: {n}
+505|ms
+506|trên máy chủ {server}
+507|không dùng
+508|ngoại tuyến
+509|trực tuyến
+510|bởi {author}
+511|mở nhật ký
+512|snapshot
+513|vừa xong
+514|một phiên bản chơi khác đang chạy
+515|với tài khoản Microsoft
+516|gian lận
+517|⚡ Tối ưu hóa

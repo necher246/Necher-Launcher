@@ -1,0 +1,23 @@
+{
+  "_comment": "Каталог серверов Necher Launcher. Лаунчер берёт этот файл из вашего GitHub-репозитория (ветка main), поэтому список можно менять без нового релиза. Категории: minigames, survival, rpg, skyblock, anarchy, prison, modded, creative.",
+  "servers": [
+    {"name": "Hypixel", "ip": "mc.hypixel.net", "category": "minigames", "lang": "en", "desc": "SkyBlock, BedWars, SkyWars and dozens of minigames"},
+    {"name": "MCC Island", "ip": "play.mccisland.net", "category": "minigames", "lang": "en", "desc": "Official MC Championship minigames"},
+    {"name": "Wynncraft", "ip": "play.wynncraft.com", "category": "rpg", "lang": "en", "desc": "The largest Minecraft MMORPG"},
+    {"name": "Complex Gaming", "ip": "hub.mc-complex.com", "category": "survival", "lang": "en", "desc": "Survival, Pixelmon, Skyblock, Factions"},
+    {"name": "CubeCraft", "ip": "play.cubecraft.net", "category": "minigames", "lang": "en", "desc": "EggWars, SkyWars, Parkour"},
+    {"name": "Mineplex", "ip": "mineplex.com", "category": "minigames", "lang": "en", "desc": "Classic minigames, relaunched"},
+    {"name": "OPBlocks", "ip": "buzz.opblocks.com", "category": "skyblock", "lang": "en", "desc": "Skyblock, OP Prison, Survival"},
+    {"name": "PikaNetwork", "ip": "play.pika-network.net", "category": "minigames", "lang": "en", "desc": "BedWars, Practice, Survival"},
+    {"name": "ManaCube", "ip": "play.manacube.com", "category": "skyblock", "lang": "en", "desc": "Skyblock, Parkour, Prison"},
+    {"name": "JartexNetwork", "ip": "play.jartexnetwork.com", "category": "prison", "lang": "en", "desc": "Prison, Skyblock, BedWars"},
+    {"name": "Blockdrop Network", "ip": "playbd.games", "category": "survival", "lang": "en", "desc": "Friendly survival"},
+    {"name": "PirateCraft", "ip": "mc.piratemc.com", "category": "survival", "lang": "en", "desc": "Pirate-themed survival with ships"},
+    {"name": "GamesLabs", "ip": "play.gameslabs.net", "category": "rpg", "lang": "en", "desc": "RPG, Survival, Factions"},
+    {"name": "Minehut", "ip": "minehut.com", "category": "creative", "lang": "en", "desc": "Thousands of player-made servers"},
+    {"name": "2b2t", "ip": "2b2t.org", "category": "anarchy", "lang": "en", "desc": "The oldest anarchy server — no rules"},
+    {"name": "FunTime", "ip": "mc.funtime.su", "category": "survival", "lang": "ru", "desc": "Гриферское выживание, мини-игры"},
+    {"name": "HolyWorld", "ip": "mc.holyworld.ru", "category": "survival", "lang": "ru", "desc": "Выживание, анархия, мини-игры"},
+    {"name": "ReallyWorld", "ip": "mc.reallyworld.ru", "category": "anarchy", "lang": "ru", "desc": "Анархия и гриферство"}
+  ]
+}

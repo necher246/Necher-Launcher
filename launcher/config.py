@@ -10,7 +10,7 @@ from pathlib import Path
 
 APP_NAME = "Necher Launcher"
 APP_ID = "NecherLauncher"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.2.0"
 
 # ─────────────────────────────────────────────────────────────────────────────
 #  Автообновление через GitHub Releases
@@ -19,6 +19,20 @@ APP_VERSION = "1.0.0"
 #  Можно также положить файл update_repo.txt рядом с лаунчером.
 # ─────────────────────────────────────────────────────────────────────────────
 GITHUB_REPO = "necher246/Necher-Launcher"
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  Discord-статус («Играет в Necher Launcher»)
+#  Создайте приложение на https://discord.com/developers/applications
+#  (имя «Necher Launcher»), скопируйте Application ID и вставьте сюда.
+#  В разделе Rich Presence → Art Assets загрузите иконку с именем  logo.
+# ─────────────────────────────────────────────────────────────────────────────
+DISCORD_APP_ID = ""
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  Каталог карт (CurseForge). Бесплатный ключ: https://console.curseforge.com
+#  → войдите → API Keys → скопируйте ключ сюда (или в файл curseforge_key.txt).
+# ─────────────────────────────────────────────────────────────────────────────
+CURSEFORGE_API_KEY = ""
 
 IS_WINDOWS = sys.platform.startswith("win")
 IS_MAC = sys.platform == "darwin"
@@ -90,6 +104,12 @@ DEFAULT_SETTINGS = {
     "accent": "ember",         # цвет темы
     "check_updates": True,     # проверять обновления лаунчера
     "news_snapshots": False,   # показывать снапшоты в новостях
+    "discord_rpc": True,       # статус в Discord
+    "auto_backup": True,       # копия изменённых миров после каждой игры
+    "auto_backup_keep": 5,     # сколько автокопий хранить на мир
+    "friends_group": "",       # код группы друзей
+    "friends_nick": "",        # имя в группе (пусто = ник аккаунта)
+    "friends_share_server": True,
 }
 
 

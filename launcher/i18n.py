@@ -5,14 +5,14 @@
 """
 from __future__ import annotations
 
-from .i18n_en import EN
+from .i18n_langs import LANGS
 
 _lang = "ru"
 
 
 def set_lang(lang: str) -> None:
     global _lang
-    _lang = lang if lang in ("ru", "en") else "ru"
+    _lang = lang if lang in LANGS or lang == "ru" else "ru"
 
 
 def get_lang() -> str:
@@ -20,8 +20,8 @@ def get_lang() -> str:
 
 
 def tr(text: str, **kwargs) -> str:
-    if _lang == "en":
-        text = EN.get(text, text)
+    if _lang != "ru":
+        text = LANGS.get(_lang, {}).get(text, text)
     if kwargs:
         try:
             return text.format(**kwargs)

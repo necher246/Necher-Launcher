@@ -111,7 +111,7 @@ def primary_file(v: dict) -> dict:
 
 
 def resolve_install(pid: str, kind: str, mc: str, loader: str, installed_projects: set[str],
-                    version_id: str | None = None) -> tuple[list[dict], list[str]]:
+                    version_id: str | None = None, skip_installed: bool = False) -> tuple[list[dict], list[str]]:
     """План установки: проект + обязательные зависимости (рекурсивно).
     Возвращает ([{version, project}], [предупреждения])."""
     plan: list[dict] = []
@@ -136,7 +136,11 @@ def resolve_install(pid: str, kind: str, mc: str, loader: str, installed_project
                 warnings.append(project_id)
                 return
             raise ModrinthError(tr("Нет версии для Minecraft {mc} и вашего загрузчика.", mc=mc))
-        plan.append({"version": v, "project_id": project_id})
+        real_id = v.get("project_id") or project_id   # slug → настоящий id
+        seen.add(real_id)
+        if (is_dep or skip_installed) and real_id in installed_projects:
+            return
+        plan.append({"version": v, "project_id": real_id})
         for d in v.get("dependencies") or []:
             if d.get("dependency_type") != "required":
                 continue

@@ -1,0 +1,517 @@
+1|(+ zależności: {n})
+2|(kopia zapisana)
+3|+ Do listy
+4|+ Dodaj
+5|CurseForge odrzucił klucz API. Sprawdź go w curseforge_key.txt.
+6|Discord i światy
+7|Forge {version} nie może zostać zainstalowany automatycznie.
+8|Nie znaleziono Javy w: {path}
+9|Java nie mogła przydzielić tyle pamięci. Zmniejsz RAM lub zainstaluj 64-bitową Javę.
+10|Java od Mojang dla każdej wersji (zalecane)
+11|Microsoft zwrócił błąd: {err}
+12|Microsoft nie zwrócił kodu autoryzacji. Spróbuj ponownie.
+13|Microsoft odrzucił logowanie: {err}
+14|PvP
+15|Xbox Live odrzucił logowanie (kod {code}).
+16|Xbox Live jest niedostępny w kraju tego konta.
+17|Xbox odmówił logowania (XErr {code}).
+18|{h} godz. {m} min
+19|Nie znaleziono {loader} dla Minecraft {mc}.
+20|{loader} nie obsługuje Minecraft {mc}.
+21|{loader} nie jest obsługiwany przez tę wersję biblioteki.
+22|{loader} zainstalowano, ale nie znaleziono wersji. Spróbuj ponownie.
+23|{m} min
+24|{n} dni temu
+25|{n} min temu
+26|{n} godz. temu
+27|Auto
+28|Automatyczna kopia światów: {list}
+29|Automatycznie (Java od Mojang)
+30|Automatyczny skok
+31|Autor zablokował pobieranie przez aplikacje zewnętrzne. Pobierz mapę ze strony i zaimportuj plik .zip: {url}
+32|Automatyczna instalacja działa tylko w wersji .exe na Windows.
+33|Adres
+34|Brak kont
+35|Konto wymaga weryfikacji wieku na xbox.com.
+36|Konta
+37|Aktywne
+38|Anarchia
+39|Argumenty JVM
+40|Argumenty gry
+41|B
+42|Bez hasła: działa gra jednoosobowa, LAN i serwery bez weryfikacji licencji. Skiny i serwery licencjonowane są niedostępne.
+43|Bez peleryny
+44|Biblioteka skinów
+45|Biblioteki
+46|Zostanie utworzona nowa instancja, mody pobiorą się automatycznie.
+47|Zostanie ustawiony domyślny skin Minecrafta.
+48|Szybka
+49|Do instancji Forge trafił mod dla Fabric (lub odwrotnie). Sprawdź loader modów.
+50|Archiwum nie zawiera świata Minecraft (brak level.dat).
+51|W grze
+52|Ten komputer ma {n} GB. Wanilia potrzebuje 2–4 GB, duże modpaki 6–8 GB.
+53|W launcherze
+54|Modpak nie określa wersji Minecrafta.
+55|Folder mods zawiera duplikaty tego samego moda. Usuń zbędne wersje.
+56|Wanilia, ale z maksymalnym FPS.
+57|Twoja nazwa w grupie
+58|Wersje
+59|Brak wersji.
+60|Wersja Minecrafta
+61|Wersja loadera
+62|Nie znaleziono wersji.
+63|Synchronizacja pionowa
+64|Sterownik grafiki nie obsługuje OpenGL. Zaktualizuj sterownik karty graficznej.
+65|Wiki
+66|Włącz
+67|Zaloguj się kontem Microsoft, aby zmieniać skin i pelerynę.
+68|Zaloguj się, aby grać
+69|Zaloguj
+70|Zaloguj przez Microsoft
+71|Przywróć
+72|Wszystkie
+73|Wszystkie kategorie
+74|Wszystkie wiadomości →
+75|Wszystkie instancje →
+76|Wszystkie pliki
+77|Dołącz
+78|Dołącz kodem
+79|Wszystko aktualne
+80|Logowanie anulowane.
+81|Logowanie przez Microsoft
+82|Jesteś w grupie! Znajomi pojawią się na liście w ciągu minuty.
+83|Wybiera instancję
+84|Wybierz
+85|Wyjście gry i komunikaty launchera — przydatne, gdy coś się nie uruchamia.
+86|Przetrwanie
+87|Przetrwanie+
+88|Wyloguj
+89|Wyjdź z pełnego ekranu (F11)
+90|Wyłącz
+91|Wysoki FPS, zoom, wygodny HUD — na serwery PvP.
+92|Wysokość okna
+93|W górę
+94|GB
+95|Start
+96|Gość
+97|Gotowe
+98|Grafika
+99|Grupa utworzona — skopiuj kod i wyślij go znajomym
+100|Zasięg renderowania
+101|Zasięg symulacji
+102|Twórz kopię światów po każdej grze
+103|Szczegółowa
+104|Dla {loader} wybierz konkretną wersję Minecrafta — loadery nie wychodzą od razu po premierze.
+105|Mody wymagają instancji z loaderem (Fabric, Forge, Quilt lub NeoForge).
+106|Dla słabego PC
+107|Dodaj
+108|Dodaj z katalogu
+109|Dodaj serwer
+110|Dodaj plik
+111|Dodano plików: {n}
+112|Witaj, {name}!
+113|Zaawansowane
+114|Dostępna nowa wersja launchera: {v}
+115|Dostępne aktualizacje: {n}
+116|Znajomy gra w Minecraft {mc} ({loader}). Utworzyć taką instancję?
+117|Znajomi
+118|Więcej
+119|Zostanie pobrana ponownie, gdy instancja będzie jej potrzebować.
+120|Dziennik
+121|Dziennik skopiowany
+122|Dokończ logowanie w oknie Microsoft…
+123|Wysyłanie dziennika na mclo.gs…
+124|Wgraj PNG…
+125|Pobieranie Javy
+126|Pobieranie Minecraft {mc}…
+127|Pobieranie bibliotek
+128|Pobieranie mapy: {name}
+129|Pobieranie klienta
+130|Pobieranie aktualizacji {version}…
+131|Pobieranie zasobów
+132|Wczytywanie wersji…
+133|Pobieranie instalatora Forge
+134|Pobieranie: {name}
+135|Loader modów
+136|Najpierw zamknij grę — nadpisuje ustawienia przy wyjściu.
+137|Zamknij
+138|Uruchamianie gry…
+139|Uruchamianie instalatora Forge
+140|Uruchomiona
+141|Dźwięk i sterowanie
+142|Tu pojawią się wgrane skiny — do szybkiego przełączania.
+143|Ustawienia domyślne dla wszystkich instancji. Każdą instancję można skonfigurować osobno.
+144|Gra
+145|Gra się zawiesiła
+146|Gra zakończyła się błędem (kod {code}). Szczegóły w dzienniku.
+147|Gra zamknięta (kod {code})
+148|Gra uruchomiona: {name}
+149|Gra jest już uruchomiona.
+150|Gra w: {name}
+151|Graj
+152|Grze zabrakło pamięci. Zwiększ RAM w ustawieniach instancji.
+153|Z szablonu
+154|Zmiany zostaną zastosowane przy następnym uruchomieniu gry.
+155|Zmiany są od razu stosowane do Twojego konta Minecraft.
+156|Edytuj
+157|Edytuj serwer
+158|Importuj
+159|Importuj .zip
+160|Importuj mapę (.zip)
+161|Importowanie instancji…
+162|Interfejs
+163|Źródło: github.com/{repo}
+164|Kod źródłowy
+165|KB
+166|Jak w ustawieniach
+167|Jak nazwa konta
+168|Mapa „{name}” została dodana do instancji. Otwórz kartę „Światy”.
+169|Mapa zainstalowana: {name}
+170|Mapy
+171|Katalog
+172|Katalog map
+173|Katalog map wymaga darmowego klucza CurseForge (instrukcja w README).
+174|Katalog map wymaga darmowego klucza CurseForge (instrukcja w README). Mapę pobraną ze strony można zaimportować z pliku .zip.
+175|Jakość grafiki
+176|Model klasyczny
+177|Kod Twojej grupy — wyślij go znajomym
+178|Kod wyjścia
+179|Kod skopiowany
+180|Konflikt modów (błąd Mixin). Wyłącz ostatnio dodane mody.
+181|Kopiowanie instancji…
+182|Kopiuj
+183|Kopia
+184|Piękna grafika: Iris + Complementary Shaders.
+185|Launcher
+186|Launcher wygeneruje kod — wyślij go znajomym.
+187|Launcher sam dobierze świeżą wersję Minecrafta i zainstaluje Fabric oraz potrzebne mody.
+188|Licencja
+189|MB
+190|Maks. FPS
+191|Mniej
+192|Minigry
+193|Minimapa, mapa świata, przydatne podpowiedzi i optymalizacja.
+194|Minimum
+195|Minimalne obciążenie: wszystkie optymalizacje i mniej pamięci.
+196|Świat zostanie usunięty z instancji.
+197|Świat przywrócony: {name}
+198|Nie znaleziono świata.
+199|Świat usunięty
+200|Brak światów — utwórz świat w grze.
+201|Światy
+202|Brak modów. Dodaj je z katalogu Modrinth lub przeciągnij pliki .jar do folderu mods.
+203|Modpak zainstalowany: {name}
+204|Modpak zainstalowany: {name}. Naciśnij „Graj” — gra i loader zostaną pobrane.
+205|Modpak: pobieranie plików…
+206|Modpak: rozpakowywanie ustawień…
+207|Modpak: plik {n} z {total}
+208|Modpaki
+209|Mody
+210|Mody, modpaki, mapy i serwery — jednym kliknięciem.
+211|Moja instancja
+212|Muzyka
+213|To konto nie ma peleryn.
+214|Pełny ekran (F11)
+215|Na serwerze {server}
+216|To konto nie posiada Minecraft: Java Edition (albo nie utworzono jeszcze nicku na minecraft.net).
+217|Obserwator
+218|Kliknij „Oblicz”, aby zobaczyć, ile miejsca zajmują wersje i instancje.
+219|Wstecz
+220|Nazwa
+221|Wykryj
+222|Konfiguruj
+223|Konfiguruj instancję
+224|Ustawienia
+225|Ustawienia gry
+226|Ustawienia gry zapisane
+227|Ustawienia instancji
+228|Offline
+229|Nie znaleziono zależności: {list}
+230|Nie udało się wysłać dziennika na mclo.gs.
+231|Nie udało się wczytać listy wersji: {err}
+232|Nie udało się dobrać wersji Minecrafta do szablonu.
+233|Nie udało się pobrać profilu Minecraft (kod {code}).
+234|Nie udało się pobrać {name}: {err}
+235|Brakuje zależności lub mody są niezgodne. Szczegóły poniżej.
+236|Nieprawidłowy kod grupy. Wygląda tak: nl-… (skopiuj go od znajomego w całości).
+237|Ostatnie instancje
+238|Nieprawidłowa nazwa pliku.
+239|Nieznany typ zawartości.
+240|Nie można usunąć uruchomionej instancji.
+241|Zła wersja Javy. Wyczyść ścieżkę Javy w ustawieniach — launcher pobierze właściwą.
+242|Niezapisany postęp w świecie może zostać utracony.
+243|Brak wersji dla Minecraft {mc} i Twojego loadera.
+244|Brak wersji dla tej instancji (nie pasuje wersja Minecrafta lub loader).
+245|Brak internetu — uruchamianie offline: gra jednoosobowa działa, serwery są niedostępne.
+246|Brak połączenia z internetem lub serwer nie odpowiada.
+247|Brak pasującej instancji
+248|Brak instancji
+249|Brak połączenia z serwerami Microsoft: {err}
+250|Nick, np. Steve
+251|Nick: od 3 do 16 znaków — litery łacińskie, cyfry i _.
+252|Nic nie znaleziono
+253|Nowa instancja
+254|Brak wiadomości.
+255|Wiadomości
+256|Wiadomości są niedostępne offline.
+257|Najnowsze
+258|O launcherze
+259|Przeglądaj…
+260|Aktualizuj
+261|Aktualizuj wszystko
+262|Aktualizacja {n} z {total}: {name}
+263|Brak aktualizacji.
+264|Aktualizacje Minecrafta
+265|Aktualizacje launchera
+266|Zaktualizowano: {n}
+267|Ostatnio aktualizowane
+268|Głośność ogólna
+269|Jeden z plików modów jest uszkodzony. Zainstaluj go ponownie.
+270|Okno logowania jest już otwarte.
+271|Operacja anulowana
+272|Optymalizacja jest już zainstalowana
+273|Optymalizacja zainstalowana: {list}
+274|Zoptymalizowana
+275|Zostaw puste — launcher pobierze odpowiednią Javę dla każdej wersji.
+276|Zatrzymaj
+277|Zatrzymaj grę
+278|Zatrzymać grę?
+279|Odpowiedź Microsoft nie przeszła weryfikacji. Zaloguj się ponownie.
+280|Otworzy się oficjalne okno logowania Microsoft. Hasło wpisujesz tylko tam — launcher go nie widzi.
+281|Otwórz
+282|Otwórz raport
+283|Otwórz folder
+284|Otwórz folder danych
+285|Otwórz instancję
+286|Anuluj
+287|Anulowano
+288|Anuluj
+289|Oficjalne listy zmian Minecraft: Java Edition.
+290|Offline
+291|Konto offline
+292|Konto offline do testów
+293|Dodano konto offline: {name}
+294|Wyczyść
+295|Błąd XSTS (kod {code}).
+296|Błąd logowania: {err}
+297|Błąd: {err}
+298|Pamięć
+299|Folder gry
+300|Folder kopii
+301|Folder światów
+302|Nie znaleziono folderu oficjalnego launchera: {path}
+303|Przed usunięciem świat jest automatycznie kopiowany.
+304|Ponowne uruchamianie…
+305|Przeniesiono z Minecraft Launcher: {n}
+306|Przeniesiono: {n}
+307|Przenieś
+308|Przenieś z Minecraft Launcher
+309|Przenoszenie z Minecraft Launcher
+310|Peleryna zmieniona
+311|Peleryny
+312|Najpopularniejsze
+313|Trafność
+314|Najczęściej pobierane
+315|Domyślnie
+316|Dobieranie wersji Minecrafta…
+317|Szukanie modów optymalizacji: {n} z {total}
+318|Szukanie modów: {n} z {total}
+319|Udostępnij
+320|Udostępnij dziennik
+321|Poczekaj
+322|Poczekaj, trwa inna operacja.
+323|Poczekaj…
+324|Szukaj
+325|Szukaj wersji, np. 1.20.1
+326|Szukaj map
+327|Szukaj na Modrinth
+328|Szukanie zgodnej wersji i zależności…
+329|Na razie nikogo tu nie ma. Wyślij znajomym kod — pojawią się tu, gdy tylko otworzą launcher.
+330|Pokaż więcej
+331|Pokazuj na Discordzie, w co gram
+332|Pokazuj serwer, na którym gram
+333|Pokazuj snapshoty na liście wersji
+334|Opuść
+335|Opuść grupę
+336|Opuścić grupę?
+337|Pole widzenia (FOV)
+338|Pełny ekran
+339|Pobieranie modpaka…
+340|Zdobądź klucz
+341|Najnowsza
+342|Najnowsze wydanie
+343|Najnowsza (zalecane)
+344|Oblicz
+345|Przy następnym uruchomieniu pliki zostaną sprawdzone i uzupełnione
+346|Cześć, {name}
+347|Przygoda
+348|Zastosuj
+349|Dołącz
+350|Przyczyna: {d}
+351|Problem z sesją. Wyloguj się i zaloguj ponownie.
+352|Sprawdź aktualizacje
+353|Sprawdź teraz
+354|Sprawdź pliki przy uruchomieniu
+355|Sprawdzanie konta…
+356|Sprawdzanie licencji…
+357|Sprawdzanie…
+358|Sprawdzaj aktualizacje przy starcie
+359|Ścieżka Javy
+360|Maksymalizuj
+361|Skala interfejsu
+362|Skin musi mieć 64×64 lub 64×32 piksele (ten ma {w}×{h}).
+363|Rozpakowywanie mapy…
+364|Nie znaleziono kopii.
+365|Kopia utworzona
+366|Kopia utworzona: {name}
+367|Kopia: {n} z {total}
+368|Kopie zapasowe
+369|Brak kopii zapasowych.
+370|Repozytorium aktualizacji nie jest skonfigurowane (zobacz README).
+371|Paczki zasobów
+372|Brak paczek zasobów.
+373|Zasoby gry
+374|Z modami
+375|Awaria kodu natywnego — często przez sterowniki lub shadery. Zaktualizuj sterownik lub wyłącz shadery.
+376|Instancja
+377|Instancja „{name}” gotowa
+378|Instancja „{name}” gotowa: Minecraft {mc}, modów: {n}. Naciśnij „Graj”.
+379|Instancja z Necher Launcher
+380|Instancja z szablonu
+381|Zaimportowano instancję: {name}
+382|Instancja zniknie z listy. Wspólne pliki wersji zostaną — mogą z nich korzystać inne instancje.
+383|Nie znaleziono instancji.
+384|Instancja skopiowana
+385|Instancja utworzona
+386|Instancja zapisana
+387|Instancja usunięta
+388|Instancje
+389|Resetuj
+390|Przywróć domyślny
+391|Zresetować skin?
+392|Minimalizuj
+393|Przywróć okno
+394|Własne argumenty JVM
+395|Minimalizuj launcher po uruchomieniu gry
+396|Własna Java dla tej instancji
+397|Duplikuj
+398|Serwer Minecraft zwrócił błąd: {err}
+399|Serwer Minecraft odrzucił logowanie (kod {code}).
+400|Serwer dodany do „{name}”
+401|Serwer odpowiedział błędem {code}.
+402|Brak serwerów.
+403|Serwery
+404|Sesja wygasła — zaloguj się ponownie.
+405|Tył
+406|Bajeczna
+407|Pobierz
+408|Skin
+409|Skin musi być plikiem PNG.
+410|Skin i peleryna
+411|Skin i pelerynę można zmienić tylko na koncie licencjonowanym.
+412|Nie znaleziono skina.
+413|Skin zaktualizowany
+414|Skin zresetowany
+415|Skiny
+416|Ile automatycznych kopii przechowywać dla świata
+417|Brak zrzutów ekranu.
+418|Zrzuty ekranu
+419|Zrzuty ekranu robisz w grze klawiszem F2.
+420|Zbyt wiele żądań. Poczekaj minutę.
+421|Zbyt wiele prób logowania. Poczekaj kilka minut.
+422|Zmień loader
+423|Zmień instancję
+424|Zmień skin
+425|Zobacz, którzy znajomi teraz grają i na jakim serwerze — i dołącz do nich jednym kliknięciem.
+426|Snapshot
+427|Snapshoty
+428|Najpierw zaloguj się kontem Microsoft.
+429|Najpierw uruchom instancję raz, aby ustalić wersję loadera.
+430|Najpierw zrób kopię
+431|Utwórz
+432|Utwórz grupę
+433|Utwórz instancję
+434|Zgłoś błąd
+435|Zapisano: {path}
+436|Zapisz
+437|Przód
+438|Lista wspólna z grą: serwery dodane w Minecrafcie pojawią się tutaj.
+439|Od razu do świata (Minecraft 1.20+)
+440|Link skopiowany: {url}
+441|Statusy są przesyłane przez darmowy serwis ntfy.sh. Widzą je tylko osoby z kodem grupy. Przesyłane są tylko nazwa, instancja i serwer.
+442|Tryb kreatywny
+443|Cienie bytów
+444|Tylko zgodne
+445|Wąskie ręce
+446|Nie udało się ustalić dokładnej przyczyny. Otwórz lub udostępnij dziennik — z linkiem łatwiej poprosić o pomoc.
+447|Więzienie
+448|Masz najnowszą wersję
+449|Każda instancja ma własną wersję, loader, mody i światy.
+450|To konto Microsoft nie ma profilu Xbox. Wejdź raz na xbox.com lub minecraft.net i spróbuj ponownie.
+451|Ta wersja nie ma plików do pobrania.
+452|Usuń
+453|Usunąć „{name}”?
+454|Usunąć wersję {v}?
+455|Usunąć świat „{name}”?
+456|Usunąć kopię?
+457|Usuń instancję
+458|Usunąć serwer „{name}”?
+459|Usunąć zrzut ekranu?
+460|Usuń też światy, mody i ustawienia tej instancji
+461|Podaj adres serwera.
+462|Instaluj do
+463|Zainstaluj
+464|Zainstalować modpak?
+465|Instalowanie {loader} dla {mc}…
+466|Instalacja zakończona
+467|Nie znaleziono zainstalowanej Javy — to normalne, launcher pobierze ją sam.
+468|Zainstalowano
+469|Zainstalowano: {title}
+470|Plik {name} pobrał się uszkodzony.
+471|Plik zostanie usunięty z instancji.
+472|Nie znaleziono pliku.
+473|Plik skina to PNG 64×64. Wgrane skiny trafiają do biblioteki.
+474|Pliki
+475|Filtruj po nazwie
+476|Hardcore
+477|Miejsce na dysku
+478|Kolor akcentu
+479|Cząsteczki
+480|Co nowego
+481|Aby wrócić, potrzebny będzie kod grupy.
+482|Aby status działał, wpisz DISCORD_APP_ID w launcher/config.py (instrukcja w README).
+483|Czułość myszy
+484|Nie znaleziono szablonu.
+485|Brak shaderów. Na Fabric/Quilt shadery wymagają moda Iris.
+486|Shadery
+487|Szerokość okna
+488|Eksportuj do .mrpack (Modrinth)
+489|Eksportuj do .zip (ze światami)
+490|Eksport: {n} z {total}
+491|To konto dziecka — dorosły musi dodać je do rodziny Microsoft.
+492|To nie jest archiwum .zip ze światem Minecraft.
+493|To nie jest modpak Modrinth (.mrpack).
+494|Język
+495|Język gry
+496|Jasność
+497|auto
+498|zostanie zainstalowana przy uruchomieniu
+499|zainstalowana
+500|jeszcze nie uruchamiana
+501|w użyciu
+502|kod
+503|kopia
+504|modów: {n}
+505|ms
+506|na serwerze {server}
+507|nieużywana
+508|offline
+509|online
+510|autor: {author}
+511|otwórz dziennik
+512|snapshot
+513|przed chwilą
+514|uruchomiona jest inna instancja
+515|kontem Microsoft
+516|kody
+517|⚡ Optymalizuj

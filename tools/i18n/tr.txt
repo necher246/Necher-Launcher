@@ -1,0 +1,517 @@
+1|(+ bağımlılıklar: {n})
+2|(yedek kaydedildi)
+3|+ Listeye ekle
+4|+ Ekle
+5|CurseForge API anahtarını reddetti. curseforge_key.txt dosyasını kontrol edin.
+6|Discord ve dünyalar
+7|Forge {version} otomatik olarak kurulamıyor.
+8|Java şurada bulunamadı: {path}
+9|Java bu kadar bellek ayıramadı. RAM'i azaltın veya 64 bit Java kurun.
+10|Her sürüm için Mojang Java'sı (önerilir)
+11|Microsoft bir hata döndürdü: {err}
+12|Microsoft yetkilendirme kodu döndürmedi. Tekrar deneyin.
+13|Microsoft girişi reddetti: {err}
+14|PvP
+15|Xbox Live girişi reddetti (kod {code}).
+16|Xbox Live bu hesabın ülkesinde kullanılamıyor.
+17|Xbox girişi reddetti (XErr {code}).
+18|{h} sa {m} dk
+19|Minecraft {mc} için {loader} bulunamadı.
+20|{loader}, Minecraft {mc} sürümünü desteklemiyor.
+21|{loader} bu kütüphane sürümünde desteklenmiyor.
+22|{loader} kuruldu ancak sürümü bulunamadı. Tekrar deneyin.
+23|{m} dk
+24|{n} gün önce
+25|{n} dk önce
+26|{n} sa önce
+27|Otomatik
+28|Dünyalar otomatik yedeklendi: {list}
+29|Otomatik (Mojang Java'sı)
+30|Otomatik zıplama
+31|Yazar, üçüncü taraf uygulamalarla indirmeyi kapatmış. Haritayı siteden indirip .zip dosyasını içe aktarın: {url}
+32|Otomatik kurulum yalnızca Windows'taki .exe sürümünde kullanılabilir.
+33|Adres
+34|Henüz hesap yok
+35|Hesabın xbox.com'da yaş doğrulaması gerekiyor.
+36|Hesaplar
+37|Etkin
+38|Anarşi
+39|JVM argümanları
+40|Oyun argümanları
+41|B
+42|Şifresiz: tek oyunculu, LAN ve lisans denetimi olmayan sunucular çalışır. Skinler ve lisanslı sunucular kullanılamaz.
+43|Pelerin yok
+44|Skin kütüphanesi
+45|Kütüphaneler
+46|Yeni bir profil oluşturulacak ve modlar otomatik indirilecek.
+47|Varsayılan Minecraft skini uygulanacak.
+48|Hızlı
+49|Bir Forge profiline Fabric modu girmiş (veya tersi). Mod yükleyicisini kontrol edin.
+50|Arşivde Minecraft dünyası yok (level.dat bulunamadı).
+51|Oyunda
+52|Bu bilgisayarda {n} GB var. Vanilla için 2–4 GB, büyük mod paketleri için 6–8 GB yeterli.
+53|Başlatıcıda
+54|Mod paketi bir Minecraft sürümü belirtmiyor.
+55|mods klasöründe aynı modun kopyaları var. Fazla sürümleri silin.
+56|Vanilla oyun, ama en yüksek FPS ile.
+57|Gruptaki adınız
+58|Sürümler
+59|Henüz sürüm yok.
+60|Minecraft sürümü
+61|Yükleyici sürümü
+62|Sürüm bulunamadı.
+63|Dikey senkronizasyon
+64|Ekran sürücüsü OpenGL'i desteklemiyor. Ekran kartı sürücüsünü güncelleyin.
+65|Wiki
+66|Etkinleştir
+67|Skin ve pelerini değiştirmek için Microsoft ile giriş yapın.
+68|Oynamak için giriş yapın
+69|Giriş yap
+70|Microsoft ile giriş yap
+71|Geri yükle
+72|Tümü
+73|Tüm kategoriler
+74|Tüm haberler →
+75|Tüm profiller →
+76|Tüm dosyalar
+77|Katıl
+78|Kodla katıl
+79|Her şey güncel
+80|Giriş iptal edildi.
+81|Microsoft ile giriş
+82|Gruptasınız! Arkadaşlarınız bir dakika içinde listede görünecek.
+83|Profil seçiyor
+84|Seç
+85|Oyun çıktısı ve başlatıcı mesajları — bir şey açılmadığında işe yarar.
+86|Hayatta kalma
+87|Hayatta kalma+
+88|Çıkış yap
+89|Tam ekrandan çık (F11)
+90|Devre dışı bırak
+91|Yüksek FPS, yakınlaştırma, kullanışlı HUD — PvP sunucuları için.
+92|Pencere yüksekliği
+93|Yukarı taşı
+94|GB
+95|Ana sayfa
+96|Misafir
+97|Hazır
+98|Grafik
+99|Grup oluşturuldu — kodu kopyalayıp arkadaşlarınıza gönderin
+100|Görüş mesafesi
+101|Simülasyon mesafesi
+102|Her oyundan sonra dünyaları yedekle
+103|Süslü
+104|{loader} için belirli bir Minecraft sürümü seçin — yükleyiciler sürümle hemen çıkmaz.
+105|Modlar için yükleyicili bir profil gerekir (Fabric, Forge, Quilt veya NeoForge).
+106|Zayıf bilgisayar
+107|Ekle
+108|Katalogdan ekle
+109|Sunucu ekle
+110|Dosya ekle
+111|Eklenen dosya: {n}
+112|Hoş geldin, {name}!
+113|Gelişmiş
+114|Yeni başlatıcı sürümü mevcut: {v}
+115|Mevcut güncelleme: {n}
+116|Arkadaşınız Minecraft {mc} ({loader}) oynuyor. Böyle bir profil oluşturulsun mu?
+117|Arkadaşlar
+118|Daha fazla
+119|Bir profil ihtiyaç duyduğunda yeniden indirilecek.
+120|Günlük
+121|Günlük kopyalandı
+122|Girişi Microsoft penceresinde tamamlayın…
+123|Günlük mclo.gs'e yükleniyor…
+124|PNG yükle…
+125|Java indiriliyor
+126|Minecraft {mc} indiriliyor…
+127|Kütüphaneler indiriliyor
+128|Harita indiriliyor: {name}
+129|İstemci indiriliyor
+130|{version} güncellemesi indiriliyor…
+131|Kaynaklar indiriliyor
+132|Sürümler yükleniyor…
+133|Forge yükleyicisi indiriliyor
+134|İndiriliyor: {name}
+135|Mod yükleyicisi
+136|Önce oyunu kapatın — çıkarken ayarların üzerine yazar.
+137|Kapat
+138|Oyun başlatılıyor…
+139|Forge yükleyicisi çalıştırılıyor
+140|Çalışıyor
+141|Ses ve kontroller
+142|Yüklenen skinler hızlı geçiş için burada görünür.
+143|Tüm profiller için varsayılanlar. Her profil ayrı ayrı ayarlanabilir.
+144|Oyun
+145|Oyun çöktü
+146|Oyun bir hatayla kapandı (kod {code}). Ayrıntılar günlükte.
+147|Oyun kapandı (kod {code})
+148|Oyun başlatıldı: {name}
+149|Oyun zaten çalışıyor.
+150|Oynuyor: {name}
+151|Oyna
+152|Oyunun belleği yetmedi. Profil ayarlarından RAM'i artırın.
+153|Şablondan
+154|Değişiklikler oyunu bir sonraki başlatışınızda uygulanır.
+155|Değişiklikler Minecraft hesabınıza hemen uygulanır.
+156|Düzenle
+157|Sunucuyu düzenle
+158|İçe aktar
+159|.zip içe aktar
+160|Harita içe aktar (.zip)
+161|Profil içe aktarılıyor…
+162|Arayüz
+163|Kaynak: github.com/{repo}
+164|Kaynak kodu
+165|KB
+166|Ayarlardaki gibi
+167|Hesapla aynı
+168|“{name}” haritası profile eklendi. Dünyalar sekmesini açın.
+169|Harita kuruldu: {name}
+170|Haritalar
+171|Katalog
+172|Harita kataloğu
+173|Harita kataloğu ücretsiz bir CurseForge anahtarı gerektirir (README'ye bakın).
+174|Harita kataloğu ücretsiz bir CurseForge anahtarı gerektirir (README'ye bakın). Bir siteden indirilen harita .zip olarak içe aktarılabilir.
+175|Grafik kalitesi
+176|Klasik model
+177|Grup kodunuz — arkadaşlarınıza gönderin
+178|Çıkış kodu
+179|Kod kopyalandı
+180|Mod çakışması (Mixin hatası). Son eklenen modları devre dışı bırakmayı deneyin.
+181|Profil kopyalanıyor…
+182|Kopyala
+183|Yedekle
+184|Güzel görüntü: Iris + Complementary Shaders.
+185|Başlatıcı
+186|Başlatıcı size bir kod verir — arkadaşlarınıza gönderin.
+187|Başlatıcı güncel bir Minecraft sürümü seçer, Fabric'i ve gerekli modları kurar.
+188|Lisanslı
+189|MB
+190|Maks. FPS
+191|Azaltılmış
+192|Mini oyunlar
+193|Mini harita, dünya haritası, faydalı ipuçları ve optimizasyon.
+194|Minimal
+195|En düşük yük: tüm optimizasyonlar ve daha az bellek.
+196|Dünya profilden silinecek.
+197|Dünya geri yüklendi: {name}
+198|Dünya bulunamadı.
+199|Dünya silindi
+200|Henüz dünya yok — oyunda bir dünya oluşturun.
+201|Dünyalar
+202|Henüz mod yok. Modrinth kataloğundan ekleyin veya .jar dosyalarını mods klasörüne bırakın.
+203|Mod paketi kuruldu: {name}
+204|Mod paketi kuruldu: {name}. Oyna'ya basın — oyun ve yükleyici indirilecek.
+205|Mod paketi: dosyalar indiriliyor…
+206|Mod paketi: ayarlar çıkarılıyor…
+207|Mod paketi: {total} dosyadan {n}
+208|Mod paketleri
+209|Modlar
+210|Modlar, mod paketleri, haritalar ve sunucular — tek tıkla.
+211|Profilim
+212|Müzik
+213|Bu hesapta pelerin yok.
+214|Tam ekran (F11)
+215|{server} sunucusunda
+216|Bu hesapta Minecraft: Java Edition yok (veya minecraft.net'te henüz kullanıcı adı oluşturulmamış).
+217|İzleyici
+218|Sürümlerin ve profillerin ne kadar yer kapladığını görmek için Hesapla'ya basın.
+219|Geri
+220|Ad
+221|Bul
+222|Ayarla
+223|Profili ayarla
+224|Ayarlar
+225|Oyun ayarları
+226|Oyun ayarları kaydedildi
+227|Profil ayarları
+228|Çevrimdışı
+229|Bağımlılıklar bulunamadı: {list}
+230|Günlük mclo.gs'e yüklenemedi.
+231|Sürüm listesi yüklenemedi: {err}
+232|Şablon için Minecraft sürümü bulunamadı.
+233|Minecraft profili alınamadı (kod {code}).
+234|{name} indirilemedi: {err}
+235|Eksik bağımlılıklar veya uyumsuz modlar var. Ayrıntılar aşağıda.
+236|Geçersiz grup kodu. Şöyle görünür: nl-… (arkadaşınızdan tamamını kopyalayın).
+237|Son profiller
+238|Geçersiz dosya adı.
+239|Bilinmeyen içerik türü.
+240|Çalışan bir profil silinemez.
+241|Yanlış Java sürümü. Ayarlarda Java yolunu temizleyin — başlatıcı doğrusunu indirir.
+242|Kaydedilmemiş ilerleme kaybolabilir.
+243|Minecraft {mc} ve yükleyiciniz için sürüm yok.
+244|Bu profil için sürüm yok (Minecraft sürümü veya yükleyici uyuşmuyor).
+245|İnternet yok — çevrimdışı başlatılıyor: tek oyunculu çalışır, sunucular çalışmaz.
+246|İnternet bağlantısı yok veya sunucu yanıt vermiyor.
+247|Uygun profil yok
+248|Profil yok
+249|Microsoft sunucularına ulaşılamıyor: {err}
+250|Kullanıcı adı, ör. Steve
+251|Kullanıcı adı: 3–16 karakter — Latin harfleri, rakamlar ve _.
+252|Hiçbir şey bulunamadı
+253|Yeni profil
+254|Haber yok.
+255|Haberler
+256|Haberler çevrimdışıyken kullanılamaz.
+257|En yeni
+258|Hakkında
+259|Gözat…
+260|Güncelle
+261|Tümünü güncelle
+262|Güncelleniyor {n}/{total}: {name}
+263|Güncelleme yok.
+264|Minecraft güncellemeleri
+265|Başlatıcı güncellemeleri
+266|Güncellendi: {n}
+267|Son güncellenenler
+268|Ana ses
+269|Mod dosyalarından biri bozuk. Yeniden kurun.
+270|Giriş penceresi zaten açık.
+271|İşlem iptal edildi
+272|Optimizasyon zaten kurulu
+273|Optimizasyon kuruldu: {list}
+274|Optimize edilmiş
+275|Boş bırakın — başlatıcı her sürüm için doğru Java'yı indirir.
+276|Durdur
+277|Oyunu durdur
+278|Oyun durdurulsun mu?
+279|Microsoft yanıtı doğrulamadan geçemedi. Tekrar giriş yapın.
+280|Resmî Microsoft giriş penceresi açılacak. Şifre yalnızca orada girilir — başlatıcı onu asla görmez.
+281|Aç
+282|Raporu aç
+283|Klasörü aç
+284|Veri klasörünü aç
+285|Profili aç
+286|İptal
+287|İptal edildi
+288|İptal
+289|Minecraft: Java Edition resmî değişiklik günlükleri.
+290|Çevrimdışı
+291|Çevrimdışı hesap
+292|Test için çevrimdışı hesap
+293|Çevrimdışı hesap eklendi: {name}
+294|Temizle
+295|XSTS hatası (kod {code}).
+296|Giriş hatası: {err}
+297|Hata: {err}
+298|Bellek
+299|Oyun klasörü
+300|Yedek klasörü
+301|Dünya klasörü
+302|Resmî başlatıcı klasörü bulunamadı: {path}
+303|Silmeden önce dünya otomatik olarak yedeklenir.
+304|Yeniden başlatılıyor…
+305|Minecraft Launcher'dan aktarıldı: {n}
+306|Aktarıldı: {n}
+307|Aktar
+308|Minecraft Launcher'dan aktar
+309|Minecraft Launcher'dan aktarma
+310|Pelerin değiştirildi
+311|Pelerinler
+312|En çok takip edilen
+313|Alaka
+314|En çok indirilen
+315|Varsayılan
+316|Minecraft sürümü seçiliyor…
+317|Optimizasyon modları aranıyor: {n}/{total}
+318|Modlar aranıyor: {n}/{total}
+319|Paylaş
+320|Günlüğü paylaş
+321|Lütfen bekleyin
+322|Lütfen bekleyin, başka bir işlem sürüyor.
+323|Lütfen bekleyin…
+324|Ara
+325|Sürüm ara, ör. 1.20.1
+326|Harita ara
+327|Modrinth'te ara
+328|Uyumlu sürüm ve bağımlılıklar aranıyor…
+329|Henüz kimse yok. Arkadaşlarınıza kodu gönderin — başlatıcıyı açtıkları anda burada görünürler.
+330|Daha fazla göster
+331|Discord'da ne oynadığımı göster
+332|Oynadığım sunucuyu göster
+333|Sürüm listesinde snapshot'ları göster
+334|Ayrıl
+335|Gruptan ayrıl
+336|Gruptan ayrılınsın mı?
+337|Görüş alanı (FOV)
+338|Tam ekran
+339|Mod paketi alınıyor…
+340|Anahtar al
+341|En son
+342|En son sürüm
+343|En son (önerilir)
+344|Hesapla
+345|Bir sonraki başlatmada dosyalar kontrol edilip tamamlanacak
+346|Merhaba, {name}
+347|Macera
+348|Uygula
+349|Katıl
+350|Neden: {d}
+351|Oturum sorunu. Çıkış yapıp tekrar giriş yapın.
+352|Güncellemeleri denetle
+353|Şimdi denetle
+354|Başlatırken dosyaları denetle
+355|Hesap denetleniyor…
+356|Lisans denetleniyor…
+357|Denetleniyor…
+358|Başlangıçta güncellemeleri denetle
+359|Java yolu
+360|Büyüt
+361|Arayüz boyutu
+362|Skin 64×64 veya 64×32 piksel olmalı (bu {w}×{h}).
+363|Harita çıkarılıyor…
+364|Yedek bulunamadı.
+365|Yedek oluşturuldu
+366|Yedek oluşturuldu: {name}
+367|Yedek: {n}/{total}
+368|Yedekler
+369|Yedek yok.
+370|Güncelleme deposu yapılandırılmamış (README'ye bakın).
+371|Kaynak paketleri
+372|Henüz kaynak paketi yok.
+373|Oyun kaynakları
+374|Modlu
+375|Yerel kodda çökme — genellikle sürücüler veya shader'lar yüzünden. Sürücüyü güncelleyin veya shader'ları kapatın.
+376|Profil
+377|“{name}” profili hazır
+378|“{name}” profili hazır: Minecraft {mc}, mod: {n}. Oyna'ya basın.
+379|Necher Launcher profili
+380|Şablondan profil
+381|Profil içe aktarıldı: {name}
+382|Profil listeden kalkacak. Paylaşılan sürüm dosyaları kalır ve diğer profiller kullanabilir.
+383|Profil bulunamadı.
+384|Profil kopyalandı
+385|Profil oluşturuldu
+386|Profil kaydedildi
+387|Profil silindi
+388|Profiller
+389|Sıfırla
+390|Varsayılana dön
+391|Skin sıfırlansın mı?
+392|Simge durumuna küçült
+393|Geri yükle
+394|Özel JVM argümanları
+395|Oyun başladıktan sonra başlatıcıyı küçült
+396|Bu profil için özel Java
+397|Çoğalt
+398|Minecraft sunucusu hata döndürdü: {err}
+399|Minecraft sunucusu girişi reddetti (kod {code}).
+400|Sunucu “{name}” profiline eklendi
+401|Sunucu {code} hatasıyla yanıt verdi.
+402|Henüz sunucu yok.
+403|Sunucular
+404|Oturum süresi doldu — tekrar giriş yapın.
+405|Arka
+406|Muhteşem
+407|İndir
+408|Skin
+409|Skin bir PNG dosyası olmalı.
+410|Skin ve pelerin
+411|Skin ve pelerin yalnızca lisanslı hesapta değiştirilebilir.
+412|Skin bulunamadı.
+413|Skin güncellendi
+414|Skin sıfırlandı
+415|Skinler
+416|Dünya başına saklanacak otomatik yedek sayısı
+417|Henüz ekran görüntüsü yok.
+418|Ekran görüntüleri
+419|Oyunda F2 ile ekran görüntüsü alın.
+420|Çok fazla istek. Bir dakika bekleyin.
+421|Çok fazla giriş denemesi. Birkaç dakika bekleyin.
+422|Yükleyiciyi değiştir
+423|Profil değiştir
+424|Skin değiştir
+425|Hangi arkadaşlarınızın şu anda hangi sunucuda oynadığını görün — ve tek tıkla katılın.
+426|Snapshot
+427|Snapshot'lar
+428|Önce bir Microsoft hesabıyla giriş yapın.
+429|Yükleyici sürümünü öğrenmek için önce profili bir kez başlatın.
+430|Önce yedekle
+431|Oluştur
+432|Grup oluştur
+433|Profil oluştur
+434|Sorun bildir
+435|Kaydedildi: {path}
+436|Kaydet
+437|Ön
+438|Liste oyunla ortaktır: Minecraft'ta eklenen sunucular burada görünür.
+439|Doğrudan dünyaya (Minecraft 1.20+)
+440|Bağlantı kopyalandı: {url}
+441|Durumlar ücretsiz ntfy.sh hizmeti üzerinden iletilir. Yalnızca grup kodunu bilenler görebilir. Sadece ad, profil ve sunucu paylaşılır.
+442|Yaratıcı
+443|Varlık gölgeleri
+444|Yalnızca uyumlular
+445|İnce kollar
+446|Kesin neden belirlenemedi. Günlüğü açın veya paylaşın — bağlantıyla yardım istemek daha kolay.
+447|Hapishane
+448|En son sürüme sahipsiniz
+449|Her profilin kendi sürümü, yükleyicisi, modları ve dünyaları vardır.
+450|Bu Microsoft hesabının Xbox profili yok. xbox.com veya minecraft.net'i bir kez ziyaret edip tekrar deneyin.
+451|Bu sürümün indirilebilir dosyası yok.
+452|Sil
+453|“{name}” silinsin mi?
+454|{v} sürümü silinsin mi?
+455|“{name}” dünyası silinsin mi?
+456|Yedek silinsin mi?
+457|Profili sil
+458|“{name}” sunucusu silinsin mi?
+459|Ekran görüntüsü silinsin mi?
+460|Bu profilin dünyalarını, modlarını ve ayarlarını da sil
+461|Sunucu adresini girin.
+462|Şuraya kur
+463|Kur
+464|Mod paketi kurulsun mu?
+465|{mc} için {loader} kuruluyor…
+466|Kurulum tamamlandı
+467|Kurulu Java bulunamadı — sorun değil, başlatıcı indirecek.
+468|Kurulu
+469|Kuruldu: {title}
+470|{name} dosyası bozuk indi.
+471|Dosya profilden silinecek.
+472|Dosya bulunamadı.
+473|Skin dosyası 64×64 PNG'dir. Yüklenen skinler kütüphaneye kaydedilir.
+474|Dosyalar
+475|Ada göre filtrele
+476|Zorlu
+477|Depolama
+478|Vurgu rengi
+479|Parçacıklar
+480|Yenilikler
+481|Geri dönmek için grup kodu gerekecek.
+482|Durumu etkinleştirmek için launcher/config.py içine DISCORD_APP_ID yazın (README'ye bakın).
+483|Fare hassasiyeti
+484|Şablon bulunamadı.
+485|Henüz shader yok. Fabric/Quilt'te shader'lar için Iris modu gerekir.
+486|Shader'lar
+487|Pencere genişliği
+488|.mrpack olarak dışa aktar (Modrinth)
+489|.zip olarak dışa aktar (dünyalarla)
+490|Dışa aktarma: {n}/{total}
+491|Bu bir çocuk hesabı — bir yetişkinin onu Microsoft ailesine eklemesi gerekiyor.
+492|Bu, Minecraft dünyası içeren bir .zip arşivi değil.
+493|Bu bir Modrinth mod paketi değil (.mrpack).
+494|Dil
+495|Oyun dili
+496|Parlaklık
+497|otomatik
+498|başlatılınca kurulacak
+499|kurulu
+500|hiç başlatılmadı
+501|kullanımda
+502|kod
+503|kopya
+504|mod: {n}
+505|ms
+506|{server} sunucusunda
+507|kullanılmıyor
+508|çevrimdışı
+509|çevrimiçi
+510|{author} tarafından
+511|günlüğü aç
+512|snapshot
+513|az önce
+514|başka bir profil çalışıyor
+515|Microsoft hesabıyla
+516|hileler
+517|⚡ Optimize et

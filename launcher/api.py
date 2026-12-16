@@ -20,10 +20,13 @@ from pathlib import Path
 
 import webview
 
-from . import content, crash, javafind, modrinth, mrpack, news, skins, updater, winutil, worlds
+from . import (content, crash, curseforge, gameopts, javafind, migrate, modrinth, mrpack, news, presets,
+               servercat, skins, updater, winutil, worlds)
+from .discord_rpc import DiscordRPC
+from .friends import Friends, new_code, valid_code
 from .auth import REDIRECT_URI, AccountManager, AuthError, AuthNetworkError
 from .config import (
-    APP_NAME, APP_VERSION, BACKUPS_DIR, DATA_DIR, DEFAULT_SETTINGS, IS_MAC, IS_WINDOWS,
+    APP_NAME, APP_VERSION, BACKUPS_DIR, DATA_DIR, DEFAULT_SETTINGS, DISCORD_APP_ID, IS_MAC, IS_WINDOWS,
     SETTINGS_FILE, JsonStore, github_repo, resource_path,
 )
 from .game import ICONS, LATEST, LOADER_NAMES, GameManager, LauncherError, ProfileManager, instance_dir
@@ -33,7 +36,7 @@ from .system import total_ram_mb
 
 log = logging.getLogger("necher")
 
-KNOWN_ERRORS = (AuthError, LauncherError, modrinth.ModrinthError, mrpack.PackError, skins.SkinError,
+KNOWN_ERRORS = (AuthError, LauncherError, modrinth.ModrinthError, mrpack.PackError, skins.SkinError, curseforge.CurseError,
                 NetError, ValueError, RuntimeError)
 NORMAL_EXIT = (0, 1, 130, 143, -15, -9, 137)
 
@@ -57,6 +60,9 @@ class Api:
         self._fullscreen = False
         self._normal_rect: tuple[int, int, int, int] | None = None
         self._update_info: dict | None = None
+        self._discord = DiscordRPC(os.environ.get("NECHER_DISCORD_APP_ID") or DISCORD_APP_ID)
+        self._friends = Friends(lambda lst: self._emit("friends", self._friends_payload()))
+        self._launcher_started = time.time()
         self._game_tail: collections.deque[str] = collections.deque(maxlen=3000)
         self._log_buffer: list[str] = []
         self._log_lock = threading.Lock()
@@ -70,6 +76,44 @@ class Api:
                                       on_found=lambda h: setattr(self, "_hwnd", h))
         if self._settings.data.get("check_updates", True):
             threading.Thread(target=self._bg_update_check, daemon=True).start()
+        self._discord.set_enabled(self._settings.data.get("discord_rpc", True))
+        self._presence_idle()
+        self._restart_friends()
+
+    # ── Discord и друзья: что сейчас делает игрок ───────────────────────────
+    def _buttons(self) -> list[dict] | None:
+        repo = github_repo()
+        return [{"label": "Necher Launcher", "url": f"https://github.com/{repo}"}] if repo else None
+
+    def _presence_idle(self) -> None:
+        self._discord.update(tr("В лаунчере"), tr("Выбирает сборку"), start=self._launcher_started, buttons=self._buttons())
+        self._friends.set_status(state="launcher")
+
+    def _presence_playing(self, profile: dict, mc: str, quick: dict | None) -> None:
+        server = quick.get("host", "") if quick and quick.get("type") == "server" else ""
+        share = self._settings.data.get("friends_share_server", True)
+        loader = LOADER_NAMES.get(profile["loader"], "")
+        state = tr("На сервере {server}", server=server) if server and share else f"Minecraft {mc} · {loader}"
+        self._discord.update(tr("Играет: {name}", name=profile["name"]), state, start=time.time(), buttons=self._buttons())
+        self._friends.set_status(state="playing", instance=profile["name"], mc=mc, loader=loader,
+                                 server=f"{server}:{quick.get('port', 25565)}" if server and share else "")
+
+    def _friends_nick(self) -> str:
+        nick = (self._settings.data.get("friends_nick") or "").strip()
+        if nick:
+            return nick[:24]
+        acc = self._accounts.payload().get("active")
+        return acc["name"] if acc else "Player"
+
+    def _restart_friends(self) -> None:
+        code = self._settings.data.get("friends_group", "")
+        if valid_code(code):
+            self._friends.start(code, self._friends_nick())
+        else:
+            self._friends.stop(publish_offline=False)
+
+    def _friends_payload(self) -> dict:
+        return {"code": self._friends.code, "friends": self._friends.list(), "error": self._friends.last_error}
 
     # ── Python → JS ─────────────────────────────────────────────────────────
     def _emit(self, event: str, payload=None) -> None:
@@ -174,6 +218,10 @@ class Api:
             "task": self._task_label,
             "update": self._update_info,
             "window": self.window_state(),
+            "templates": presets.templates_payload(),
+            "discord_available": self._discord.available,
+            "maps_available": curseforge.available(),
+            "friends": self._friends_payload(),
         }
 
     def get_versions(self, include_snapshots: bool = False) -> dict:
@@ -199,6 +247,13 @@ class Api:
                     self._settings.data[k] = v
             self._settings.save()
         set_lang(self._settings.data.get("language", "ru"))
+        data = data or {}
+        if "discord_rpc" in data:
+            self._discord.set_enabled(bool(data["discord_rpc"]))
+            if data["discord_rpc"]:
+                self._presence_idle()
+        if "friends_nick" in data:
+            self._friends.set_nick(self._friends_nick())
         return self._settings.data
 
     def _dialog(self, kind: str, types: tuple, save_name: str = "", multiple: bool = False):
@@ -315,11 +370,20 @@ class Api:
 
     def set_active_account(self, uid: str) -> dict:
         self._accounts.set_active(uid)
+        self._friends.set_nick(self._friends_nick())
         return self._accounts.payload()
 
     def logout(self, uid: str) -> dict:
         self._accounts.remove(uid)
         return self._accounts.payload()
+
+    def add_offline_account(self, name: str) -> dict:
+        try:
+            self._accounts.add_offline(name)
+            self._friends.set_nick(self._friends_nick())
+            return {"ok": True, **self._accounts.payload()}
+        except AuthError as e:
+            return {"ok": False, "error": str(e)}
 
     def login(self) -> dict:
         if self._login_active:
@@ -362,6 +426,7 @@ class Api:
             win = None
             self._emit("login", {"stage": "working"})
             acct = self._accounts.finish_login(redirected, state)
+            self._friends.set_nick(self._friends_nick())
             self._emit("accounts", self._accounts.payload())
             self._emit("login", {"stage": "done", "name": acct["name"]})
             self._toast(tr("Добро пожаловать, {name}!", name=acct["name"]), "success")
@@ -423,6 +488,7 @@ class Api:
         self._emit("profiles", self._profiles.payload())
         self._emit("game", {"stage": "running", "profile": pid})
         self._report(status=tr("Игра запущена: {name}", name=profile["name"]), progress=1, maximum=1)
+        self._presence_playing(profile, mc, quick)
         if self._settings.data.get("close_on_launch") and self._window:
             self._window.minimize()
         return pid
@@ -450,6 +516,9 @@ class Api:
         except LauncherError:
             pass
         self._log(f"[{tr('Лаунчер')}] {tr('Игра закрыта (код {code})', code=code)}")
+        self._presence_idle()
+        if self._settings.data.get("auto_backup", True):
+            threading.Thread(target=self._auto_backup, args=(pid, time.time() - duration), daemon=True).start()
         self._emit("game", {"stage": "stopped", "code": code, "profile": pid})
         if code not in NORMAL_EXIT:
             try:
@@ -464,6 +533,14 @@ class Api:
             except Exception:
                 pass
 
+    def _auto_backup(self, pid: str, since: float) -> None:
+        try:
+            done = worlds.auto_backup(instance_dir(pid), pid, since, int(self._settings.data.get("auto_backup_keep", 5)))
+            if done:
+                self._toast(tr("Автобэкап миров: {list}", list=", ".join(done)), "success")
+        except Exception:
+            log.exception("auto backup failed")
+
     def kill_game(self) -> dict:
         self._game.kill()
         return {"ok": True}
@@ -473,6 +550,83 @@ class Api:
             return {"ok": True, "url": crash.share_log(text or "\n".join(self._game_tail))}
         except Exception as e:
             return {"ok": False, "error": str(e)}
+
+    # ── оптимизация и шаблоны ───────────────────────────────────────────────
+    def optimize_profile(self, pid: str) -> dict:
+        profile = self._profiles.get(pid)
+        if profile["loader"] not in presets.OPTIMIZATION:
+            return {"ok": False, "error": tr("Для модов нужна сборка с загрузчиком (Fabric, Forge, Quilt или NeoForge).")}
+
+        def work():
+            mc, loader = self._mc_loader(pid)
+            inst = instance_dir(pid)
+            slugs = [("mod", s) for s in presets.OPTIMIZATION[loader]]
+            plan, missing = presets.install_list(
+                slugs, mc, loader, content.installed_projects(inst),
+                on_each=lambda i, n, slug: self._report(status=tr("Подбираем моды оптимизации: {n} из {total}", n=i + 1, total=n), progress=i, maximum=n))
+            if not plan:
+                self._report(status=tr("Оптимизация уже установлена"), progress=1, maximum=1)
+                self._toast(tr("Оптимизация уже установлена"), "success")
+                return {"pid": pid, "kind": "mod"}
+            content.install_plan(inst, plan, self._cancel, self._report)
+            msg = tr("Оптимизация установлена: {list}", list=", ".join(p["title"] for p in plan))
+            self._report(status=msg, progress=1, maximum=1)
+            self._toast(msg, "success")
+            return {"pid": pid, "kind": "mod"}
+
+        return self._start_task("content", work)
+
+    def create_from_template(self, tid: str) -> dict:
+        tpl = presets.TEMPLATES.get(tid)
+        if not tpl:
+            return {"ok": False, "error": tr("Шаблон не найден.")}
+
+        def work():
+            self._report(status=tr("Подбираем версию Minecraft…"), progress=0, maximum=0)
+            releases = [v["id"] for v in self._game.versions(False)]
+            mc = presets.pick_mc_version(tpl["mods"][0], "fabric", releases)
+            profile = self._profiles.save({"name": tr(tpl["name"]), "mc_version": mc, "loader": "fabric",
+                                           "icon": tpl["icon"], "ram_mb": tpl["ram_mb"], "source": f"template:{tid}"})
+            pid = profile["id"]
+            try:
+                inst = instance_dir(pid)
+                slugs = [("mod", s) for s in tpl["mods"]] + list(tpl["extra"])
+                plan, missing = presets.install_list(
+                    slugs, mc, "fabric", set(),
+                    on_each=lambda i, n, slug: self._report(status=tr("Подбираем моды: {n} из {total}", n=i + 1, total=n), progress=i, maximum=n))
+                content.install_plan(inst, plan, self._cancel, self._report)
+            except BaseException:
+                self._profiles.delete(pid, True)
+                raise
+            self._emit("profiles", self._profiles.payload())
+            self._report(status=tr("Сборка «{name}» готова", name=profile["name"]), progress=1, maximum=1)
+            self._toast(tr("Сборка «{name}» готова: Minecraft {mc}, модов: {n}. Нажмите «Играть».", name=profile["name"], mc=mc, n=len(plan)), "success")
+            return {"pid": pid}
+
+        return self._start_task("modpack", work)
+
+    # ── друзья ──────────────────────────────────────────────────────────────
+    def friends_state(self) -> dict:
+        return self._friends_payload()
+
+    def friends_create(self) -> dict:
+        code = new_code()
+        self.save_settings({"friends_group": code})
+        self._restart_friends()
+        return {"ok": True, **self._friends_payload()}
+
+    def friends_join(self, code: str) -> dict:
+        code = (code or "").strip()
+        if not valid_code(code):
+            return {"ok": False, "error": tr("Неверный код группы. Он выглядит так: nl-… (скопируйте у друга целиком).")}
+        self.save_settings({"friends_group": code})
+        self._restart_friends()
+        return {"ok": True, **self._friends_payload()}
+
+    def friends_leave(self) -> dict:
+        self._friends.stop(publish_offline=True)
+        self.save_settings({"friends_group": ""})
+        return {"ok": True, **self._friends_payload()}
 
     # ── содержимое сборки ───────────────────────────────────────────────────
     def _mc_loader(self, pid: str) -> tuple[str, str]:
@@ -541,6 +695,13 @@ class Api:
     def modrinth_search(self, params: dict) -> dict:
         try:
             p = params or {}
+            if p.get("kind") == "map":
+                mc = None
+                if p.get("pid") and p.get("filter", True):
+                    mc, _ = self._mc_loader(p["pid"])
+                sort = {"relevance": "popularity", "follows": "popularity", "newest": "updated"}.get(p.get("sort"), p.get("sort", "popularity"))
+                return {"ok": True, **curseforge.search(p.get("query", ""), sort, p.get("category") or None, mc or None,
+                                                         p.get("offset", 0), p.get("limit", 20))}
             mc, loader = (None, None)
             if p.get("pid") and p.get("filter", True) and p.get("kind") != "modpack":
                 mc, loader = self._mc_loader(p["pid"])
@@ -549,8 +710,10 @@ class Api:
         except Exception as e:
             return {"ok": False, "error": str(e), "hits": [], "total": 0}
 
-    def modrinth_project(self, project_id: str, pid: str | None = None) -> dict:
+    def modrinth_project(self, project_id: str, pid: str | None = None, kind: str = "") -> dict:
         try:
+            if kind == "map":
+                return {"ok": True, **curseforge.project(project_id)}
             p = modrinth.project(project_id)
             kind = p.get("project_type", "mod")
             mc, loader = self._mc_loader(pid) if pid and kind != "modpack" else (None, None)
@@ -575,6 +738,8 @@ class Api:
             return {"ok": False, "error": str(e)}
 
     def modrinth_install(self, pid: str, project_id: str, kind: str, version_id: str | None = None) -> dict:
+        if kind == "map":
+            return self.install_map(pid, project_id, version_id)
         if kind == "modpack":
             return self.modrinth_install_modpack(project_id, version_id)
         profile = self._profiles.get(pid)
@@ -641,6 +806,76 @@ class Api:
         self._report(status=tr("Модпак установлен: {name}", name=profile["name"]), progress=1, maximum=1)
         self._toast(tr("Модпак установлен: {name}. Нажмите «Играть» — игра и загрузчик докачаются.", name=profile["name"]), "success")
         return profile["id"]
+
+    # ── карты ───────────────────────────────────────────────────────────────
+    def map_categories(self) -> dict:
+        try:
+            return {"ok": True, "categories": curseforge.categories()}
+        except Exception as e:
+            return {"ok": False, "error": str(e), "categories": []}
+
+    def install_map(self, pid: str, mod_id: str, file_id: str | None = None) -> dict:
+        def work():
+            zip_path, title, _site = curseforge.download_map(mod_id, file_id, self._cancel, self._report)
+            self._report(status=tr("Распаковка карты…"), progress=0, maximum=0)
+            name = curseforge.install_world_zip(zip_path, instance_dir(pid) / "saves", title, self._cancel)
+            zip_path.unlink(missing_ok=True)
+            self._report(status=tr("Карта установлена: {name}", name=name), progress=1, maximum=1)
+            self._toast(tr("Карта «{name}» установлена в сборку. Откройте вкладку «Миры».", name=name), "success")
+            return {"pid": pid, "world": name}
+
+        return self._start_task("worlds", work)
+
+    def import_world_zip(self, pid: str) -> dict:
+        path = self._dialog("open", (f"{tr('Карты')} (*.zip)",))
+        if not path:
+            return {"ok": True, "cancelled": True}
+
+        def work():
+            self._report(status=tr("Распаковка карты…"), progress=0, maximum=0)
+            name = curseforge.install_world_zip(Path(path), instance_dir(pid) / "saves", Path(path).stem, self._cancel)
+            self._report(status=tr("Карта установлена: {name}", name=name), progress=1, maximum=1)
+            self._toast(tr("Карта установлена: {name}", name=name), "success")
+            return {"pid": pid, "world": name}
+
+        return self._start_task("worlds", work)
+
+    # ── каталог серверов ────────────────────────────────────────────────────
+    def server_catalog(self) -> dict:
+        try:
+            return {"ok": True, **servercat.catalog()}
+        except Exception as e:
+            return {"ok": False, "error": str(e), "servers": []}
+
+    # ── настройки игры (options.txt) ────────────────────────────────────────
+    def get_game_options(self, pid: str) -> dict:
+        try:
+            return {"ok": True, "options": gameopts.read(instance_dir(pid))}
+        except Exception as e:
+            return {"ok": False, "error": str(e)}
+
+    def save_game_options(self, pid: str, data: dict) -> dict:
+        if self._game.running_profile == pid:
+            return {"ok": False, "error": tr("Закройте игру — она перезапишет настройки при выходе.")}
+        try:
+            gameopts.write(instance_dir(pid), data)
+            return {"ok": True}
+        except Exception as e:
+            return {"ok": False, "error": str(e)}
+
+    # ── перенос из официального лаунчера ────────────────────────────────────
+    def migrate_scan(self) -> dict:
+        return migrate.scan()
+
+    def migrate_run(self, pid: str, parts: list) -> dict:
+        def work():
+            res = migrate.run(instance_dir(pid), list(parts or []), self._report, self._cancel)
+            total = sum(res.values())
+            self._report(status=tr("Перенесено: {n}", n=total), progress=1, maximum=1)
+            self._toast(tr("Перенесено из Minecraft Launcher: {n}", n=total), "success")
+            return {"pid": pid}
+
+        return self._start_task("worlds", work)
 
     # ── импорт / экспорт ────────────────────────────────────────────────────
     def import_pack(self) -> dict:
@@ -930,6 +1165,11 @@ class Api:
             self._window.minimize()
 
     def close(self) -> None:
+        try:
+            self._friends.stop(publish_offline=True)
+            self._discord.close()
+        except Exception:
+            pass
         if self._window:
             self._window.destroy()
 

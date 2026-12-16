@@ -19,6 +19,7 @@ echo Собираю NecherLauncher.exe (около минуты)...
   --icon icon.ico ^
   --add-data "ui;ui" ^
   --add-data "icon.ico;." ^
+  --add-data "servers.json;." ^
   --collect-submodules minecraft_launcher_lib ^
   main.py || goto fail
 

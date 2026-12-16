@@ -1,0 +1,517 @@
+1|(+ dependensi: {n})
+2|(cadangan disimpan)
+3|+ Ke daftar
+4|+ Tambah
+5|CurseForge menolak kunci API. Periksa curseforge_key.txt.
+6|Discord dan dunia
+7|Forge {version} tidak dapat dipasang otomatis.
+8|Java tidak ditemukan di: {path}
+9|Java tidak dapat mengalokasikan memori sebanyak itu. Kurangi RAM atau pasang Java 64-bit.
+10|Java dari Mojang untuk tiap versi (disarankan)
+11|Microsoft mengembalikan galat: {err}
+12|Microsoft tidak mengembalikan kode otorisasi. Coba lagi.
+13|Microsoft menolak masuk: {err}
+14|PvP
+15|Xbox Live menolak masuk (kode {code}).
+16|Xbox Live tidak tersedia di negara akun ini.
+17|Xbox menolak masuk (XErr {code}).
+18|{h} j {m} mnt
+19|{loader} untuk Minecraft {mc} tidak ditemukan.
+20|{loader} tidak mendukung Minecraft {mc}.
+21|{loader} tidak didukung oleh versi pustaka ini.
+22|{loader} terpasang, tetapi versinya tidak ditemukan. Coba lagi.
+23|{m} mnt
+24|{n} hari lalu
+25|{n} mnt lalu
+26|{n} j lalu
+27|Otomatis
+28|Dunia dicadangkan otomatis: {list}
+29|Otomatis (Java dari Mojang)
+30|Lompat otomatis
+31|Pembuat menonaktifkan unduhan lewat aplikasi pihak ketiga. Unduh peta dari situsnya lalu impor .zip: {url}
+32|Pembaruan otomatis hanya tersedia untuk versi .exe di Windows.
+33|Alamat
+34|Belum ada akun
+35|Akun memerlukan verifikasi usia di xbox.com.
+36|Akun
+37|Aktif
+38|Anarki
+39|Argumen JVM
+40|Argumen game
+41|B
+42|Tanpa kata sandi: pemain tunggal, LAN, dan server tanpa cek lisensi berfungsi. Skin dan server resmi tidak tersedia.
+43|Tanpa jubah
+44|Pustaka skin
+45|Pustaka
+46|Instans baru akan dibuat dan mod diunduh otomatis.
+47|Skin bawaan Minecraft akan dipasang.
+48|Cepat
+49|Mod Fabric masuk ke instans Forge (atau sebaliknya). Periksa pemuat mod.
+50|Arsip tidak berisi dunia Minecraft (level.dat tidak ditemukan).
+51|Dalam game
+52|PC ini memiliki {n} GB. Vanilla cukup 2–4 GB, modpack besar 6–8 GB.
+53|Di launcher
+54|Modpack tidak menyebutkan versi Minecraft.
+55|Folder mods berisi duplikat mod yang sama. Hapus versi berlebih.
+56|Game vanilla, tetapi dengan FPS maksimal.
+57|Nama Anda di grup
+58|Versi
+59|Belum ada versi.
+60|Versi Minecraft
+61|Versi pemuat
+62|Versi tidak ditemukan.
+63|Sinkronisasi vertikal
+64|Driver grafis tidak mendukung OpenGL. Perbarui driver kartu grafis.
+65|Wiki
+66|Aktifkan
+67|Masuk dengan Microsoft untuk mengganti skin dan jubah.
+68|Masuk untuk bermain
+69|Masuk
+70|Masuk dengan Microsoft
+71|Pulihkan
+72|Semua
+73|Semua kategori
+74|Semua berita →
+75|Semua instans →
+76|Semua berkas
+77|Gabung
+78|Gabung dengan kode
+79|Semua sudah terbaru
+80|Masuk dibatalkan.
+81|Masuk dengan Microsoft
+82|Anda masuk grup! Teman akan muncul dalam satu menit.
+83|Sedang memilih instans
+84|Pilih
+85|Keluaran game dan pesan launcher — berguna saat sesuatu tidak mau berjalan.
+86|Bertahan hidup
+87|Bertahan hidup+
+88|Keluar
+89|Keluar dari layar penuh (F11)
+90|Nonaktifkan
+91|FPS tinggi, zoom, dan HUD praktis — untuk server PvP.
+92|Tinggi jendela
+93|Naikkan
+94|GB
+95|Beranda
+96|Tamu
+97|Siap
+98|Grafis
+99|Grup dibuat — salin kode dan kirim ke teman
+100|Jarak render
+101|Jarak simulasi
+102|Cadangkan dunia setelah setiap permainan
+103|Mewah
+104|Untuk {loader} pilih versi Minecraft tertentu — pemuat tidak langsung rilis.
+105|Mod butuh instans dengan pemuat (Fabric, Forge, Quilt, atau NeoForge).
+106|PC lemah
+107|Tambah
+108|Tambah dari katalog
+109|Tambah server
+110|Tambah berkas
+111|Berkas ditambahkan: {n}
+112|Selamat datang, {name}!
+113|Lanjutan
+114|Versi launcher baru tersedia: {v}
+115|Pembaruan tersedia: {n}
+116|Teman Anda bermain Minecraft {mc} ({loader}). Buat instans seperti itu?
+117|Teman
+118|Lainnya
+119|Akan diunduh ulang saat instans membutuhkannya.
+120|Log
+121|Log disalin
+122|Selesaikan masuk di jendela Microsoft…
+123|Mengunggah log ke mclo.gs…
+124|Unggah PNG…
+125|Mengunduh Java
+126|Mengunduh Minecraft {mc}…
+127|Mengunduh pustaka
+128|Mengunduh peta: {name}
+129|Mengunduh klien
+130|Mengunduh pembaruan {version}…
+131|Mengunduh aset
+132|Memuat versi…
+133|Mengunduh penginstal Forge
+134|Mengunduh: {name}
+135|Pemuat mod
+136|Tutup game dulu — game menimpa pengaturan saat keluar.
+137|Tutup
+138|Menjalankan game…
+139|Menjalankan penginstal Forge
+140|Berjalan
+141|Suara dan kontrol
+142|Skin yang diunggah muncul di sini untuk ganti cepat.
+143|Bawaan untuk semua instans. Tiap instans bisa diatur terpisah.
+144|Game
+145|Game mogok
+146|Game tertutup karena galat (kode {code}). Detail ada di log.
+147|Game tertutup (kode {code})
+148|Game dijalankan: {name}
+149|Game sudah berjalan.
+150|Bermain: {name}
+151|Main
+152|Game kehabisan memori. Tambah RAM di pengaturan instans.
+153|Dari templat
+154|Perubahan berlaku saat game dijalankan berikutnya.
+155|Perubahan langsung berlaku di akun Minecraft Anda.
+156|Ubah
+157|Ubah server
+158|Impor
+159|Impor .zip
+160|Impor peta (.zip)
+161|Mengimpor instans…
+162|Antarmuka
+163|Sumber: github.com/{repo}
+164|Kode sumber
+165|KB
+166|Sesuai pengaturan
+167|Sama dengan akun
+168|Peta “{name}” ditambahkan ke instans. Buka tab Dunia.
+169|Peta terpasang: {name}
+170|Peta
+171|Katalog
+172|Katalog peta
+173|Katalog peta butuh kunci CurseForge gratis (lihat README).
+174|Katalog peta butuh kunci CurseForge gratis (lihat README). Peta yang diunduh dari situs bisa diimpor dari .zip.
+175|Kualitas grafis
+176|Model klasik
+177|Kode grup Anda — kirim ke teman
+178|Kode keluar
+179|Kode disalin
+180|Konflik mod (galat Mixin). Coba nonaktifkan mod yang baru ditambahkan.
+181|Menyalin instans…
+182|Salin
+183|Cadangkan
+184|Tampilan indah: Iris + Complementary Shaders.
+185|Launcher
+186|Launcher akan memberi kode — kirim ke teman.
+187|Launcher memilih versi Minecraft terbaru, memasang Fabric dan mod yang diperlukan.
+188|Berlisensi
+189|MB
+190|FPS maks
+191|Dikurangi
+192|Mini-game
+193|Peta mini, peta dunia, petunjuk berguna, dan optimasi.
+194|Minimal
+195|Beban minimum: semua optimasi dan memori lebih sedikit.
+196|Dunia akan dihapus dari instans.
+197|Dunia dipulihkan: {name}
+198|Dunia tidak ditemukan.
+199|Dunia dihapus
+200|Belum ada dunia — buat dunia di dalam game.
+201|Dunia
+202|Belum ada mod. Tambahkan dari katalog Modrinth atau taruh berkas .jar ke folder mods.
+203|Modpack terpasang: {name}
+204|Modpack terpasang: {name}. Tekan Main — game dan pemuat akan diunduh.
+205|Modpack: mengunduh berkas…
+206|Modpack: mengekstrak konfigurasi…
+207|Modpack: berkas {n} dari {total}
+208|Modpack
+209|Mod
+210|Mod, modpack, peta, dan server — dalam satu klik.
+211|Instans saya
+212|Musik
+213|Akun ini tidak punya jubah.
+214|Layar penuh (F11)
+215|Di server {server}
+216|Akun ini tidak memiliki Minecraft: Java Edition (atau belum membuat nama di minecraft.net).
+217|Penonton
+218|Tekan Hitung untuk melihat ruang yang dipakai versi dan instans.
+219|Kembali
+220|Nama
+221|Deteksi
+222|Atur
+223|Atur instans
+224|Pengaturan
+225|Pengaturan game
+226|Pengaturan game disimpan
+227|Pengaturan instans
+228|Luring
+229|Dependensi tidak ditemukan: {list}
+230|Gagal mengunggah log ke mclo.gs.
+231|Gagal memuat daftar versi: {err}
+232|Tidak menemukan versi Minecraft untuk templat.
+233|Gagal mendapatkan profil Minecraft (kode {code}).
+234|Gagal mengunduh {name}: {err}
+235|Ada dependensi yang hilang atau mod yang tidak cocok. Detail di bawah.
+236|Kode grup tidak valid. Bentuknya: nl-… (salin seluruhnya dari teman).
+237|Instans terbaru
+238|Nama berkas tidak valid.
+239|Jenis konten tidak dikenal.
+240|Instans yang sedang berjalan tidak bisa dihapus.
+241|Versi Java salah. Kosongkan jalur Java di pengaturan — launcher akan mengunduh yang benar.
+242|Kemajuan yang belum disimpan bisa hilang.
+243|Tidak ada versi untuk Minecraft {mc} dan pemuat Anda.
+244|Tidak ada versi untuk instans ini (versi Minecraft atau pemuat tidak cocok).
+245|Tidak ada internet — berjalan luring: pemain tunggal berfungsi, server tidak.
+246|Tidak ada koneksi internet atau server tidak merespons.
+247|Tidak ada instans yang cocok
+248|Tidak ada instans
+249|Tidak bisa menghubungi server Microsoft: {err}
+250|Nama panggilan, mis. Steve
+251|Nama panggilan: 3–16 karakter — huruf Latin, angka, dan _.
+252|Tidak ditemukan apa pun
+253|Instans baru
+254|Tidak ada berita.
+255|Berita
+256|Berita tidak tersedia saat luring.
+257|Terbaru
+258|Tentang
+259|Telusuri…
+260|Perbarui
+261|Perbarui semua
+262|Memperbarui {n}/{total}: {name}
+263|Tidak ada pembaruan.
+264|Pembaruan Minecraft
+265|Pembaruan launcher
+266|Diperbarui: {n}
+267|Baru diperbarui
+268|Volume utama
+269|Salah satu berkas mod rusak. Pasang ulang.
+270|Jendela masuk sudah terbuka.
+271|Operasi dibatalkan
+272|Optimasi sudah terpasang
+273|Optimasi terpasang: {list}
+274|Teroptimasi
+275|Biarkan kosong — launcher mengunduh Java yang tepat untuk tiap versi.
+276|Hentikan
+277|Hentikan game
+278|Hentikan game?
+279|Respons Microsoft gagal diverifikasi. Masuk lagi.
+280|Jendela masuk resmi Microsoft akan terbuka. Kata sandi hanya diketik di sana — launcher tidak pernah melihatnya.
+281|Buka
+282|Buka laporan
+283|Buka folder
+284|Buka folder data
+285|Buka instans
+286|Batal
+287|Dibatalkan
+288|Batalkan
+289|Catatan perubahan resmi Minecraft: Java Edition.
+290|Luring
+291|Akun luring
+292|Akun luring untuk pengujian
+293|Akun luring ditambahkan: {name}
+294|Kosongkan
+295|Galat XSTS (kode {code}).
+296|Galat masuk: {err}
+297|Galat: {err}
+298|Memori
+299|Folder game
+300|Folder cadangan
+301|Folder dunia
+302|Folder launcher resmi tidak ditemukan: {path}
+303|Sebelum dihapus, dunia otomatis dicadangkan.
+304|Memulai ulang…
+305|Dipindahkan dari Minecraft Launcher: {n}
+306|Dipindahkan: {n}
+307|Pindahkan
+308|Pindahkan dari Minecraft Launcher
+309|Pindah dari Minecraft Launcher
+310|Jubah diganti
+311|Jubah
+312|Paling banyak diikuti
+313|Relevansi
+314|Paling banyak diunduh
+315|Bawaan
+316|Memilih versi Minecraft…
+317|Mencari mod optimasi: {n}/{total}
+318|Mencari mod: {n}/{total}
+319|Bagikan
+320|Bagikan log
+321|Mohon tunggu
+322|Mohon tunggu, operasi lain sedang berjalan.
+323|Mohon tunggu…
+324|Cari
+325|Cari versi, mis. 1.20.1
+326|Cari peta
+327|Cari di Modrinth
+328|Mencari versi yang cocok dan dependensi…
+329|Belum ada siapa pun. Kirim kode ke teman — mereka muncul begitu membuka launcher.
+330|Tampilkan lebih banyak
+331|Tampilkan di Discord apa yang saya mainkan
+332|Tampilkan server tempat saya bermain
+333|Tampilkan snapshot di daftar versi
+334|Keluar
+335|Keluar dari grup
+336|Keluar dari grup?
+337|Sudut pandang (FOV)
+338|Layar penuh
+339|Mengambil modpack…
+340|Dapatkan kunci
+341|Terbaru
+342|Versi terbaru
+343|Terbaru (disarankan)
+344|Hitung
+345|Pada peluncuran berikutnya berkas akan diperiksa dan dilengkapi
+346|Halo, {name}
+347|Petualangan
+348|Terapkan
+349|Gabung
+350|Penyebab: {d}
+351|Masalah sesi. Keluar lalu masuk lagi.
+352|Periksa pembaruan
+353|Periksa sekarang
+354|Periksa berkas saat menjalankan
+355|Memeriksa akun…
+356|Memeriksa lisensi…
+357|Memeriksa…
+358|Periksa pembaruan saat memulai
+359|Jalur Java
+360|Perbesar
+361|Skala antarmuka
+362|Skin harus 64×64 atau 64×32 piksel (ini {w}×{h}).
+363|Mengekstrak peta…
+364|Cadangan tidak ditemukan.
+365|Cadangan dibuat
+366|Cadangan dibuat: {name}
+367|Cadangan: {n}/{total}
+368|Cadangan
+369|Tidak ada cadangan.
+370|Repositori pembaruan belum diatur (lihat README).
+371|Paket sumber daya
+372|Belum ada paket sumber daya.
+373|Sumber daya game
+374|Dengan mod
+375|Crash pada kode native — sering karena driver atau shader. Perbarui driver atau matikan shader.
+376|Instans
+377|Instans “{name}” siap
+378|Instans “{name}” siap: Minecraft {mc}, mod: {n}. Tekan Main.
+379|Instans Necher Launcher
+380|Instans dari templat
+381|Instans diimpor: {name}
+382|Instans akan hilang dari daftar. Berkas versi bersama tetap ada dan bisa dipakai instans lain.
+383|Instans tidak ditemukan.
+384|Instans disalin
+385|Instans dibuat
+386|Instans disimpan
+387|Instans dihapus
+388|Instans
+389|Atur ulang
+390|Kembalikan ke bawaan
+391|Atur ulang skin?
+392|Perkecil
+393|Pulihkan ukuran
+394|Argumen JVM khusus
+395|Perkecil launcher setelah game berjalan
+396|Java khusus untuk instans ini
+397|Gandakan
+398|Server Minecraft mengembalikan galat: {err}
+399|Server Minecraft menolak masuk (kode {code}).
+400|Server ditambahkan ke “{name}”
+401|Server merespons dengan galat {code}.
+402|Belum ada server.
+403|Server
+404|Sesi kedaluwarsa — masuk lagi.
+405|Belakang
+406|Luar biasa
+407|Unduh
+408|Skin
+409|Skin harus berupa berkas PNG.
+410|Skin dan jubah
+411|Skin dan jubah hanya bisa diganti di akun berlisensi.
+412|Skin tidak ditemukan.
+413|Skin diperbarui
+414|Skin diatur ulang
+415|Skin
+416|Jumlah cadangan otomatis per dunia
+417|Belum ada tangkapan layar.
+418|Tangkapan layar
+419|Ambil tangkapan layar di game dengan F2.
+420|Terlalu banyak permintaan. Tunggu sebentar.
+421|Terlalu banyak percobaan masuk. Tunggu beberapa menit.
+422|Ganti pemuat
+423|Ganti instans
+424|Ganti skin
+425|Lihat teman mana yang sedang bermain dan di server mana — lalu bergabung dengan satu klik.
+426|Snapshot
+427|Snapshot
+428|Masuk dulu dengan akun Microsoft.
+429|Jalankan instans sekali dulu untuk mengetahui versi pemuat.
+430|Cadangkan dulu
+431|Buat
+432|Buat grup
+433|Buat instans
+434|Laporkan masalah
+435|Disimpan: {path}
+436|Simpan
+437|Depan
+438|Daftar ini sama dengan di game: server yang ditambahkan di Minecraft muncul di sini.
+439|Langsung ke dunia (Minecraft 1.20+)
+440|Tautan disalin: {url}
+441|Status dikirim lewat layanan gratis ntfy.sh. Hanya pemilik kode grup yang bisa melihatnya. Hanya nama, instans, dan server yang dibagikan.
+442|Kreatif
+443|Bayangan entitas
+444|Hanya yang cocok
+445|Lengan ramping
+446|Penyebab pasti tidak dapat ditentukan. Buka atau bagikan log — dengan tautan lebih mudah meminta bantuan.
+447|Penjara
+448|Anda memakai versi terbaru
+449|Setiap instans punya versi, pemuat, mod, dan dunia sendiri.
+450|Akun Microsoft ini tidak punya profil Xbox. Kunjungi xbox.com atau minecraft.net sekali lalu coba lagi.
+451|Versi ini tidak punya berkas untuk diunduh.
+452|Hapus
+453|Hapus “{name}”?
+454|Hapus versi {v}?
+455|Hapus dunia “{name}”?
+456|Hapus cadangan?
+457|Hapus instans
+458|Hapus server “{name}”?
+459|Hapus tangkapan layar?
+460|Hapus juga dunia, mod, dan pengaturan instans ini
+461|Masukkan alamat server.
+462|Pasang ke
+463|Pasang
+464|Pasang modpack?
+465|Memasang {loader} untuk {mc}…
+466|Pemasangan selesai
+467|Java terpasang tidak ditemukan — tidak apa-apa, launcher akan mengunduhnya.
+468|Terpasang
+469|Terpasang: {title}
+470|Berkas {name} terunduh dalam keadaan rusak.
+471|Berkas akan dihapus dari instans.
+472|Berkas tidak ditemukan.
+473|Berkas skin adalah PNG 64×64. Skin yang diunggah disimpan di pustaka.
+474|Berkas
+475|Saring berdasarkan nama
+476|Hardcore
+477|Penyimpanan
+478|Warna aksen
+479|Partikel
+480|Yang baru
+481|Untuk kembali Anda perlu kode grup.
+482|Untuk mengaktifkan status, isi DISCORD_APP_ID di launcher/config.py (lihat README).
+483|Sensitivitas mouse
+484|Templat tidak ditemukan.
+485|Belum ada shader. Di Fabric/Quilt shader membutuhkan mod Iris.
+486|Shader
+487|Lebar jendela
+488|Ekspor ke .mrpack (Modrinth)
+489|Ekspor ke .zip (dengan dunia)
+490|Ekspor: {n}/{total}
+491|Ini akun anak — orang dewasa harus menambahkannya ke keluarga Microsoft.
+492|Ini bukan arsip .zip berisi dunia Minecraft.
+493|Ini bukan modpack Modrinth (.mrpack).
+494|Bahasa
+495|Bahasa game
+496|Kecerahan
+497|otomatis
+498|akan dipasang saat dijalankan
+499|terpasang
+500|belum pernah dijalankan
+501|digunakan
+502|kode
+503|salinan
+504|mod: {n}
+505|md
+506|di server {server}
+507|tidak digunakan
+508|luring
+509|daring
+510|oleh {author}
+511|buka log
+512|snapshot
+513|baru saja
+514|instans lain sedang berjalan
+515|dengan akun Microsoft
+516|cheat
+517|⚡ Optimalkan

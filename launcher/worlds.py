@@ -62,15 +62,16 @@ def list_worlds(inst: Path) -> list[dict]:
     return out
 
 
-def backup_world(inst: Path, pid: str, folder: str, report, cancel: threading.Event) -> Path:
+def backup_world(inst: Path, pid: str, folder: str, report, cancel: threading.Event, auto: bool = False) -> Path:
     src = _world_dir(inst, folder)
     dest_dir = BACKUPS_DIR / pid
     dest_dir.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime('%Y%m%d-%H%M%S')
-    out = dest_dir / f"{folder}-{stamp}.zip"
+    tag = "-auto" if auto else ""
+    out = dest_dir / f"{folder}{tag}-{stamp}.zip"
     n = 2
     while out.exists():
-        out = dest_dir / f"{folder}-{stamp}-{n}.zip"
+        out = dest_dir / f"{folder}{tag}-{stamp}-{n}.zip"
         n += 1
     files = [Path(r) / n for r, _d, ns in os.walk(src) for n in ns if n != "session.lock"]
     tmp = out.with_suffix(".zip.part")
@@ -87,6 +88,32 @@ def backup_world(inst: Path, pid: str, folder: str, report, cancel: threading.Ev
                 pass  # файл занят игрой — пропускаем
     os.replace(tmp, out)
     return out
+
+
+def auto_backup(inst: Path, pid: str, since: float, keep: int) -> list[str]:
+    """После игры: копии миров, изменённых за сессию; старые автокопии удаляются."""
+    import glob
+    saves = inst / "saves"
+    done = []
+    if not saves.is_dir():
+        return done
+    for d in saves.iterdir():
+        lvl = d / "level.dat"
+        if not lvl.is_file() or lvl.stat().st_mtime < since - 5:
+            continue
+        try:
+            backup_world(inst, pid, d.name, lambda **kw: None, threading.Event(), auto=True)
+            done.append(d.name)
+        except Exception:
+            continue
+        olds = sorted(glob.glob(os.path.join(glob.escape(str(BACKUPS_DIR / pid)), glob.escape(d.name) + "-auto-*.zip")),
+                      key=os.path.getmtime, reverse=True)
+        for old in olds[max(1, int(keep)):]:
+            try:
+                os.remove(old)
+            except OSError:
+                pass
+    return done
 
 
 def delete_world(inst: Path, folder: str) -> None:

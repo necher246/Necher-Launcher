@@ -1,0 +1,517 @@
+1|(+ dipendenze: {n})
+2|(backup salvato)
+3|+ Alla lista
+4|+ Aggiungi
+5|CurseForge ha rifiutato la chiave API. Controllala in curseforge_key.txt.
+6|Discord e mondi
+7|Forge {version} non può essere installato automaticamente.
+8|Java non trovato in: {path}
+9|Java non è riuscito a riservare così tanta memoria. Riduci la RAM o installa Java a 64 bit.
+10|Java di Mojang per ogni versione (consigliato)
+11|Microsoft ha restituito un errore: {err}
+12|Microsoft non ha restituito un codice di autorizzazione. Riprova.
+13|Microsoft ha rifiutato l'accesso: {err}
+14|PvP
+15|Xbox Live ha rifiutato l'accesso (codice {code}).
+16|Xbox Live non è disponibile nel paese di questo account.
+17|Xbox ha negato l'accesso (XErr {code}).
+18|{h} h {m} min
+19|{loader} per Minecraft {mc} non trovato.
+20|{loader} non supporta Minecraft {mc}.
+21|{loader} non è supportato da questa versione della libreria.
+22|{loader} è stato installato ma la versione non è stata trovata. Riprova.
+23|{m} min
+24|{n} g fa
+25|{n} min fa
+26|{n} h fa
+27|Auto
+28|Backup automatico dei mondi: {list}
+29|Automatico (Java di Mojang)
+30|Salto automatico
+31|L'autore ha disattivato il download tramite app di terze parti. Scarica la mappa dal sito e importa il .zip: {url}
+32|L'installazione automatica è disponibile solo per la versione .exe su Windows.
+33|Indirizzo
+34|Ancora nessun account
+35|L'account richiede la verifica dell'età su xbox.com.
+36|Account
+37|Attivo
+38|Anarchia
+39|Argomenti JVM
+40|Argomenti di gioco
+41|B
+42|Senza password: funzionano giocatore singolo, LAN e server senza controllo della licenza. Skin e server ufficiali non sono disponibili.
+43|Nessun mantello
+44|Libreria di skin
+45|Librerie
+46|Verrà creata una nuova istanza e le mod verranno scaricate automaticamente.
+47|Verrà impostata la skin predefinita di Minecraft.
+48|Veloce
+49|Una mod per Fabric è finita in un'istanza Forge (o viceversa). Controlla il mod loader.
+50|L'archivio non contiene un mondo di Minecraft (level.dat non trovato).
+51|In gioco
+52|Questo PC ha {n} GB. Vanilla richiede 2–4 GB, i modpack grandi 6–8 GB.
+53|Nel launcher
+54|Il modpack non indica una versione di Minecraft.
+55|La cartella mods contiene duplicati della stessa mod. Rimuovi le versioni in eccesso.
+56|Gioco vanilla, ma con il massimo degli FPS.
+57|Il tuo nome nel gruppo
+58|Versioni
+59|Ancora nessuna versione.
+60|Versione di Minecraft
+61|Versione del loader
+62|Versione non trovata.
+63|Sincronizzazione verticale
+64|Il driver grafico non supporta OpenGL. Aggiorna il driver della scheda video.
+65|Wiki
+66|Attiva
+67|Accedi con Microsoft per cambiare skin e mantello.
+68|Accedi per giocare
+69|Accedi
+70|Accedi con Microsoft
+71|Ripristina
+72|Tutti
+73|Tutte le categorie
+74|Tutte le notizie →
+75|Tutte le istanze →
+76|Tutti i file
+77|Unisciti
+78|Unisciti con un codice
+79|Tutto aggiornato
+80|Accesso annullato.
+81|Accesso con Microsoft
+82|Sei nel gruppo! I tuoi amici appariranno entro un minuto.
+83|Sta scegliendo un'istanza
+84|Seleziona
+85|Output del gioco e messaggi del launcher: utili quando qualcosa non si avvia.
+86|Sopravvivenza
+87|Sopravvivenza+
+88|Esci
+89|Esci da schermo intero (F11)
+90|Disattiva
+91|FPS alti, zoom e HUD comodo: per i server PvP.
+92|Altezza finestra
+93|Sposta su
+94|GB
+95|Home
+96|Ospite
+97|Pronto
+98|Grafica
+99|Gruppo creato: copia il codice e invialo ai tuoi amici
+100|Distanza di rendering
+101|Distanza di simulazione
+102|Fai il backup dei mondi dopo ogni partita
+103|Elevata
+104|Per {loader} scegli una versione specifica di Minecraft: i loader non escono subito dopo il rilascio.
+105|Le mod richiedono un'istanza con un loader (Fabric, Forge, Quilt o NeoForge).
+106|PC poco potente
+107|Aggiungi
+108|Aggiungi dal catalogo
+109|Aggiungi server
+110|Aggiungi file
+111|File aggiunti: {n}
+112|Benvenuto, {name}!
+113|Avanzate
+114|Nuova versione del launcher disponibile: {v}
+115|Aggiornamenti disponibili: {n}
+116|Il tuo amico gioca a Minecraft {mc} ({loader}). Creare un'istanza così?
+117|Amici
+118|Altro
+119|Verrà scaricata di nuovo quando un'istanza ne avrà bisogno.
+120|Registro
+121|Registro copiato
+122|Completa l'accesso nella finestra Microsoft…
+123|Caricamento del registro su mclo.gs…
+124|Carica PNG…
+125|Download di Java
+126|Download di Minecraft {mc}…
+127|Download delle librerie
+128|Download della mappa: {name}
+129|Download del client
+130|Download dell'aggiornamento {version}…
+131|Download delle risorse
+132|Caricamento delle versioni…
+133|Download dell'installer di Forge
+134|Download: {name}
+135|Mod loader
+136|Chiudi prima il gioco: sovrascrive le impostazioni all'uscita.
+137|Chiudi
+138|Avvio del gioco…
+139|Esecuzione dell'installer di Forge
+140|In esecuzione
+141|Audio e controlli
+142|Le skin caricate appaiono qui per cambiarle rapidamente.
+143|Valori predefiniti per tutte le istanze. Ogni istanza può essere configurata a parte.
+144|Gioco
+145|Il gioco si è bloccato
+146|Il gioco si è chiuso con un errore (codice {code}). Dettagli nel registro.
+147|Gioco chiuso (codice {code})
+148|Gioco avviato: {name}
+149|Il gioco è già in esecuzione.
+150|Sta giocando: {name}
+151|Gioca
+152|Il gioco ha esaurito la memoria. Aumenta la RAM nelle impostazioni dell'istanza.
+153|Da modello
+154|Le modifiche si applicano al prossimo avvio del gioco.
+155|Le modifiche si applicano subito al tuo account Minecraft.
+156|Modifica
+157|Modifica server
+158|Importa
+159|Importa .zip
+160|Importa mappa (.zip)
+161|Importazione dell'istanza…
+162|Interfaccia
+163|Fonte: github.com/{repo}
+164|Codice sorgente
+165|KB
+166|Come nelle impostazioni
+167|Come l'account
+168|La mappa «{name}» è stata aggiunta all'istanza. Apri la scheda Mondi.
+169|Mappa installata: {name}
+170|Mappe
+171|Catalogo
+172|Catalogo mappe
+173|Il catalogo mappe richiede una chiave CurseForge gratuita (vedi README).
+174|Il catalogo mappe richiede una chiave CurseForge gratuita (vedi README). Una mappa scaricata da un sito si può importare da un .zip.
+175|Qualità grafica
+176|Modello classico
+177|Codice del tuo gruppo: invialo ai tuoi amici
+178|Codice di uscita
+179|Codice copiato
+180|Conflitto tra mod (errore Mixin). Prova a disattivare le mod aggiunte di recente.
+181|Copia dell'istanza…
+182|Copia
+183|Backup
+184|Grafica splendida: Iris + Complementary Shaders.
+185|Launcher
+186|Il launcher ti darà un codice: invialo ai tuoi amici.
+187|Il launcher sceglie una versione recente di Minecraft e installa Fabric e le mod giuste.
+188|Con licenza
+189|MB
+190|FPS max
+191|Ridotte
+192|Minigiochi
+193|Minimappa, mappa del mondo, suggerimenti utili e ottimizzazione.
+194|Minime
+195|Carico minimo: tutte le ottimizzazioni e meno memoria.
+196|Il mondo verrà rimosso dall'istanza.
+197|Mondo ripristinato: {name}
+198|Mondo non trovato.
+199|Mondo eliminato
+200|Ancora nessun mondo: creane uno nel gioco.
+201|Mondi
+202|Ancora nessuna mod. Aggiungile dal catalogo Modrinth o trascina i file .jar nella cartella mods.
+203|Modpack installato: {name}
+204|Modpack installato: {name}. Premi Gioca: gioco e loader verranno scaricati.
+205|Modpack: download dei file…
+206|Modpack: estrazione delle configurazioni…
+207|Modpack: file {n} di {total}
+208|Modpack
+209|Mod
+210|Mod, modpack, mappe e server: in un clic.
+211|La mia istanza
+212|Musica
+213|Questo account non ha mantelli.
+214|Schermo intero (F11)
+215|Sul server {server}
+216|Questo account non possiede Minecraft: Java Edition (o non ha ancora creato un nome su minecraft.net).
+217|Spettatore
+218|Premi Calcola per vedere quanto spazio occupano versioni e istanze.
+219|Indietro
+220|Nome
+221|Rileva
+222|Configura
+223|Configura istanza
+224|Impostazioni
+225|Impostazioni di gioco
+226|Impostazioni di gioco salvate
+227|Impostazioni dell'istanza
+228|Offline
+229|Dipendenze non trovate: {list}
+230|Impossibile caricare il registro su mclo.gs.
+231|Impossibile caricare l'elenco delle versioni: {err}
+232|Impossibile trovare una versione di Minecraft per il modello.
+233|Impossibile ottenere il profilo Minecraft (codice {code}).
+234|Impossibile scaricare {name}: {err}
+235|Dipendenze mancanti o mod incompatibili. Dettagli qui sotto.
+236|Codice gruppo non valido. Ha questo aspetto: nl-… (copialo per intero dal tuo amico).
+237|Istanze recenti
+238|Nome file non valido.
+239|Tipo di contenuto sconosciuto.
+240|Non puoi eliminare un'istanza in esecuzione.
+241|Versione di Java sbagliata. Svuota il percorso Java nelle impostazioni: il launcher scaricherà quella giusta.
+242|I progressi non salvati potrebbero andare persi.
+243|Nessuna versione per Minecraft {mc} e il tuo loader.
+244|Nessuna versione per questa istanza (versione di Minecraft o loader non compatibili).
+245|Niente internet: avvio offline. Il giocatore singolo funziona, i server no.
+246|Nessuna connessione a internet o il server non risponde.
+247|Nessuna istanza compatibile
+248|Nessuna istanza
+249|Impossibile raggiungere i server Microsoft: {err}
+250|Nickname, es. Steve
+251|Nickname: da 3 a 16 caratteri: lettere latine, cifre e _.
+252|Nessun risultato
+253|Nuova istanza
+254|Nessuna notizia.
+255|Notizie
+256|Le notizie non sono disponibili offline.
+257|Più recenti
+258|Informazioni
+259|Sfoglia…
+260|Aggiorna
+261|Aggiorna tutto
+262|Aggiornamento {n} di {total}: {name}
+263|Nessun aggiornamento.
+264|Aggiornamenti di Minecraft
+265|Aggiornamenti del launcher
+266|Aggiornati: {n}
+267|Aggiornati di recente
+268|Volume generale
+269|Uno dei file delle mod è danneggiato. Reinstallalo.
+270|La finestra di accesso è già aperta.
+271|Operazione annullata
+272|L'ottimizzazione è già installata
+273|Ottimizzazione installata: {list}
+274|Ottimizzata
+275|Lascia vuoto: il launcher scarica il Java giusto per ogni versione.
+276|Ferma
+277|Ferma il gioco
+278|Fermare il gioco?
+279|La risposta di Microsoft non ha superato la verifica. Accedi di nuovo.
+280|Si aprirà la finestra di accesso ufficiale di Microsoft. La password si inserisce solo lì: il launcher non la vede mai.
+281|Apri
+282|Apri rapporto
+283|Apri cartella
+284|Apri cartella dati
+285|Apri istanza
+286|Annulla
+287|Annullato
+288|Annulla
+289|Registri delle modifiche ufficiali di Minecraft: Java Edition.
+290|Offline
+291|Account offline
+292|Account offline per i test
+293|Account offline aggiunto: {name}
+294|Svuota
+295|Errore XSTS (codice {code}).
+296|Errore di accesso: {err}
+297|Errore: {err}
+298|Memoria
+299|Cartella del gioco
+300|Cartella dei backup
+301|Cartella dei mondi
+302|Cartella del launcher ufficiale non trovata: {path}
+303|Prima dell'eliminazione il mondo viene salvato automaticamente in un backup.
+304|Riavvio…
+305|Importato da Minecraft Launcher: {n}
+306|Importato: {n}
+307|Importa
+308|Importa da Minecraft Launcher
+309|Importa da Minecraft Launcher
+310|Mantello cambiato
+311|Mantelli
+312|Più seguiti
+313|Rilevanza
+314|Più scaricati
+315|Predefinito
+316|Scelta della versione di Minecraft…
+317|Ricerca delle mod di ottimizzazione: {n} di {total}
+318|Ricerca delle mod: {n} di {total}
+319|Condividi
+320|Condividi registro
+321|Attendi
+322|Attendi, è in corso un'altra operazione.
+323|Attendi…
+324|Cerca
+325|Cerca versione, es. 1.20.1
+326|Cerca mappe
+327|Cerca su Modrinth
+328|Ricerca di una versione compatibile e delle dipendenze…
+329|Ancora nessuno qui. Invia il codice ai tuoi amici: appariranno appena apriranno il launcher.
+330|Mostra altro
+331|Mostra su Discord a cosa sto giocando
+332|Mostra il server su cui sto giocando
+333|Mostra gli snapshot nell'elenco delle versioni
+334|Esci
+335|Esci dal gruppo
+336|Uscire dal gruppo?
+337|Campo visivo (FOV)
+338|Schermo intero
+339|Recupero del modpack…
+340|Ottieni una chiave
+341|Più recente
+342|Ultima versione
+343|Più recente (consigliata)
+344|Calcola
+345|Al prossimo avvio i file verranno verificati e completati
+346|Ciao, {name}
+347|Avventura
+348|Applica
+349|Unisciti
+350|Causa: {d}
+351|Problema di sessione. Esci e accedi di nuovo.
+352|Controlla aggiornamenti
+353|Controlla ora
+354|Verifica i file all'avvio
+355|Verifica dell'account…
+356|Verifica della licenza…
+357|Verifica…
+358|Controlla gli aggiornamenti all'avvio
+359|Percorso di Java
+360|Ingrandisci
+361|Scala dell'interfaccia
+362|La skin deve essere 64×64 o 64×32 pixel (questa è {w}×{h}).
+363|Estrazione della mappa…
+364|Backup non trovato.
+365|Backup creato
+366|Backup creato: {name}
+367|Backup: {n} di {total}
+368|Backup
+369|Nessun backup.
+370|Il repository degli aggiornamenti non è configurato (vedi README).
+371|Pacchetti di risorse
+372|Ancora nessun pacchetto di risorse.
+373|Risorse di gioco
+374|Con mod
+375|Crash del codice nativo, spesso per driver o shader. Aggiorna il driver o disattiva gli shader.
+376|Istanza
+377|L'istanza «{name}» è pronta
+378|L'istanza «{name}» è pronta: Minecraft {mc}, mod: {n}. Premi Gioca.
+379|Istanza di Necher Launcher
+380|Istanza da modello
+381|Istanza importata: {name}
+382|L'istanza sparirà dalla lista. I file di versione condivisi restano e possono servire ad altre istanze.
+383|Istanza non trovata.
+384|Istanza copiata
+385|Istanza creata
+386|Istanza salvata
+387|Istanza eliminata
+388|Istanze
+389|Ripristina
+390|Ripristina predefinita
+391|Ripristinare la skin?
+392|Riduci a icona
+393|Ripristina giù
+394|Argomenti JVM personalizzati
+395|Riduci il launcher dopo l'avvio del gioco
+396|Java personalizzato per questa istanza
+397|Duplica
+398|Il server di Minecraft ha restituito un errore: {err}
+399|Il server di Minecraft ha rifiutato l'accesso (codice {code}).
+400|Server aggiunto a «{name}»
+401|Il server ha risposto con l'errore {code}.
+402|Ancora nessun server.
+403|Server
+404|Sessione scaduta: accedi di nuovo.
+405|Retro
+406|Favolosa
+407|Scarica
+408|Skin
+409|La skin deve essere un file PNG.
+410|Skin e mantello
+411|Skin e mantello si possono cambiare solo con un account con licenza.
+412|Skin non trovata.
+413|Skin aggiornata
+414|Skin ripristinata
+415|Skin
+416|Quanti backup automatici conservare per mondo
+417|Ancora nessuno screenshot.
+418|Screenshot
+419|Fai gli screenshot nel gioco con F2.
+420|Troppe richieste. Attendi un minuto.
+421|Troppi tentativi di accesso. Attendi qualche minuto.
+422|Cambia loader
+423|Cambia istanza
+424|Cambia skin
+425|Guarda quali amici stanno giocando e su quale server, e raggiungili con un clic.
+426|Snapshot
+427|Snapshot
+428|Accedi prima con un account Microsoft.
+429|Avvia prima l'istanza una volta per conoscere la versione del loader.
+430|Fai prima un backup
+431|Crea
+432|Crea gruppo
+433|Crea istanza
+434|Segnala un problema
+435|Salvato: {path}
+436|Salva
+437|Fronte
+438|Lista condivisa con il gioco: i server aggiunti in Minecraft appaiono qui.
+439|Direttamente nel mondo (Minecraft 1.20+)
+440|Link copiato: {url}
+441|Gli stati passano dal servizio gratuito ntfy.sh. Li vede solo chi ha il codice del gruppo. Vengono condivisi solo nome, istanza e server.
+442|Creativa
+443|Ombre delle entità
+444|Solo compatibili
+445|Braccia sottili
+446|Impossibile determinare la causa esatta. Apri o condividi il registro: con un link è più facile chiedere aiuto.
+447|Prigione
+448|Hai la versione più recente
+449|Ogni istanza ha la propria versione, loader, mod e mondi.
+450|Questo account Microsoft non ha un profilo Xbox. Visita una volta xbox.com o minecraft.net e riprova.
+451|Questa versione non ha file da scaricare.
+452|Elimina
+453|Eliminare «{name}»?
+454|Eliminare la versione {v}?
+455|Eliminare il mondo «{name}»?
+456|Eliminare il backup?
+457|Elimina istanza
+458|Eliminare il server «{name}»?
+459|Eliminare lo screenshot?
+460|Elimina anche mondi, mod e impostazioni di questa istanza
+461|Inserisci l'indirizzo del server.
+462|Installa in
+463|Installa
+464|Installare il modpack?
+465|Installazione di {loader} per {mc}…
+466|Installazione completata
+467|Nessun Java installato trovato: nessun problema, il launcher lo scaricherà.
+468|Installato
+469|Installato: {title}
+470|Il file {name} è stato scaricato danneggiato.
+471|Il file verrà rimosso dall'istanza.
+472|File non trovato.
+473|Il file della skin è un PNG 64×64. Le skin caricate vengono salvate nella libreria.
+474|File
+475|Filtra per nome
+476|Estrema
+477|Spazio su disco
+478|Colore principale
+479|Particelle
+480|Novità
+481|Per tornare servirà il codice del gruppo.
+482|Per attivare lo stato, imposta DISCORD_APP_ID in launcher/config.py (vedi README).
+483|Sensibilità del mouse
+484|Modello non trovato.
+485|Ancora nessuno shader. Su Fabric/Quilt gli shader richiedono la mod Iris.
+486|Shader
+487|Larghezza finestra
+488|Esporta in .mrpack (Modrinth)
+489|Esporta in .zip (con i mondi)
+490|Esportazione: {n} di {total}
+491|È un account per bambini: un adulto deve aggiungerlo a una famiglia Microsoft.
+492|Non è un archivio .zip con un mondo di Minecraft.
+493|Non è un modpack di Modrinth (.mrpack).
+494|Lingua
+495|Lingua del gioco
+496|Luminosità
+497|auto
+498|verrà installata all'avvio
+499|installata
+500|mai avviata
+501|in uso
+502|codice
+503|copia
+504|mod: {n}
+505|ms
+506|sul server {server}
+507|non usata
+508|offline
+509|online
+510|di {author}
+511|apri registro
+512|snapshot
+513|proprio ora
+514|un'altra istanza è in esecuzione
+515|con un account Microsoft
+516|trucchi
+517|⚡ Ottimizza
